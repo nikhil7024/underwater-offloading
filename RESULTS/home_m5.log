@@ -1,0 +1,20 @@
+D6.1 fidelity checks for M5 and M6 (3 Dec 2026). VALIDATION-type seeds only (not results).
+
+M5 – A2 reports for its MCMF heuristic (HEU) an Exceed_ratio (heuristic cost / optimal cost) of 1.13–1.22 on its
+optimal test sets, 1.22 on gt3s6u (3 servers, 6 users) [VERIFIED: A2, Table I, p.10275; read from
+NOTES/figure_readings/A2_p10275_tableI.png]. A2's instance generator is not in the paper, so the check is made at
+A2's scale in OUR cost model: 3 AUV servers + the buoy, 6 nodes with one task each (MSMU sizes), random positions in
+the default-density square; ratio = heuristic objective / exhaustive optimum over all 5^6 = 15 625 route combinations,
+both with M5's own FCFS objective. 100 instances (seeds 0–99), alpha 0.5 and 0.9, n_init 10.
+
+M6 – A12 proves an [O(1/V), O(V)] trade-off: the time-average penalty approaches its optimum as O(1/V) while the
+queue backlog grows as O(V) (A12 §IV; same structure in Q-TOP Theorem 2). Check in our default scenario, validation
+seeds 0–4: time-average total backlog (sum of remaining work over all resources, seconds, at each slot start of the
+arrival slots 0–9) and mean estimated task delay (the penalty term), for V from 0.01 to 1e4.
+
+Run: python3 CODE/experiments/home_checks_m5_m6.py   ->  RESULTS/home_checks/m5_m6.txt
+
+M5 – heuristic / exhaustive optimum, 6 tasks, 3 AUVs + buoy, 100 instances
+  alpha 0.5: mean 1.0000, median 1.0000, max 1.0000, share optimal (ratio < 1.0001) 100 %
+  alpha 0.9: mean 1.0455, median 1.0368, max 1.2092, share optimal (ratio < 1.0001) 9 %
+  A2 Table I (its own instances): HEU 1.13–1.22; gt3s6u 1.22

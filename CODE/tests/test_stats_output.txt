@@ -1,0 +1,4 @@
+n=15: W = 24, exact p brute force 0.0412597656, scipy 0.0412597656
+n=20: W = 86, exact p brute force 0.4980087280, scipy 0.4980087280
+Holm adjusted: [0.03 0.06 0.06 0.02]
+2/2 tests passed

@@ -1,0 +1,161 @@
+./CODE/experiments/../methods/ddpg_a8.py:102: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-(self.W[2] @ h + self.b[2])))
+M7 {"omega": 0.1, "state": "backlog"} seed 0: success 0.554 (0.1 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 1: success 0.647 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 2: success 0.746 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 3: success 0.778 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 4: success 0.482 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 5: success 0.810 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 6: success 0.653 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 7: success 0.689 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 8: success 0.598 (0.0 s)
+M7 {"omega": 0.1, "state": "backlog"} seed 9: success 0.611 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 0: success 0.567 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 1: success 0.730 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 2: success 0.751 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 3: success 0.712 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 4: success 0.571 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 5: success 0.685 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 6: success 0.621 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 7: success 0.680 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 8: success 0.653 (0.0 s)
+M7 {"omega": 0.3, "state": "backlog"} seed 9: success 0.674 (0.0 s)
+Traceback (most recent call last):
+  File "./CODE/experiments/tune.py", line 121, in <module>
+    main(sys.argv[1:] or None)
+  File "./CODE/experiments/tune.py", line 78, in main
+    sm = sim.run(cfg, scen[s], make()).summary()
+  File "./CODE/experiments/tune.py", line 49, in <lambda>
+    (lambda w=w: A8DDPG(os.path.join(ROOT, "RESULTS", "M7_training", f"bl_omega_{w}_s0", "actor.npz"), omega=w)))
+  File "./CODE/experiments/../methods/ddpg_a8.py", line 110, in __init__
+    self.actor = NumpyActor(weights_path)
+  File "./CODE/experiments/../methods/ddpg_a8.py", line 95, in __init__
+    w = np.load(path)
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: './RESULTS/M7_training/bl_omega_0.5_s0/actor.npz'
+M7 {"omega": 0.5, "state": "backlog"} seed 0: success 0.549 (0.1 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 1: success 0.670 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 2: success 0.751 (0.0 s)
+./CODE/experiments/../methods/ddpg_a8.py:102: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-(self.W[2] @ h + self.b[2])))
+M7 {"omega": 0.5, "state": "backlog"} seed 3: success 0.697 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 4: success 0.540 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 5: success 0.649 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 6: success 0.671 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 7: success 0.718 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 8: success 0.663 (0.0 s)
+M7 {"omega": 0.5, "state": "backlog"} seed 9: success 0.726 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 0: success 0.549 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 1: success 0.535 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 2: success 0.630 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 3: success 0.621 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 4: success 0.545 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 5: success 0.673 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 6: success 0.580 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 7: success 0.602 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 8: success 0.538 (0.0 s)
+M7 {"omega": 0.7, "state": "backlog"} seed 9: success 0.658 (0.0 s)
+Traceback (most recent call last):
+  File "./CODE/experiments/tune.py", line 121, in <module>
+    main(sys.argv[1:] or None)
+  File "./CODE/experiments/tune.py", line 78, in main
+    sm = sim.run(cfg, scen[s], make()).summary()
+  File "./CODE/experiments/tune.py", line 49, in <lambda>
+    (lambda w=w: A8DDPG(os.path.join(ROOT, "RESULTS", "M7_training", f"bl_omega_{w}_s0", "actor.npz"), omega=w)))
+  File "./CODE/experiments/../methods/ddpg_a8.py", line 110, in __init__
+    self.actor = NumpyActor(weights_path)
+  File "./CODE/experiments/../methods/ddpg_a8.py", line 95, in __init__
+    w = np.load(path)
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: './RESULTS/M7_training/bl_omega_0.9_s0/actor.npz'
+./CODE/experiments/../methods/ddpg_a8.py:102: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-(self.W[2] @ h + self.b[2])))
+M7 {"omega": 0.9, "state": "backlog"} seed 0: success 0.469 (0.1 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 1: success 0.456 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 2: success 0.550 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 3: success 0.505 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 4: success 0.442 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 5: success 0.589 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 6: success 0.479 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 7: success 0.476 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 8: success 0.508 (0.0 s)
+M7 {"omega": 0.9, "state": "backlog"} seed 9: success 0.553 (0.0 s)
+method params             seeds  success %     sd   energy J  delay s
+M1     {}                    10      48.76   5.55      23262     73.0
+M2     {}                    10      34.22   4.66      27934     77.0
+M3     {}                    10      95.44   4.77      31948     60.9
+M4     {"eta": 10986.0}      10      39.94   5.54      31932     74.6
+M4     {"eta": 12451.0}      10      39.99   5.55      30806     74.6
+M4     {"eta": 58000.0}      10      39.99   5.55      28512     74.5
+M4     {"eta": 8056.0}       10      39.89   5.62      33983     74.6
+M4     {"eta": 9521.0}       10      39.89   5.62      33100     74.5
+M5     {"alpha": 0.3}        10      69.67   4.35      25212     61.4
+M5     {"alpha": 0.5}        10      84.53   4.69      26870     60.6
+M5     {"alpha": 0.7}        10      92.24   3.46      28475     59.4
+M5     {"alpha": 0.9}        10      96.65   2.06      31101     58.1
+M5     {"alpha": 1.0}        10      92.36   4.42      48482     58.2
+M6     {"V": 0.1}            10      95.18   4.97      55589     57.9
+M6     {"V": 1.0}            10      95.47   4.95      55554     57.9
+M6     {"V": 10.0}           10      96.76   4.04      53476     58.2
+M6     {"V": 100.0}          10      97.80   3.80      49614     59.7
+M6     {"V": 1000.0}         10      98.12   3.47      47758     60.5
+M7     {"omega": 0.1, "state": "backlog"}    10      65.66  10.21      26597     70.1
+M7     {"omega": 0.1}        10      68.14   6.06      26751     69.8   (not in GRID: ablation / superseded)
+M7     {"omega": 0.3, "state": "backlog"}    10      66.44   6.24      26223     68.5
+M7     {"omega": 0.3}        10      69.86   5.73      26709     70.0   (not in GRID: ablation / superseded)
+M7     {"omega": 0.5, "state": "backlog"}    10      66.35   7.02      26584     69.0
+M7     {"omega": 0.5}        10      67.92   6.60      26550     71.0   (not in GRID: ablation / superseded)
+M7     {"omega": 0.7, "state": "backlog"}    10      59.30   5.13      24856     69.2
+M7     {"omega": 0.7}        10      64.88   4.92      25620     67.5   (not in GRID: ablation / superseded)
+M7     {"omega": 0.9, "state": "backlog"}    10      50.26   4.78      23441     72.6
+M7     {"omega": 0.9}        10      55.40   4.84      24128     70.7   (not in GRID: ablation / superseded)
+
+Chosen (validation seeds 0-9):
+{
+  "M1": {
+    "params": {},
+    "success_pct": 48.76,
+    "energy_j": 23262.5
+  },
+  "M2": {
+    "params": {},
+    "success_pct": 34.22,
+    "energy_j": 27933.7
+  },
+  "M3": {
+    "params": {},
+    "success_pct": 95.44,
+    "energy_j": 31948.0
+  },
+  "M4": {
+    "params": {
+      "eta": 58000.0
+    },
+    "success_pct": 39.99,
+    "energy_j": 28511.9
+  },
+  "M5": {
+    "params": {
+      "alpha": 0.9
+    },
+    "success_pct": 96.65,
+    "energy_j": 31101.0
+  },
+  "M6": {
+    "params": {
+      "V": 1000.0
+    },
+    "success_pct": 98.12,
+    "energy_j": 47758.4
+  },
+  "M7": {
+    "params": {
+      "omega": 0.3,
+      "state": "backlog"
+    },
+    "success_pct": 66.44,
+    "energy_j": 26222.8
+  }
+}

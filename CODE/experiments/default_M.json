@@ -1,0 +1,22 @@
+{
+  "_comment": "Default scenario M (PARAMETERS.md B.1-B.6; STUDY_PLAN §4, decisions of 3 Dec). Keys not listed take sim/config.py DEFAULTS. Evaluation seeds 1000-1019; seeds 0-9 are validation only. Review 3 Dec #4: c_b drawn per task ~ U[7324, 14648] cycles/bit = full-size sonar CNN baselines on an embedded CPU [VALD Table 3; CALC PARAMETERS §13; uniform = ASSUMPTION]; mean 10 986 keeps the regime of the old single c_b = 1e4.",
+  "nodes": 20,
+  "auvs": 5,
+  "r_cell_m": 1000.0,
+  "lambda_per_node_per_slot": 1.0,
+  "cycles_per_bit": 10000.0,
+  "cycles_per_bit_range": [7324.0, 14648.0],
+  "deadline_slots": 8,
+  "slot_s": 15.0,
+  "n_slots": 20,
+  "arrival_slots": 10,
+  "f_node_hz": 60000000.0,
+  "f_auv_hz": 1500000000.0,
+  "f_buoy_hz": 5200000000.0,
+  "f_cloud_hz": 50000000000.0,
+  "task_sizes": {"source": "msmu", "path": "../../DATA/raw/MSMU-UAV-CO/data"},
+  "sat": {"rate_bps": 100000.0, "hops": 2, "elevation_deg": 30.0},
+  "energy": {"auv_model": "MARES", "v_current_mps": 0.0, "config": {}, "switches": {}},
+  "energy_window_s": 300.0,
+  "drop_at_deadline": true
+}

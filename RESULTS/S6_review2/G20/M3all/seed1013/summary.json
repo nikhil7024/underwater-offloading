@@ -1,0 +1,36 @@
+{
+  "method": "M3-all greedy min-delay (any AUV)",
+  "seed": 1013,
+  "config_hash": "86264d973866",
+  "n_tasks": 184,
+  "success_rate": 0.7282608695652174,
+  "mean_delay_success_s": 61.38800945917569,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 1010.04218,
+    "buoy_rx": 204.0,
+    "node_compute": 609.320487,
+    "node_listen": 30.0,
+    "node_tx": 24977.033318,
+    "server_compute_auv": 12.517941,
+    "server_compute_buoy": 32.746121
+  },
+  "total_energy_j": 49375.660047225385,
+  "decide_s_mean": 0.0012279167000045278,
+  "decide_s_max": 0.0032327680000037162,
+  "targets": {
+    "buoy": 12,
+    "auv": 58,
+    "local": 114
+  },
+  "link": {
+    "n_tx_stages": 55,
+    "sinr_db_median": -11.396859236523696,
+    "sinr_db_p10": -22.80496786915044,
+    "per_mean": 0.408532133177442,
+    "share_per_above_0_5": 0.4,
+    "share_never_finish": 0.21818181818181817,
+    "share_gave_up": 0.0,
+    "airtime_factor_median": 1.0
+  }
+}

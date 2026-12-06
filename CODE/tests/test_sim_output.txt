@@ -1,0 +1,64 @@
+PASS  test_config_file_roundtrip_and_save
+PASS  test_crosscheck_scenario_checks
+PASS  test_hand_auv
+PASS  test_hand_buoy
+PASS  test_hand_cloud
+PASS  test_hand_constant_terms
+PASS  test_hand_drop_at_deadline
+PASS  test_hand_energy_switch
+PASS  test_hand_infeasible_link
+PASS  test_hand_local
+PASS  test_hand_power_level_and_validation
+PASS  test_hand_queueing_shared_modem
+PASS  test_hand_serve_to_completion_option
+PASS  test_hand_split
+PASS  test_missing_assignment_raises
+PASS  test_per_task_cycles_per_bit
+PASS  test_property_delay_identity_and_deadline
+PASS  test_property_deterministic
+PASS  test_state_backlog_and_plan
+
+check                                                               computed      expected     tol  kind
+local-only success, mean seeds 0-9 (vs scenario_checks)          0.502460435   0.502460435   1e-12  CROSS-CHECK
+nearest-AUV success, mean seeds 0-9 (vs scenario_checks)         0.266297003   0.266297003   1e-12  CROSS-CHECK
+local-only success with drop rule, seeds 0-9                     0.487552685             -       -  INFO
+nearest-AUV success with drop rule, seeds 0-9                    0.342208351             -       -  INFO
+auv delay [s]                                                     16.3818562    16.3818562   1e-06  HAND
+auv tx [s]                                                        14.3884892    14.3884892   1e-09  HAND
+auv prop [s]                                                     0.660033669   0.660033667   1e-06  HAND
+auv queue [s]                                                              0             0   1e-12  HAND
+node_tx [J]                                                       40.2877698    40.2877698   1e-09  HAND
+auv_rx [J]                                                        11.5107914    11.5107914   1e-09  HAND
+server_compute_auv [J]                                                  0.45          0.45   1e-12  HAND
+buoy delay [s]                                                    29.9482941    29.9482941   1e-06  HAND
+auv_tx [J]                                                        40.2877698    40.2877698   1e-09  HAND
+buoy_rx [J]                                                       11.5107914    11.5107914   1e-09  HAND
+server_compute_buoy [J]                                                5.408         5.408   1e-09  HAND
+cloud delay [s]                                                   31.6128115    31.6128114   1e-05  HAND
+server_compute_cloud [J]                                                 500           500   1e-06  HAND
+node_listen [J]                                                            3             3   1e-09  HAND
+auv_hover [J]                                                           9000          9000   1e-09  HAND
+task 0 fail time [s]                                                     120           120   1e-09  HAND
+task 1 queue [s]                                                         105           105   1e-09  HAND
+task 1 fail time [s]                                                     135           135   1e-09  HAND
+node_compute energy, cut at deadlines [J]                             21.384        21.384   1e-09  HAND
+local delay [s]                                                   33.3333333    33.3333333   1e-09  HAND
+local compute [s]                                                 33.3333333    33.3333333   1e-09  HAND
+local node_compute energy [J]                                           5.28          5.28   1e-09  HAND
+node_tx at 35 W [J]                                               503.597122    503.597122   1e-06  HAND
+first task queue [s]                                                       0             0   1e-12  HAND
+second task queue [s]                                             14.3884892    14.3884892   1e-09  HAND
+second task delay [s]                                             30.7703454    30.7703454   1e-06  HAND
+finish [s]                                                        333.333333    333.333333   1e-06  HAND
+node_compute energy, no drop [J]                                        52.8          52.8   1e-06  HAND
+split delay [s]                                                   16.6666667    16.6666667   1e-06  HAND
+split node_compute [J]                                                  2.64          2.64   1e-09  HAND
+split node_tx [J]                                                 20.1438849    20.1438849   1e-09  HAND
+random-mix seed 1000: tasks                                              195             -       -  INFO
+random-mix seed 1000: success rate                               0.405128205             -       -  INFO
+backlog work at t = 15 s [s]                                      13.7769784    13.7769784   1e-09  HAND
+plan tx [s]                                                       14.3884892    14.3884892   1e-09  HAND
+plan prop [s]                                                    0.660033669   0.660033667   1e-06  HAND
+plan cpu [s]                                                      1.33333333    1.33333333   1e-09  HAND
+
+19 passed, 0 skipped, 0 failed (of 19)

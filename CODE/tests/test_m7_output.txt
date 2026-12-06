@@ -1,0 +1,16 @@
+PASS  test_action_mapping
+PASS  test_learned_alpha_matches_hand_optimum
+SKIP  test_numpy_actor_equals_torch: PyTorch not installed here
+PASS  test_reward_hand_values
+
+item                                                                      hand  code                       ok
+α=0.25 -> Assignment('auv', auv=0, split=0.25)                ('auv', 0, 0.25)  ('auv', 0, 0.25)           yes
+α=0 -> local                                                             local  local                      yes
+learned α, ω=0.0 (hand optimum 0.66604)                                0.66604  0.6694                     yes
+learned α, ω=0.7 (hand optimum 0.0)                                        0.0  0.0                        yes
+reward ω=0.7, α=0.0                                                    -13.696  -13.696                    yes
+reward ω=0.7, α=0.5                                                    -25.135  -25.135                    yes
+reward ω=0.7, α=1.0                                                    -41.489  -41.489                    yes
+reward ω=0, α*=0.66604 (= −11.132 s)                                   -11.132  -11.132                    yes
+
+3 passed, 1 skipped, 0 failed (of 4)

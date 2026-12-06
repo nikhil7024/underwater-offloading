@@ -1,0 +1,37 @@
+{
+  "_comment": "S3 scale L: default_M.json with only nodes/auvs changed (40/10; PARAMETERS B.6). Area follows from auvs (side = sqrt(auvs*pi*r_cell^2)). Must stay in CODE/experiments/ so task_sizes path resolves.",
+  "nodes": 40,
+  "auvs": 10,
+  "r_cell_m": 1000.0,
+  "lambda_per_node_per_slot": 1.0,
+  "cycles_per_bit": 10000.0,
+  "cycles_per_bit_range": [
+    7324.0,
+    14648.0
+  ],
+  "deadline_slots": 8,
+  "slot_s": 15.0,
+  "n_slots": 20,
+  "arrival_slots": 10,
+  "f_node_hz": 60000000.0,
+  "f_auv_hz": 1500000000.0,
+  "f_buoy_hz": 5200000000.0,
+  "f_cloud_hz": 50000000000.0,
+  "task_sizes": {
+    "source": "msmu",
+    "path": "../../DATA/raw/MSMU-UAV-CO/data"
+  },
+  "sat": {
+    "rate_bps": 100000.0,
+    "hops": 2,
+    "elevation_deg": 30.0
+  },
+  "energy": {
+    "auv_model": "MARES",
+    "v_current_mps": 0.0,
+    "config": {},
+    "switches": {}
+  },
+  "energy_window_s": 300.0,
+  "drop_at_deadline": true
+}

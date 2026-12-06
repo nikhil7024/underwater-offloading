@@ -1,0 +1,246 @@
+Statistics for S6 (link realism; EXPERIMENTS.md §3–§4 procedure, as stats_S2.py). Reads RESULTS/S6/.
+Per link level (L0–L3) and lambda (0.4, 1.0, 1.4):
+  1. mean ± 95 % t-interval over the 20 evaluation seeds of success, energy without the AUV hover term (kJ) and
+     T_all (time to completion, failures at the deadline); M7 = mean of its 3 actors per seed;
+  2. paired two-sided Wilcoxon signed-rank vs the best method (Holm over the comparisons with the best, per metric
+     and setting), median paired difference;
+  3. change from the ideal link: success(Lx) − success(L0) per method and seed, paired Wilcoxon (Holm over the
+     8 methods per level and lambda);
+  4. the route-set question of the paper: M3 (nearest AUV) vs M3-all and M6 (any AUV), paired Wilcoxon (Holm over
+     the 2 comparisons per setting);
+  5. link statistics from summary.json["link"] (median SINR, 10th-percentile SINR, mean packet error rate, median
+     airtime factor, share of transmissions that can never finish), mean over seeds (M7: over actors too).
+Minimum effect for a "win" (as S1–S5): >= 1 point of success; for M7 also above its training-seed spread.
+Outputs: RESULTS/S6/table_S6.csv, wilcoxon_S6.csv, change_vs_L0_S6.csv, route_set_S6.csv, link_stats_S6.csv,
+per_seed_S6.csv, table_S6.txt.   Run: python3 CODE/experiments/stats_S6.py
+
+
+=== L0, lambda 0.4  (M7 training-seed sd of success 0.53 points)
+  M1     success  89.40 ±  2.28 %   energy   0.45 kJ   T_all   62.5 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  75.55 ±  4.99 %   energy   3.95 kJ   T_all   73.1 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M3     success 100.00 ±  0.00 %   energy   5.02 kJ   T_all   29.6 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M3all  success 100.00 ±  0.00 %   energy  14.93 kJ   T_all   25.9 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M4     success  82.00 ±  6.27 %   energy   4.04 kJ   T_all   64.9 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M5     success 100.00 ±  0.00 %   energy   3.64 kJ   T_all   25.7 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M6     success 100.00 ±  0.00 %   energy  15.08 kJ   T_all   25.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M7     success  97.00 ±  0.95 %   energy   1.92 kJ   T_all   45.5 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  best success: M3=M3all=M5=M6; M1 -9.37 (p_Holm 7.6e-06); M2 -25.31 (p_Holm 0.00027); M4 -15.49 (p_Holm 0.00027); M7 -2.49 (p_Holm 0.00027)
+  route set: M3 - M3all success +0.00 points (median +0.00, p_Holm 1)
+  route set: M3 - M6 success +0.00 points (median +0.00, p_Holm 1)
+
+=== L0, lambda 1.0  (M7 training-seed sd of success 1.03 points)
+  M1     success  47.78 ±  2.01 %   energy   0.76 kJ   T_all   97.0 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  32.83 ±  1.66 %   energy   5.21 kJ   T_all  105.1 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M3     success  93.01 ±  2.79 %   energy   8.26 kJ   T_all   65.0 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M3all  success  98.67 ±  1.01 %   energy  26.52 kJ   T_all   61.4 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M4     success  38.57 ±  2.47 %   energy   5.60 kJ   T_all  101.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M5     success  96.47 ±  0.92 %   energy   8.62 kJ   T_all   59.1 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M6     success  98.64 ±  1.02 %   energy  26.83 kJ   T_all   61.3 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M7     success  67.00 ±  2.94 %   energy   3.84 kJ   T_all   86.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  best success: M3all; M1 -50.51 (p_Holm 1.3e-05); M2 -65.62 (p_Holm 1.3e-05); M3 -4.86 (p_Holm 1.3e-05); M4 -59.27 (p_Holm 1.3e-05); M5 -2.26 (p_Holm 0.00031); M6 +0.00 (p_Holm 0.92); M7 -30.11 (p_Holm 1.3e-05)
+  route set: M3 - M3all success -5.66 points (median -4.86, p_Holm 3.8e-06)
+  route set: M3 - M6 success -5.63 points (median -4.26, p_Holm 3.8e-06)
+
+=== L0, lambda 1.4  (M7 training-seed sd of success 0.32 points)
+  M1     success  32.55 ±  1.48 %   energy   0.80 kJ   T_all  104.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  24.17 ±  1.10 %   energy   5.28 kJ   T_all  110.1 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M3     success  70.34 ±  3.55 %   energy   9.28 kJ   T_all   84.5 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M3all  success  72.01 ±  3.27 %   energy  29.17 kJ   T_all   84.9 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M4     success  28.57 ±  1.75 %   energy   5.75 kJ   T_all  107.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M5     success  75.33 ±  2.69 %   energy  10.37 kJ   T_all   83.2 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M6     success  72.08 ±  3.32 %   energy  29.41 kJ   T_all   84.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M7     success  49.01 ±  2.43 %   energy   4.38 kJ   T_all   98.4 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  best success: M5; M1 -42.86 (p_Holm 1.3e-05); M2 -50.09 (p_Holm 1.3e-05); M3 -4.87 (p_Holm 0.0004); M3all -3.31 (p_Holm 0.0004); M4 -45.62 (p_Holm 1.3e-05); M6 -3.21 (p_Holm 0.0004); M7 -26.65 (p_Holm 1.3e-05)
+  route set: M3 - M3all success -1.68 points (median -1.05, p_Holm 0.16)
+  route set: M3 - M6 success -1.74 points (median -1.00, p_Holm 0.16)
+
+=== L1, lambda 0.4  (M7 training-seed sd of success 0.53 points)
+  M1     success  89.40 ±  2.28 %   energy   0.45 kJ   T_all   62.5 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  75.55 ±  4.99 %   energy   3.95 kJ   T_all   73.1 s   SINR med   37.6 dB  p10   33.4 dB  PER 0.000  airtime x1.00  never 0.000
+  M3     success 100.00 ±  0.00 %   energy   5.02 kJ   T_all   29.6 s   SINR med   36.5 dB  p10   31.1 dB  PER 0.000  airtime x1.00  never 0.000
+  M3all  success 100.00 ±  0.00 %   energy  14.93 kJ   T_all   25.9 s   SINR med   31.9 dB  p10   24.6 dB  PER 0.000  airtime x1.00  never 0.000
+  M4     success  82.00 ±  6.27 %   energy   4.04 kJ   T_all   64.9 s   SINR med   38.2 dB  p10   33.6 dB  PER 0.000  airtime x1.00  never 0.000
+  M5     success 100.00 ±  0.00 %   energy   3.64 kJ   T_all   25.7 s   SINR med   36.2 dB  p10   30.3 dB  PER 0.000  airtime x1.00  never 0.000
+  M6     success 100.00 ±  0.00 %   energy  15.08 kJ   T_all   25.8 s   SINR med   31.9 dB  p10   24.4 dB  PER 0.000  airtime x1.00  never 0.000
+  M7     success  97.00 ±  0.95 %   energy   1.92 kJ   T_all   45.5 s   SINR med   37.7 dB  p10   33.4 dB  PER 0.000  airtime x1.00  never 0.000
+  best success: M3=M3all=M5=M6; M1 -9.37 (p_Holm 7.6e-06); M2 -25.31 (p_Holm 0.00027); M4 -15.49 (p_Holm 0.00027); M7 -2.49 (p_Holm 0.00027)
+  route set: M3 - M3all success +0.00 points (median +0.00, p_Holm 1)
+  route set: M3 - M6 success +0.00 points (median +0.00, p_Holm 1)
+
+=== L1, lambda 1.0  (M7 training-seed sd of success 1.03 points)
+  M1     success  47.78 ±  2.01 %   energy   0.76 kJ   T_all   97.0 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  32.83 ±  1.66 %   energy   5.21 kJ   T_all  105.1 s   SINR med   37.4 dB  p10   33.1 dB  PER 0.000  airtime x1.00  never 0.000
+  M3     success  93.01 ±  2.79 %   energy   8.26 kJ   T_all   65.0 s   SINR med   36.5 dB  p10   31.2 dB  PER 0.000  airtime x1.00  never 0.000
+  M3all  success  98.67 ±  1.01 %   energy  26.52 kJ   T_all   61.4 s   SINR med   30.9 dB  p10   24.3 dB  PER 0.000  airtime x1.00  never 0.000
+  M4     success  38.57 ±  2.47 %   energy   5.60 kJ   T_all  101.8 s   SINR med   38.0 dB  p10   33.4 dB  PER 0.000  airtime x1.00  never 0.000
+  M5     success  96.47 ±  0.92 %   energy   8.62 kJ   T_all   59.1 s   SINR med   34.8 dB  p10   28.3 dB  PER 0.000  airtime x1.00  never 0.000
+  M6     success  98.64 ±  1.02 %   energy  26.83 kJ   T_all   61.3 s   SINR med   30.8 dB  p10   24.3 dB  PER 0.000  airtime x1.00  never 0.000
+  M7     success  67.00 ±  2.94 %   energy   3.84 kJ   T_all   86.8 s   SINR med   37.5 dB  p10   33.1 dB  PER 0.000  airtime x1.00  never 0.000
+  best success: M3all; M1 -50.51 (p_Holm 1.3e-05); M2 -65.62 (p_Holm 1.3e-05); M3 -4.86 (p_Holm 1.3e-05); M4 -59.27 (p_Holm 1.3e-05); M5 -2.26 (p_Holm 0.00031); M6 +0.00 (p_Holm 0.92); M7 -30.11 (p_Holm 1.3e-05)
+  route set: M3 - M3all success -5.66 points (median -4.86, p_Holm 3.8e-06)
+  route set: M3 - M6 success -5.63 points (median -4.26, p_Holm 3.8e-06)
+
+=== L1, lambda 1.4  (M7 training-seed sd of success 0.32 points)
+  M1     success  32.55 ±  1.48 %   energy   0.80 kJ   T_all  104.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  24.17 ±  1.10 %   energy   5.28 kJ   T_all  110.1 s   SINR med   37.4 dB  p10   33.0 dB  PER 0.000  airtime x1.00  never 0.000
+  M3     success  70.34 ±  3.55 %   energy   9.28 kJ   T_all   84.5 s   SINR med   36.5 dB  p10   31.0 dB  PER 0.000  airtime x1.00  never 0.000
+  M3all  success  72.01 ±  3.27 %   energy  29.17 kJ   T_all   84.9 s   SINR med   30.8 dB  p10   23.8 dB  PER 0.000  airtime x1.00  never 0.000
+  M4     success  28.57 ±  1.75 %   energy   5.75 kJ   T_all  107.8 s   SINR med   38.0 dB  p10   33.2 dB  PER 0.000  airtime x1.00  never 0.000
+  M5     success  75.33 ±  2.69 %   energy  10.37 kJ   T_all   83.2 s   SINR med   34.1 dB  p10   27.3 dB  PER 0.000  airtime x1.00  never 0.000
+  M6     success  72.08 ±  3.32 %   energy  29.41 kJ   T_all   84.8 s   SINR med   30.8 dB  p10   23.8 dB  PER 0.000  airtime x1.00  never 0.000
+  M7     success  49.01 ±  2.43 %   energy   4.38 kJ   T_all   98.4 s   SINR med   37.5 dB  p10   32.9 dB  PER 0.000  airtime x1.00  never 0.000
+  best success: M5; M1 -42.86 (p_Holm 1.3e-05); M2 -50.09 (p_Holm 1.3e-05); M3 -4.87 (p_Holm 0.0004); M3all -3.31 (p_Holm 0.0004); M4 -45.62 (p_Holm 1.3e-05); M6 -3.21 (p_Holm 0.0004); M7 -26.65 (p_Holm 1.3e-05)
+  route set: M3 - M3all success -1.68 points (median -1.05, p_Holm 0.16)
+  route set: M3 - M6 success -1.74 points (median -1.00, p_Holm 0.16)
+
+=== L2, lambda 0.4  (M7 training-seed sd of success 0.71 points)
+  M1     success  89.40 ±  2.28 %   energy   0.45 kJ   T_all   62.5 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  73.02 ±  4.84 %   energy   4.05 kJ   T_all   74.8 s   SINR med   10.8 dB  p10    2.9 dB  PER 0.012  airtime x1.00  never 0.001
+  M3     success  92.49 ±  1.36 %   energy   6.63 kJ   T_all   41.6 s   SINR med    6.4 dB  p10   -3.6 dB  PER 0.118  airtime x1.00  never 0.056
+  M3all  success  75.87 ±  1.86 %   energy  25.44 kJ   T_all   58.7 s   SINR med   -4.8 dB  p10  -18.6 dB  PER 0.535  airtime x1.00  never 0.385
+  M4     success  77.84 ±  5.93 %   energy   4.15 kJ   T_all   68.0 s   SINR med   10.5 dB  p10    2.5 dB  PER 0.015  airtime x1.00  never 0.001
+  M5     success  89.40 ±  1.63 %   energy   6.92 kJ   T_all   41.9 s   SINR med    4.5 dB  p10   -7.0 dB  PER 0.208  airtime x1.00  never 0.102
+  M6     success  75.57 ±  1.91 %   energy  25.62 kJ   T_all   58.8 s   SINR med   -4.8 dB  p10  -18.6 dB  PER 0.536  airtime x1.00  never 0.384
+  M7     success  96.28 ±  1.07 %   energy   2.01 kJ   T_all   47.4 s   SINR med   14.7 dB  p10    4.8 dB  PER 0.006  airtime x1.00  never 0.000
+  best success: M7; M1 -6.48 (p_Holm 1.3e-05); M2 -23.09 (p_Holm 1.3e-05); M3 -4.82 (p_Holm 0.0012); M3all -21.11 (p_Holm 1.3e-05); M4 -20.33 (p_Holm 2.9e-05); M5 -6.38 (p_Holm 1.5e-05); M6 -21.22 (p_Holm 0.00018)
+  route set: M3 - M3all success +16.62 points (median +16.94, p_Holm 8.8e-05)
+  route set: M3 - M6 success +16.92 points (median +17.29, p_Holm 3.8e-06)
+
+=== L2, lambda 1.0  (M7 training-seed sd of success 0.24 points)
+  M1     success  47.78 ±  2.01 %   energy   0.76 kJ   T_all   97.0 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  31.30 ±  1.53 %   energy   5.19 kJ   T_all  105.8 s   SINR med    9.7 dB  p10    2.0 dB  PER 0.017  airtime x1.00  never 0.001
+  M3     success  79.58 ±  2.50 %   energy   8.72 kJ   T_all   73.8 s   SINR med    5.4 dB  p10   -4.8 dB  PER 0.138  airtime x1.00  never 0.064
+  M3all  success  63.34 ±  2.20 %   energy  30.21 kJ   T_all   87.0 s   SINR med   -6.7 dB  p10  -20.6 dB  PER 0.604  airtime x1.03  never 0.456
+  M4     success  35.76 ±  2.18 %   energy   5.61 kJ   T_all  103.3 s   SINR med    8.0 dB  p10    1.0 dB  PER 0.023  airtime x1.00  never 0.002
+  M5     success  71.69 ±  2.48 %   energy  11.89 kJ   T_all   79.7 s   SINR med    1.6 dB  p10  -10.8 dB  PER 0.309  airtime x1.00  never 0.163
+  M6     success  63.36 ±  2.00 %   energy  30.17 kJ   T_all   87.0 s   SINR med   -6.6 dB  p10  -20.9 dB  PER 0.595  airtime x1.00  never 0.451
+  M7     success  65.40 ±  2.72 %   energy   4.01 kJ   T_all   88.2 s   SINR med   11.6 dB  p10    3.2 dB  PER 0.011  airtime x1.00  never 0.000
+  best success: M3; M1 -31.41 (p_Holm 1.3e-05); M2 -48.22 (p_Holm 1.3e-05); M3all -15.36 (p_Holm 1.3e-05); M4 -42.89 (p_Holm 1.3e-05); M5 -7.43 (p_Holm 1.3e-05); M6 -15.37 (p_Holm 1.3e-05); M7 -14.49 (p_Holm 1.3e-05)
+  route set: M3 - M3all success +16.24 points (median +15.36, p_Holm 3.8e-06)
+  route set: M3 - M6 success +16.22 points (median +15.37, p_Holm 3.8e-06)
+
+=== L2, lambda 1.4  (M7 training-seed sd of success 0.09 points)
+  M1     success  32.55 ±  1.48 %   energy   0.80 kJ   T_all  104.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  22.97 ±  1.13 %   energy   5.26 kJ   T_all  110.5 s   SINR med   10.0 dB  p10    2.4 dB  PER 0.017  airtime x1.00  never 0.001
+  M3     success  59.90 ±  2.75 %   energy   8.95 kJ   T_all   89.5 s   SINR med    5.9 dB  p10   -4.7 dB  PER 0.133  airtime x1.00  never 0.064
+  M3all  success  44.09 ±  2.07 %   energy  30.12 kJ   T_all   98.1 s   SINR med   -6.2 dB  p10  -20.6 dB  PER 0.572  airtime x1.00  never 0.446
+  M4     success  27.38 ±  1.62 %   energy   5.76 kJ   T_all  108.1 s   SINR med    7.7 dB  p10    0.8 dB  PER 0.018  airtime x1.00  never 0.001
+  M5     success  53.28 ±  2.39 %   energy  12.25 kJ   T_all   93.7 s   SINR med    1.9 dB  p10  -11.5 dB  PER 0.297  airtime x1.00  never 0.175
+  M6     success  44.13 ±  1.99 %   energy  30.42 kJ   T_all   98.2 s   SINR med   -5.7 dB  p10  -21.8 dB  PER 0.567  airtime x1.00  never 0.447
+  M7     success  47.27 ±  2.37 %   energy   4.45 kJ   T_all   99.4 s   SINR med   11.2 dB  p10    2.9 dB  PER 0.011  airtime x1.00  never 0.000
+  best success: M3; M1 -28.46 (p_Holm 1.3e-05); M2 -36.84 (p_Holm 1.3e-05); M3all -15.43 (p_Holm 1.3e-05); M4 -32.67 (p_Holm 1.3e-05); M5 -6.28 (p_Holm 1.3e-05); M6 -15.99 (p_Holm 1.3e-05); M7 -12.92 (p_Holm 1.3e-05)
+  route set: M3 - M3all success +15.82 points (median +15.43, p_Holm 3.8e-06)
+  route set: M3 - M6 success +15.77 points (median +15.99, p_Holm 3.8e-06)
+
+=== L3, lambda 0.4  (M7 training-seed sd of success 0.94 points)
+  M1     success  89.40 ±  2.28 %   energy   0.45 kJ   T_all   62.5 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  38.81 ±  4.99 %   energy   4.74 kJ   T_all   99.9 s   SINR med   11.4 dB  p10    3.4 dB  PER 0.241  airtime x1.00  never 0.075
+  M3     success  80.14 ±  1.90 %   energy   6.59 kJ   T_all   58.2 s   SINR med    7.4 dB  p10   -4.0 dB  PER 0.457  airtime x1.09  never 0.267
+  M3all  success  71.27 ±  1.47 %   energy  24.38 kJ   T_all   64.4 s   SINR med   -4.2 dB  p10  -19.3 dB  PER 0.771  airtime x1.78  never 0.681
+  M4     success  35.52 ±  4.24 %   energy   5.12 kJ   T_all  100.9 s   SINR med    9.9 dB  p10    2.6 dB  PER 0.303  airtime x1.01  never 0.104
+  M5     success  80.46 ±  1.29 %   energy   8.22 kJ   T_all   57.8 s   SINR med    4.8 dB  p10   -7.9 dB  PER 0.575  airtime x88.49  never 0.403
+  M6     success  71.03 ±  1.51 %   energy  24.29 kJ   T_all   64.6 s   SINR med   -4.0 dB  p10  -18.8 dB  PER 0.773  airtime x1.96  never 0.683
+  M7     success  71.30 ±  5.80 %   energy   3.74 kJ   T_all   78.1 s   SINR med   13.3 dB  p10    4.8 dB  PER 0.186  airtime x1.00  never 0.056
+  best success: M1; M2 -52.16 (p_Holm 1.3e-05); M3 -9.15 (p_Holm 3.8e-05); M3all -17.99 (p_Holm 1.3e-05); M4 -52.16 (p_Holm 1.3e-05); M5 -9.36 (p_Holm 0.00013); M6 -17.99 (p_Holm 1.3e-05); M7 -16.09 (p_Holm 1.3e-05)
+  route set: M3 - M3all success +8.87 points (median +7.41, p_Holm 3.8e-06)
+  route set: M3 - M6 success +9.10 points (median +7.45, p_Holm 3.8e-06)
+
+=== L3, lambda 1.0  (M7 training-seed sd of success 0.36 points)
+  M1     success  47.78 ±  2.01 %   energy   0.76 kJ   T_all   97.0 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  16.77 ±  1.92 %   energy   5.29 kJ   T_all  113.4 s   SINR med   11.4 dB  p10    2.8 dB  PER 0.254  airtime x1.00  never 0.086
+  M3     success  63.18 ±  2.19 %   energy   8.98 kJ   T_all   87.1 s   SINR med    7.0 dB  p10   -5.5 dB  PER 0.480  airtime x1.03  never 0.273
+  M3all  success  59.30 ±  2.01 %   energy  28.49 kJ   T_all   90.2 s   SINR med   -6.0 dB  p10  -20.6 dB  PER 0.776  airtime x1.03  never 0.706
+  M4     success  16.10 ±  1.60 %   energy   5.77 kJ   T_all  113.9 s   SINR med    9.6 dB  p10    2.0 dB  PER 0.325  airtime x1.03  never 0.118
+  M5     success  60.57 ±  2.13 %   energy  10.62 kJ   T_all   88.3 s   SINR med    3.6 dB  p10  -11.3 dB  PER 0.612  airtime x1.03  never 0.461
+  M6     success  59.83 ±  1.96 %   energy  28.49 kJ   T_all   90.1 s   SINR med   -6.1 dB  p10  -20.7 dB  PER 0.771  airtime x1.01  never 0.700
+  M7     success  39.85 ±  3.35 %   energy   5.21 kJ   T_all  104.3 s   SINR med   11.5 dB  p10    4.1 dB  PER 0.228  airtime x1.00  never 0.066
+  best success: M3; M1 -15.24 (p_Holm 1.3e-05); M2 -45.44 (p_Holm 1.3e-05); M3all -4.48 (p_Holm 0.00097); M4 -46.68 (p_Holm 1.3e-05); M5 -3.23 (p_Holm 0.0056); M6 -4.26 (p_Holm 0.00097); M7 -23.73 (p_Holm 1.3e-05)
+  route set: M3 - M3all success +3.88 points (median +4.48, p_Holm 0.00064)
+  route set: M3 - M6 success +3.35 points (median +4.26, p_Holm 0.00064)
+
+=== L3, lambda 1.4  (M7 training-seed sd of success 0.80 points)
+  M1     success  32.55 ±  1.48 %   energy   0.80 kJ   T_all  104.8 s   SINR med    nan dB  p10    nan dB  PER nan  airtime xnan  never nan
+  M2     success  12.01 ±  1.62 %   energy   5.32 kJ   T_all  116.0 s   SINR med   11.7 dB  p10    3.4 dB  PER 0.246  airtime x1.00  never 0.076
+  M3     success  45.43 ±  1.92 %   energy   9.31 kJ   T_all   98.9 s   SINR med    7.3 dB  p10   -5.4 dB  PER 0.467  airtime x1.01  never 0.280
+  M3all  success  40.72 ±  1.75 %   energy  27.49 kJ   T_all  100.4 s   SINR med   -4.1 dB  p10  -20.9 dB  PER 0.741  airtime x1.01  never 0.661
+  M4     success  11.83 ±  1.29 %   energy   5.81 kJ   T_all  115.9 s   SINR med    9.5 dB  p10    2.1 dB  PER 0.324  airtime x1.01  never 0.111
+  M5     success  43.54 ±  1.91 %   energy  11.24 kJ   T_all   99.4 s   SINR med    3.1 dB  p10  -12.0 dB  PER 0.631  airtime x1.13  never 0.462
+  M6     success  41.08 ±  1.76 %   energy  27.28 kJ   T_all  100.4 s   SINR med   -5.0 dB  p10  -19.9 dB  PER 0.735  airtime x1.00  never 0.658
+  M7     success  27.28 ±  2.51 %   energy   5.31 kJ   T_all  110.4 s   SINR med   11.5 dB  p10    4.6 dB  PER 0.215  airtime x1.00  never 0.053
+  best success: M3; M1 -13.00 (p_Holm 0.00027); M2 -32.97 (p_Holm 1.3e-05); M3all -5.27 (p_Holm 1.9e-05); M4 -33.09 (p_Holm 0.00027); M5 -2.18 (p_Holm 0.0048); M6 -4.13 (p_Holm 1.9e-05); M7 -18.57 (p_Holm 1.3e-05)
+  route set: M3 - M3all success +4.71 points (median +5.27, p_Holm 7.6e-06)
+  route set: M3 - M6 success +4.35 points (median +4.13, p_Holm 7.6e-06)
+
+Change of success from the ideal link (points, mean over seeds; p_Holm over the 8 methods):
+  L1 lam 0.4 M1       +0.00  (p_Holm 1)
+  L1 lam 0.4 M2       +0.00  (p_Holm 1)
+  L1 lam 0.4 M3       +0.00  (p_Holm 1)
+  L1 lam 0.4 M3all    +0.00  (p_Holm 1)
+  L1 lam 0.4 M4       +0.00  (p_Holm 1)
+  L1 lam 0.4 M5       +0.00  (p_Holm 1)
+  L1 lam 0.4 M6       +0.00  (p_Holm 1)
+  L1 lam 0.4 M7       +0.00  (p_Holm 1)
+  L1 lam 1.0 M1       +0.00  (p_Holm 1)
+  L1 lam 1.0 M2       +0.00  (p_Holm 1)
+  L1 lam 1.0 M3       +0.00  (p_Holm 1)
+  L1 lam 1.0 M3all    +0.00  (p_Holm 1)
+  L1 lam 1.0 M4       +0.00  (p_Holm 1)
+  L1 lam 1.0 M5       +0.00  (p_Holm 1)
+  L1 lam 1.0 M6       +0.00  (p_Holm 1)
+  L1 lam 1.0 M7       +0.00  (p_Holm 1)
+  L1 lam 1.4 M1       +0.00  (p_Holm 1)
+  L1 lam 1.4 M2       +0.00  (p_Holm 1)
+  L1 lam 1.4 M3       +0.00  (p_Holm 1)
+  L1 lam 1.4 M3all    +0.00  (p_Holm 1)
+  L1 lam 1.4 M4       +0.00  (p_Holm 1)
+  L1 lam 1.4 M5       +0.00  (p_Holm 1)
+  L1 lam 1.4 M6       +0.00  (p_Holm 1)
+  L1 lam 1.4 M7       +0.00  (p_Holm 1)
+  L2 lam 0.4 M1       +0.00  (p_Holm 1)
+  L2 lam 0.4 M2       -2.52  (p_Holm 0.036)
+  L2 lam 0.4 M3       -7.51  (p_Holm 0.00062)
+  L2 lam 0.4 M3all   -24.13  (p_Holm 0.00062)
+  L2 lam 0.4 M4       -4.17  (p_Holm 0.0089)
+  L2 lam 0.4 M5      -10.60  (p_Holm 1.5e-05)
+  L2 lam 0.4 M6      -24.43  (p_Holm 0.00062)
+  L2 lam 0.4 M7       -0.72  (p_Holm 0.035)
+  L2 lam 1.0 M1       +0.00  (p_Holm 1)
+  L2 lam 1.0 M2       -1.52  (p_Holm 0.002)
+  L2 lam 1.0 M3      -13.43  (p_Holm 0.00044)
+  L2 lam 1.0 M3all   -35.33  (p_Holm 1.5e-05)
+  L2 lam 1.0 M4       -2.81  (p_Holm 0.00079)
+  L2 lam 1.0 M5      -24.78  (p_Holm 1.5e-05)
+  L2 lam 1.0 M6      -35.29  (p_Holm 1.5e-05)
+  L2 lam 1.0 M7       -1.60  (p_Holm 0.002)
+  L2 lam 1.4 M1       +0.00  (p_Holm 1)
+  L2 lam 1.4 M2       -1.20  (p_Holm 0.002)
+  L2 lam 1.4 M3      -10.43  (p_Holm 1.5e-05)
+  L2 lam 1.4 M3all   -27.93  (p_Holm 1.5e-05)
+  L2 lam 1.4 M4       -1.19  (p_Holm 0.0012)
+  L2 lam 1.4 M5      -22.05  (p_Holm 1.5e-05)
+  L2 lam 1.4 M6      -27.95  (p_Holm 1.5e-05)
+  L2 lam 1.4 M7       -1.74  (p_Holm 0.0013)
+  L3 lam 0.4 M1       +0.00  (p_Holm 1)
+  L3 lam 0.4 M2      -36.73  (p_Holm 1.5e-05)
+  L3 lam 0.4 M3      -19.86  (p_Holm 1.5e-05)
+  L3 lam 0.4 M3all   -28.73  (p_Holm 0.00044)
+  L3 lam 0.4 M4      -46.49  (p_Holm 0.00044)
+  L3 lam 0.4 M5      -19.54  (p_Holm 0.00044)
+  L3 lam 0.4 M6      -28.97  (p_Holm 0.00044)
+  L3 lam 0.4 M7      -25.70  (p_Holm 1.5e-05)
+  L3 lam 1.0 M1       +0.00  (p_Holm 1)
+  L3 lam 1.0 M2      -16.05  (p_Holm 1.5e-05)
+  L3 lam 1.0 M3      -29.83  (p_Holm 1.5e-05)
+  L3 lam 1.0 M3all   -39.37  (p_Holm 1.5e-05)
+  L3 lam 1.0 M4      -22.47  (p_Holm 1.5e-05)
+  L3 lam 1.0 M5      -35.90  (p_Holm 1.5e-05)
+  L3 lam 1.0 M6      -38.81  (p_Holm 1.5e-05)
+  L3 lam 1.0 M7      -27.15  (p_Holm 1.5e-05)
+  L3 lam 1.4 M1       +0.00  (p_Holm 1)
+  L3 lam 1.4 M2      -12.16  (p_Holm 0.00018)
+  L3 lam 1.4 M3      -24.91  (p_Holm 1.5e-05)
+  L3 lam 1.4 M3all   -31.29  (p_Holm 1.5e-05)
+  L3 lam 1.4 M4      -16.74  (p_Holm 1.5e-05)
+  L3 lam 1.4 M5      -31.79  (p_Holm 1.5e-05)
+  L3 lam 1.4 M6      -31.00  (p_Holm 1.5e-05)
+  L3 lam 1.4 M7      -21.73  (p_Holm 1.5e-05)

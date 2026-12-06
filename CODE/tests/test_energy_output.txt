@@ -1,0 +1,63 @@
+PASS  test_constant_model_switches
+PASS  test_each_switch_zeroes_only_its_component
+PASS  test_hand_auv_energy_period
+PASS  test_hand_listen_energy
+PASS  test_hand_node_mcu_energy
+PASS  test_hand_propulsion_power
+PASS  test_hand_radio_energy
+PASS  test_hand_relative_velocity
+PASS  test_hand_server_compute_energy
+PASS  test_hou_low_case_day1_values
+PASS  test_impl_cruz_endurance
+PASS  test_impl_cruz_optimal_speed
+PASS  test_impl_hover_and_d8
+PASS  test_msmu_local_compute_energy
+PASS  test_msmu_transmit_energy
+PASS  test_node_energy_break_even_info
+PASS  test_size_of_terms_info
+PASS  test_validation_other_vehicles
+
+check                                                              computed   expected     tol  kind
+AUV energy, 10 s move + 5 s hover [J]                               301.666     301.66    0.01  HAND
+Listen energy 5 mW, 300 s [J]                                           1.5        1.5   1e-12  HAND
+Listen energy 285 mW, 300 s [J]                                        85.5       85.5   1e-09  HAND
+MCU run power 60 MHz [W]                                             0.1584     0.1584   1e-12  HAND
+Node compute 2e9 cycles, 60 MHz [J]                                    5.28       5.28   1e-09  HAND
+Node compute 2e9 cycles, 216 MHz [J]                                5.80556     5.8056   0.001  HAND
+Node compute, old kappa form, 60 MHz [J]                            0.00072    0.00072   1e-15  HAND
+MCU / kappa node energy ratio, 60 MHz                               7333.33          -       -  INFO
+MARES power at 0.66 m/s [W]                                         22.6666     22.666   0.001  HAND
+MARES power at 1.5 m/s [W]                                              105        105   1e-09  HAND
+MARES energy per metre at 0.66 m/s [J/m]                            34.3433     34.343   0.001  HAND
+Airtime 2e5 bit at 13.9 kbit/s [s]                                  14.3885     14.388   0.001  HAND
+Transmit energy 2.8 W [J]                                           40.2878     40.288   0.001  HAND
+Receive energy 0.8 W [J]                                            11.5108     11.511   0.001  HAND
+Relative speed [m/s]                                                1.11803      1.118  0.0001  HAND
+Relative speed, head current [m/s]                                      1.5        1.5   1e-12  HAND
+Compute energy, kappa 1e-28 [J]                                       0.035      0.035   1e-12  HAND
+Compute energy, kappa 1.25e-26 [J]                                    4.375      4.375   1e-09  HAND
+Compute time [s]                                                       0.35       0.35   1e-12  HAND
+HOU drag power at 3 kn [W]                                          8.60944       8.61   0.005  CALC-DAY1 §4
+HOU hover drag vs 0.5 m/s current [W]                              0.292756      0.293  0.0005  CALC-DAY1 §4
+HOU K/eta [kg/m]                                                    2.34205       2.34   0.005  CALC-DAY1 §11
+MARES endurance at 0.66 m/s [h] (CRUZ: >26 h)                       26.4707          -       -  IMPLEMENTATION
+MARES optimal speed [m/s] (CRUZ 0.66)                              0.655185       0.66    0.01  IMPLEMENTATION
+Hover power, still water = p_hotel input [W]                             15         15   1e-12  IMPLEMENTATION
+D8 constant model, energy per metre at 6 m/s [J/m]                        7          7   1e-12  IMPLEMENTATION
+MSMU all-local users checked [count]                                   1059          -       -  DATASET
+MSMU local compute energy, max |rel. error|                     2.12823e-07          0   1e-05  DATASET MSMU E_swarm
+MSMU all-offload users checked [count]                                10297          -       -  DATASET
+MSMU transmit energy, max |rel. error|                           2.7674e-06          0   1e-05  DATASET MSMU E_swarm
+Break-even c_b, 60 MHz, peripherals enabled [cycles/bit]            76302.6          -       -  INFO
+Break-even c_b, 60 MHz, peripherals disabled [cycles/bit]            159240          -       -  INFO
+Break-even c_b, 216 MHz, peripherals enabled [cycles/bit]           69395.2          -       -  INFO
+AUV hover energy per 15 s slot [J]                                      225          -       -  INFO
+Transmit energy, 2e5-bit task at 2.8 W [J]                          40.2878          -       -  INFO
+Node compute, default task 2e9 cycles at 60 MHz [J]                    5.28          -       -  INFO
+REMUS 100: MARES model at 1.86 m/s [W] (datasheet ~150 W)           186.596          -       -  VALIDATION
+REMUS 100: relative error [%]                                       24.3974          -       -  VALIDATION ERROR
+Tethys: MARES drag only at 0.96 m/s [W] (measured ~12 W)             23.593          -       -  VALIDATION
+Tethys: relative error [%]                                           96.608          -       -  VALIDATION ERROR
+MARES cubic model at 6 m/s [W] (D8 Table 3: 42 W)                      5775          -       -  INFO
+
+18 passed, 0 skipped, 0 failed (of 18)

@@ -1,0 +1,27 @@
+{
+  "hp": {
+    "h1": 400,
+    "h2": 300,
+    "lr_actor": 0.001,
+    "lr_critic": 0.002,
+    "tau": 0.001,
+    "gamma": 0.9,
+    "batch": 64,
+    "sigma": 0.05,
+    "buffer": 100000,
+    "max_episodes": 2000,
+    "budget_s": 7200.0,
+    "conv_window": 100,
+    "conv_tol": 0.01
+  },
+  "omega": 0.7,
+  "seed": 0,
+  "hand": false,
+  "config_hash": "a0e3f7b35032",
+  "with_cycles": false,
+  "s_dim": 7,
+  "a_dim": 4,
+  "train_s": 408.47341537475586,
+  "converged_at": 200,
+  "stopped": "episodes"
+}

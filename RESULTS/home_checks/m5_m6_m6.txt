@@ -1,0 +1,27 @@
+D6.1 fidelity checks for M5 and M6 (3 Dec 2026). VALIDATION-type seeds only (not results).
+
+M5 – A2 reports for its MCMF heuristic (HEU) an Exceed_ratio (heuristic cost / optimal cost) of 1.13–1.22 on its
+optimal test sets, 1.22 on gt3s6u (3 servers, 6 users) [VERIFIED: A2, Table I, p.10275; read from
+NOTES/figure_readings/A2_p10275_tableI.png]. A2's instance generator is not in the paper, so the check is made at
+A2's scale in OUR cost model: 3 AUV servers + the buoy, 6 nodes with one task each (MSMU sizes), random positions in
+the default-density square; ratio = heuristic objective / exhaustive optimum over all 5^6 = 15 625 route combinations,
+both with M5's own FCFS objective. 100 instances (seeds 0–99), alpha 0.5 and 0.9, n_init 10.
+
+M6 – A12 proves an [O(1/V), O(V)] trade-off: the time-average penalty approaches its optimum as O(1/V) while the
+queue backlog grows as O(V) (A12 §IV; same structure in Q-TOP Theorem 2). Check in our default scenario, validation
+seeds 0–4: time-average total backlog (sum of remaining work over all resources, seconds, at each slot start of the
+arrival slots 0–9) and mean estimated task delay (the penalty term), for V from 0.01 to 1e4.
+
+Run: python3 CODE/experiments/home_checks_m5_m6.py   ->  RESULTS/home_checks/m5_m6.txt
+
+
+M6 – V trend, default scenario, seeds 0–4
+         V  avg total backlog [s]  mean est. delay [s]  success
+      0.01                  724.2                61.00    94.7%
+       0.1                  721.8                60.89    94.8%
+         1                  724.4                60.55    95.2%
+        10                  741.1                59.75    96.2%
+       100                  794.9                60.05    97.9%
+      1000                  813.6                60.33    99.2%
+     10000                  814.6                60.44    99.1%
+  A12 / Q-TOP theory: penalty (delay) falls towards its optimum as O(1/V); backlog grows as O(V)

@@ -1,0 +1,43 @@
+ep     0 reward    -335.82 success 1.000 mean α 0.507 train 0 s
+ep    50 reward    -561.01 success 1.000 mean α 0.290 train 31 s
+ep   100 reward    -764.42 success 1.000 mean α 0.320 train 64 s
+ep   150 reward    -524.94 success 1.000 mean α 0.361 train 96 s
+ep   200 reward    -358.75 success 1.000 mean α 0.401 train 131 s
+ep   250 reward    -330.14 success 1.000 mean α 0.445 train 166 s
+ep   300 reward    -745.58 success 1.000 mean α 0.344 train 199 s
+ep   350 reward    -577.69 success 1.000 mean α 0.240 train 230 s
+ep   400 reward    -552.84 success 1.000 mean α 0.384 train 263 s
+ep   450 reward    -517.00 success 1.000 mean α 0.466 train 297 s
+ep   500 reward    -478.51 success 1.000 mean α 0.297 train 330 s
+ep   550 reward    -257.59 success 1.000 mean α 0.410 train 365 s
+ep   600 reward    -510.73 success 1.000 mean α 0.427 train 398 s
+ep   650 reward    -382.72 success 1.000 mean α 0.350 train 431 s
+ep   700 reward    -656.59 success 1.000 mean α 0.419 train 462 s
+ep   750 reward    -375.83 success 1.000 mean α 0.641 train 493 s
+ep   800 reward    -483.22 success 1.000 mean α 0.401 train 524 s
+chunk done: 826 episodes, train 540 s, converged_at 228, stopped None
+ep   850 reward    -555.82 success 1.000 mean α 0.439 train 555 s
+ep   900 reward    -480.02 success 1.000 mean α 0.433 train 583 s
+ep   950 reward    -454.28 success 1.000 mean α 0.535 train 610 s
+ep  1000 reward    -671.94 success 1.000 mean α 0.421 train 637 s
+ep  1050 reward    -522.34 success 1.000 mean α 0.457 train 665 s
+ep  1100 reward    -654.84 success 1.000 mean α 0.601 train 694 s
+ep  1150 reward    -488.32 success 1.000 mean α 0.446 train 723 s
+ep  1200 reward    -504.07 success 1.000 mean α 0.471 train 752 s
+ep  1250 reward    -320.27 success 1.000 mean α 0.259 train 780 s
+ep  1300 reward    -515.07 success 1.000 mean α 0.301 train 809 s
+ep  1350 reward    -455.74 success 1.000 mean α 0.441 train 837 s
+ep  1400 reward    -387.35 success 1.000 mean α 0.335 train 863 s
+ep  1450 reward    -427.84 success 1.000 mean α 0.507 train 891 s
+ep  1500 reward    -620.67 success 1.000 mean α 0.264 train 919 s
+ep  1550 reward    -807.84 success 1.000 mean α 0.414 train 949 s
+ep  1600 reward    -489.04 success 1.000 mean α 0.343 train 977 s
+ep  1650 reward    -692.33 success 1.000 mean α 0.477 train 1004 s
+ep  1700 reward    -434.57 success 1.000 mean α 0.373 train 1033 s
+ep  1750 reward    -439.45 success 1.000 mean α 0.413 train 1061 s
+chunk done: 1786 episodes, train 1080 s, converged_at 228, stopped None
+ep  1800 reward    -516.08 success 1.000 mean α 0.429 train 1089 s
+ep  1850 reward    -773.48 success 1.000 mean α 0.602 train 1118 s
+ep  1900 reward    -669.18 success 1.000 mean α 0.322 train 1147 s
+ep  1950 reward    -542.30 success 1.000 mean α 0.343 train 1174 s
+chunk done: 2000 episodes, train 1202 s, converged_at 228, stopped episodes

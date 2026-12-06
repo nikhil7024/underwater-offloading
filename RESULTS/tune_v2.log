@@ -1,0 +1,239 @@
+M1 {} seed 0: success 0.429 (0.0 s)
+M1 {} seed 1: success 0.447 (0.0 s)
+M1 {} seed 2: success 0.534 (0.0 s)
+M1 {} seed 3: success 0.500 (0.0 s)
+M1 {} seed 4: success 0.411 (0.0 s)
+M1 {} seed 5: success 0.589 (0.0 s)
+M1 {} seed 6: success 0.470 (0.0 s)
+M1 {} seed 7: success 0.461 (0.0 s)
+M1 {} seed 8: success 0.492 (0.0 s)
+M1 {} seed 9: success 0.542 (0.0 s)
+M2 {} seed 0: success 0.321 (0.0 s)
+M2 {} seed 1: success 0.326 (0.0 s)
+M2 {} seed 2: success 0.376 (0.0 s)
+M2 {} seed 3: success 0.348 (0.0 s)
+M2 {} seed 4: success 0.295 (0.0 s)
+M2 {} seed 5: success 0.440 (0.0 s)
+M2 {} seed 6: success 0.315 (0.0 s)
+M2 {} seed 7: success 0.330 (0.0 s)
+M2 {} seed 8: success 0.286 (0.0 s)
+M2 {} seed 9: success 0.384 (0.0 s)
+M3 {} seed 0: success 0.866 (0.1 s)
+M3 {} seed 1: success 0.991 (0.0 s)
+M3 {} seed 2: success 1.000 (0.0 s)
+M3 {} seed 3: success 1.000 (0.0 s)
+M3 {} seed 4: success 0.915 (0.0 s)
+M3 {} seed 5: success 0.958 (0.0 s)
+M3 {} seed 6: success 0.904 (0.0 s)
+M3 {} seed 7: success 0.990 (0.0 s)
+M3 {} seed 8: success 0.930 (0.0 s)
+M3 {} seed 9: success 0.989 (0.0 s)
+M4 {"eta": 8056.0} seed 0: success 0.397 (0.0 s)
+M4 {"eta": 8056.0} seed 1: success 0.326 (0.0 s)
+M4 {"eta": 8056.0} seed 2: success 0.476 (0.0 s)
+M4 {"eta": 8056.0} seed 3: success 0.404 (0.0 s)
+M4 {"eta": 8056.0} seed 4: success 0.375 (0.0 s)
+M4 {"eta": 8056.0} seed 5: success 0.500 (0.0 s)
+M4 {"eta": 8056.0} seed 6: success 0.402 (0.0 s)
+M4 {"eta": 8056.0} seed 7: success 0.403 (0.0 s)
+M4 {"eta": 8056.0} seed 8: success 0.322 (0.0 s)
+M4 {"eta": 8056.0} seed 9: success 0.384 (0.0 s)
+M4 {"eta": 9521.0} seed 0: success 0.397 (0.0 s)
+M4 {"eta": 9521.0} seed 1: success 0.326 (0.0 s)
+M4 {"eta": 9521.0} seed 2: success 0.476 (0.0 s)
+M4 {"eta": 9521.0} seed 3: success 0.404 (0.0 s)
+M4 {"eta": 9521.0} seed 4: success 0.375 (0.0 s)
+M4 {"eta": 9521.0} seed 5: success 0.500 (0.0 s)
+M4 {"eta": 9521.0} seed 6: success 0.402 (0.0 s)
+M4 {"eta": 9521.0} seed 7: success 0.403 (0.0 s)
+M4 {"eta": 9521.0} seed 8: success 0.322 (0.0 s)
+M4 {"eta": 9521.0} seed 9: success 0.384 (0.0 s)
+M4 {"eta": 10986.0} seed 0: success 0.397 (0.0 s)
+M4 {"eta": 10986.0} seed 1: success 0.326 (0.0 s)
+M4 {"eta": 10986.0} seed 2: success 0.476 (0.0 s)
+M4 {"eta": 10986.0} seed 3: success 0.404 (0.0 s)
+M4 {"eta": 10986.0} seed 4: success 0.375 (0.0 s)
+M4 {"eta": 10986.0} seed 5: success 0.500 (0.0 s)
+M4 {"eta": 10986.0} seed 6: success 0.402 (0.0 s)
+M4 {"eta": 10986.0} seed 7: success 0.403 (0.0 s)
+M4 {"eta": 10986.0} seed 8: success 0.327 (0.0 s)
+M4 {"eta": 10986.0} seed 9: success 0.384 (0.0 s)
+M4 {"eta": 12451.0} seed 0: success 0.397 (0.0 s)
+M4 {"eta": 12451.0} seed 1: success 0.326 (0.0 s)
+M4 {"eta": 12451.0} seed 2: success 0.476 (0.0 s)
+M4 {"eta": 12451.0} seed 3: success 0.404 (0.0 s)
+M4 {"eta": 12451.0} seed 4: success 0.375 (0.0 s)
+M4 {"eta": 12451.0} seed 5: success 0.500 (0.0 s)
+M4 {"eta": 12451.0} seed 6: success 0.402 (0.0 s)
+M4 {"eta": 12451.0} seed 7: success 0.408 (0.0 s)
+M4 {"eta": 12451.0} seed 8: success 0.327 (0.0 s)
+M4 {"eta": 12451.0} seed 9: success 0.384 (0.0 s)
+M4 {"eta": 58000.0} seed 0: success 0.397 (0.0 s)
+M4 {"eta": 58000.0} seed 1: success 0.326 (0.0 s)
+M4 {"eta": 58000.0} seed 2: success 0.476 (0.0 s)
+M4 {"eta": 58000.0} seed 3: success 0.404 (0.0 s)
+M4 {"eta": 58000.0} seed 4: success 0.375 (0.0 s)
+M4 {"eta": 58000.0} seed 5: success 0.500 (0.0 s)
+M4 {"eta": 58000.0} seed 6: success 0.402 (0.0 s)
+M4 {"eta": 58000.0} seed 7: success 0.408 (0.0 s)
+M4 {"eta": 58000.0} seed 8: success 0.327 (0.0 s)
+M4 {"eta": 58000.0} seed 9: success 0.384 (0.0 s)
+M5 {"alpha": 0.3} seed 0: success 0.629 (0.5 s)
+M5 {"alpha": 0.3} seed 1: success 0.679 (0.5 s)
+M5 {"alpha": 0.3} seed 2: success 0.735 (0.4 s)
+M5 {"alpha": 0.3} seed 3: success 0.712 (0.4 s)
+M5 {"alpha": 0.3} seed 4: success 0.661 (0.5 s)
+M5 {"alpha": 0.3} seed 5: success 0.768 (0.3 s)
+M5 {"alpha": 0.3} seed 6: success 0.662 (0.4 s)
+M5 {"alpha": 0.3} seed 7: success 0.665 (0.4 s)
+M5 {"alpha": 0.3} seed 8: success 0.729 (0.4 s)
+M5 {"alpha": 0.3} seed 9: success 0.726 (0.4 s)
+M5 {"alpha": 0.5} seed 0: success 0.781 (0.4 s)
+M5 {"alpha": 0.5} seed 1: success 0.828 (0.4 s)
+M5 {"alpha": 0.5} seed 2: success 0.915 (0.3 s)
+M5 {"alpha": 0.5} seed 3: success 0.869 (0.3 s)
+M5 {"alpha": 0.5} seed 4: success 0.777 (0.4 s)
+M5 {"alpha": 0.5} seed 5: success 0.899 (0.3 s)
+M5 {"alpha": 0.5} seed 6: success 0.817 (0.4 s)
+M5 {"alpha": 0.5} seed 7: success 0.859 (0.4 s)
+M5 {"alpha": 0.5} seed 8: success 0.829 (0.4 s)
+M5 {"alpha": 0.5} seed 9: success 0.879 (0.3 s)
+M5 {"alpha": 0.7} seed 0: success 0.902 (0.4 s)
+M5 {"alpha": 0.7} seed 1: success 0.879 (0.4 s)
+M5 {"alpha": 0.7} seed 2: success 0.974 (0.3 s)
+M5 {"alpha": 0.7} seed 3: success 0.949 (0.4 s)
+M5 {"alpha": 0.7} seed 4: success 0.862 (0.5 s)
+M5 {"alpha": 0.7} seed 5: success 0.952 (0.6 s)
+M5 {"alpha": 0.7} seed 6: success 0.918 (0.4 s)
+M5 {"alpha": 0.7} seed 7: success 0.937 (0.4 s)
+M5 {"alpha": 0.7} seed 8: success 0.915 (0.4 s)
+M5 {"alpha": 0.7} seed 9: success 0.937 (0.4 s)
+M5 {"alpha": 0.9} seed 0: success 0.938 (0.5 s)
+M5 {"alpha": 0.9} seed 1: success 0.958 (0.4 s)
+M5 {"alpha": 0.9} seed 2: success 0.984 (0.3 s)
+M5 {"alpha": 0.9} seed 3: success 0.985 (0.4 s)
+M5 {"alpha": 0.9} seed 4: success 0.938 (0.4 s)
+M5 {"alpha": 0.9} seed 5: success 0.988 (0.3 s)
+M5 {"alpha": 0.9} seed 6: success 0.950 (0.4 s)
+M5 {"alpha": 0.9} seed 7: success 0.976 (0.4 s)
+M5 {"alpha": 0.9} seed 8: success 0.960 (0.4 s)
+M5 {"alpha": 0.9} seed 9: success 0.989 (0.3 s)
+M5 {"alpha": 1.0} seed 0: success 0.906 (0.4 s)
+M5 {"alpha": 1.0} seed 1: success 0.888 (0.4 s)
+M5 {"alpha": 1.0} seed 2: success 0.894 (0.3 s)
+M5 {"alpha": 1.0} seed 3: success 0.980 (0.4 s)
+M5 {"alpha": 1.0} seed 4: success 0.839 (0.4 s)
+M5 {"alpha": 1.0} seed 5: success 0.976 (0.3 s)
+M5 {"alpha": 1.0} seed 6: success 0.936 (0.4 s)
+M5 {"alpha": 1.0} seed 7: success 0.922 (0.3 s)
+M5 {"alpha": 1.0} seed 8: success 0.925 (0.3 s)
+M5 {"alpha": 1.0} seed 9: success 0.968 (0.3 s)
+M6 {"V": 0.1} seed 0: success 0.902 (0.1 s)
+M6 {"V": 0.1} seed 1: success 0.930 (0.1 s)
+M6 {"V": 0.1} seed 2: success 0.989 (0.1 s)
+M6 {"V": 0.1} seed 3: success 0.995 (0.1 s)
+M6 {"V": 0.1} seed 4: success 0.862 (0.1 s)
+M6 {"V": 0.1} seed 5: success 1.000 (0.0 s)
+M6 {"V": 0.1} seed 6: success 0.900 (0.1 s)
+M6 {"V": 0.1} seed 7: success 0.981 (0.1 s)
+M6 {"V": 0.1} seed 8: success 0.965 (0.1 s)
+M6 {"V": 0.1} seed 9: success 0.995 (0.1 s)
+M6 {"V": 1.0} seed 0: success 0.906 (0.1 s)
+M6 {"V": 1.0} seed 1: success 0.940 (0.1 s)
+M6 {"V": 1.0} seed 2: success 0.995 (0.1 s)
+M6 {"V": 1.0} seed 3: success 0.995 (0.1 s)
+M6 {"V": 1.0} seed 4: success 0.866 (0.1 s)
+M6 {"V": 1.0} seed 5: success 1.000 (0.0 s)
+M6 {"V": 1.0} seed 6: success 0.895 (0.1 s)
+M6 {"V": 1.0} seed 7: success 0.985 (0.1 s)
+M6 {"V": 1.0} seed 8: success 0.970 (0.1 s)
+M6 {"V": 1.0} seed 9: success 0.995 (0.1 s)
+M6 {"V": 10.0} seed 0: success 0.924 (0.1 s)
+M6 {"V": 10.0} seed 1: success 0.977 (0.1 s)
+M6 {"V": 10.0} seed 2: success 0.995 (0.1 s)
+M6 {"V": 10.0} seed 3: success 0.995 (0.1 s)
+M6 {"V": 10.0} seed 4: success 0.888 (0.1 s)
+M6 {"V": 10.0} seed 5: success 1.000 (0.0 s)
+M6 {"V": 10.0} seed 6: success 0.922 (0.1 s)
+M6 {"V": 10.0} seed 7: success 0.990 (0.1 s)
+M6 {"V": 10.0} seed 8: success 0.985 (0.1 s)
+M6 {"V": 10.0} seed 9: success 1.000 (0.1 s)
+M6 {"V": 100.0} seed 0: success 0.946 (0.1 s)
+M6 {"V": 100.0} seed 1: success 0.986 (0.1 s)
+M6 {"V": 100.0} seed 2: success 1.000 (0.1 s)
+M6 {"V": 100.0} seed 3: success 1.000 (0.1 s)
+M6 {"V": 100.0} seed 4: success 0.884 (0.1 s)
+M6 {"V": 100.0} seed 5: success 1.000 (0.0 s)
+M6 {"V": 100.0} seed 6: success 0.963 (0.1 s)
+M6 {"V": 100.0} seed 7: success 1.000 (0.1 s)
+M6 {"V": 100.0} seed 8: success 1.000 (0.1 s)
+M6 {"V": 100.0} seed 9: success 1.000 (0.1 s)
+M6 {"V": 1000.0} seed 0: success 0.951 (0.1 s)
+M6 {"V": 1000.0} seed 1: success 0.986 (0.1 s)
+M6 {"V": 1000.0} seed 2: success 1.000 (0.1 s)
+M6 {"V": 1000.0} seed 3: success 1.000 (0.1 s)
+M6 {"V": 1000.0} seed 4: success 0.893 (0.1 s)
+M6 {"V": 1000.0} seed 5: success 1.000 (0.0 s)
+M6 {"V": 1000.0} seed 6: success 0.982 (0.1 s)
+M6 {"V": 1000.0} seed 7: success 1.000 (0.1 s)
+M6 {"V": 1000.0} seed 8: success 1.000 (0.1 s)
+M6 {"V": 1000.0} seed 9: success 1.000 (0.1 s)
+method params             seeds  success %     sd   energy J  delay s
+M1     {}                    10      48.76   5.55      23262     73.0
+M2     {}                    10      34.22   4.66      27934     77.0
+M3     {}                    10      95.44   4.77      31948     60.9
+M4     {"eta": 10986.0}      10      39.94   5.54      31932     74.6
+M4     {"eta": 12451.0}      10      39.99   5.55      30806     74.6
+M4     {"eta": 58000.0}      10      39.99   5.55      28512     74.5
+M4     {"eta": 8056.0}       10      39.89   5.62      33983     74.6
+M4     {"eta": 9521.0}       10      39.89   5.62      33100     74.5
+M5     {"alpha": 0.3}        10      69.67   4.35      25212     61.4
+M5     {"alpha": 0.5}        10      84.53   4.69      26870     60.6
+M5     {"alpha": 0.7}        10      92.24   3.46      28475     59.4
+M5     {"alpha": 0.9}        10      96.65   2.06      31101     58.1
+M5     {"alpha": 1.0}        10      92.36   4.42      48482     58.2
+M6     {"V": 0.1}            10      95.18   4.97      55589     57.9
+M6     {"V": 1.0}            10      95.47   4.95      55554     57.9
+M6     {"V": 10.0}           10      96.76   4.04      53476     58.2
+M6     {"V": 100.0}          10      97.80   3.80      49614     59.7
+M6     {"V": 1000.0}         10      98.12   3.47      47758     60.5
+
+Chosen (validation seeds 0-9):
+{
+  "M1": {
+    "params": {},
+    "success_pct": 48.76,
+    "energy_j": 23262.5
+  },
+  "M2": {
+    "params": {},
+    "success_pct": 34.22,
+    "energy_j": 27933.7
+  },
+  "M3": {
+    "params": {},
+    "success_pct": 95.44,
+    "energy_j": 31948.0
+  },
+  "M4": {
+    "params": {
+      "eta": 58000.0
+    },
+    "success_pct": 39.99,
+    "energy_j": 28511.9
+  },
+  "M5": {
+    "params": {
+      "alpha": 0.9
+    },
+    "success_pct": 96.65,
+    "energy_j": 31101.0
+  },
+  "M6": {
+    "params": {
+      "V": 1000.0
+    },
+    "success_pct": 98.12,
+    "energy_j": 47758.4
+  }
+}

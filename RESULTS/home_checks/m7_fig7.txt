@@ -1,0 +1,61 @@
+D6.1 home-setting check for M7 against [A8] Fig. 7 (p.60640): total weighted cost (delay + energy) vs task data
+size for DDPG, Locally and Offloading (A8's AC is not rebuilt).
+
+Setting: CODE/experiments/a8_home_L{10000,100000,1000000}B.json = a8_home.json (A8 Table 2 as far as our simulator
+allows) with every task L = 1e4 / 1e5 / 1e6 bytes and 20000 s slots, so no queue carries over between slots (A8's delay
+model has none). Within a slot the 4 nodes share the AUV modem first-come-first-served (A8: OFDMA).
+M7 = one actor per size, trained 800 episodes with A8's DDPG settings and omega 0.7 (RESULTS/M7_home_fig7/L<B>B/).
+Cost per run = (1 - omega) * sum of task delays [s] + omega * dynamic energy [J] (all components except the constant
+AUV hover and node listen terms), the quantity A8's reward z(t) sums (FIDELITY_M7). Seeds 0-9 (home check only).
+
+Run: python3 CODE/experiments/home_check_m7_fig7.py  ->  RESULTS/home_checks/m7_fig7.txt
+
+A. Common accounting (AUV receive energy ON, EVO 0.8 W)
+ L [byte] method        cost mean      ± sd   Σdelay s   E dyn J  mean α  A8 Fig.7
+    10000 DDPG              228.7      23.3      573.0      81.1   0.062       ≈20
+    10000 LOCAL             222.0      23.2      592.0      63.4     nan       ≈25
+    10000 OFFLOADING       1055.0     127.8     2177.0     574.2     nan       ≈35
+   100000 DDPG             2254.9     233.8     5844.3     716.6   0.065      ≈175
+   100000 LOCAL            2219.7     232.4     5920.0     633.9     nan      ≈265
+   100000 OFFLOADING      10526.1    1275.7    21689.6    5741.8     nan      ≈450
+  1000000 DDPG            22197.0    2324.2    59200.0    6338.5   0.009     ≈1770
+  1000000 LOCAL           22197.0    2324.2    59200.0    6338.5     nan     ≈2265
+  1000000 OFFLOADING     105236.8   12754.0   216814.8   57417.6     nan     ≈3000
+growth per decade DDPG       : x9.86, x9.84
+growth per decade LOCAL      : x10.00, x10.00
+growth per decade OFFLOADING : x9.98, x10.00
+L   10000 B: DDPG/LOCAL 1.030, OFFLOADING/LOCAL 4.753
+L  100000 B: DDPG/LOCAL 1.016, OFFLOADING/LOCAL 4.742
+L 1000000 B: DDPG/LOCAL 1.000, OFFLOADING/LOCAL 4.741
+
+
+Cause check (L = 1e5 bytes, seeds 0-4): cost of a fixed offload fraction a for every task
+    a  cost, AUV receive energy ON  cost, OFF (A8 accounting)
+  0.0                       2282.0                     2282.0
+  0.1                       2480.7                     2072.7
+  0.2                       2936.3                     2120.3
+  0.3                       3676.2                     2452.1
+  0.4                       4605.3                     2973.2
+  0.5                       5642.4                     3602.3
+  0.7                       7716.6                     4860.4
+  1.0                      10827.9                     6747.6
+best a with receive ON: 0.0 (cost 2282.0); with receive OFF: 0.1 (cost 2072.7)
+
+B. A8 accounting (AUV receive energy OFF); DDPG retrained on it
+ L [byte] method        cost mean      ± sd   Σdelay s   E dyn J  mean α  A8 Fig.7
+    10000 DDPG              200.8      22.3      542.4      54.5   0.143       ≈20
+    10000 LOCAL             222.0      23.2      592.0      63.4     nan       ≈25
+    10000 OFFLOADING        657.4      95.0     2177.0       6.1     nan       ≈35
+   100000 DDPG             2076.5     224.9     5609.5     562.4   0.154      ≈175
+   100000 LOCAL            2219.7     232.4     5920.0     633.9     nan      ≈265
+   100000 OFFLOADING       6549.7     947.5    21689.6      61.1     nan      ≈450
+  1000000 DDPG            22197.0    2324.2    59200.0    6338.5   0.000     ≈1770
+  1000000 LOCAL           22197.0    2324.2    59200.0    6338.5     nan     ≈2265
+  1000000 OFFLOADING      65472.3    9472.3   216814.8     611.2     nan     ≈3000
+growth per decade DDPG       : x10.34, x10.69
+growth per decade LOCAL      : x10.00, x10.00
+growth per decade OFFLOADING : x9.96, x10.00
+L   10000 B: DDPG/LOCAL 0.905, OFFLOADING/LOCAL 2.962
+L  100000 B: DDPG/LOCAL 0.935, OFFLOADING/LOCAL 2.951
+L 1000000 B: DDPG/LOCAL 1.000, OFFLOADING/LOCAL 2.950
+

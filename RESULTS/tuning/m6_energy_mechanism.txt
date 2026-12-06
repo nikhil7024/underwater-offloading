@@ -1,0 +1,7 @@
+Review 3 Dec #7: why M6 has the highest energy. Validation seeds 0-9, default_M.json (per-task c_b), tuned
+parameters. Uplink = first acoustic hop from the node (to the chosen AUV, or direct to the buoy). Means over 10 seeds.
+m   total kJ node_tx kJ hover kJ tot-hover kJ AUV up/run non-nearest AUV % uplinks/run  >1 km %      d25/50/75 m
+M1     23.26       0.00    22.50         0.76        0.0               nan         0.0      nan   nan/ nan/ nan
+M3     31.95       7.64    22.50         9.45       74.4               0.0        91.5     28.2   563/ 797/1012
+M5     31.10       6.83    22.50         8.60       70.5              37.4        85.8     42.8   697/ 952/1405
+M6     47.76      23.39    22.50        25.26       76.0              71.1        91.4     74.1   987/1641/2356

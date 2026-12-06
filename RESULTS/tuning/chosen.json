@@ -1,0 +1,46 @@
+{
+  "M1": {
+    "params": {},
+    "success_pct": 48.76,
+    "energy_j": 23262.5
+  },
+  "M2": {
+    "params": {},
+    "success_pct": 34.22,
+    "energy_j": 27933.7
+  },
+  "M3": {
+    "params": {},
+    "success_pct": 95.44,
+    "energy_j": 31948.0
+  },
+  "M4": {
+    "params": {
+      "eta": 58000.0
+    },
+    "success_pct": 39.99,
+    "energy_j": 28511.9
+  },
+  "M5": {
+    "params": {
+      "alpha": 0.9
+    },
+    "success_pct": 96.65,
+    "energy_j": 31101.0
+  },
+  "M6": {
+    "params": {
+      "V": 1000.0
+    },
+    "success_pct": 98.12,
+    "energy_j": 47758.4
+  },
+  "M7": {
+    "params": {
+      "omega": 0.3,
+      "state": "backlog"
+    },
+    "success_pct": 66.44,
+    "energy_j": 26222.8
+  }
+}

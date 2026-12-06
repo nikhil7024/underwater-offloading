@@ -1,0 +1,7 @@
+D6.4 review probes, re-run by us (validation seeds 0-9, default_M.json with per-task c_b; tuned parameters).
+(1) Action-space bound for M7: M3's greedy rule restricted to M7's routes (local, or the nearest AUV with an offload
+    fraction in {0.1, ..., 1.0}; no buoy, cloud or other AUV).
+(2) Cloud use of tuned M3-M6 at lambda 0.4 / 1.0 / 1.2.
+Run: python3 CODE/experiments/probe_d64.py [1|2 [lambda]]  ->  RESULTS/tuning/probe_d64_<n>.txt
+
+lambda 1.0: cloud tasks over 10 seeds: M3 0, M4 0, M5 0, M6 0

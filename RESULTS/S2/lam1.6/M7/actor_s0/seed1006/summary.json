@@ -1,0 +1,22 @@
+{
+  "method": "M7 DDPG (A8)",
+  "seed": 1006,
+  "config_hash": "eeebcb77f90c",
+  "n_tasks": 315,
+  "success_rate": 0.47619047619047616,
+  "mean_delay_success_s": 78.54022545979026,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 801.390787,
+    "node_compute": 683.477762,
+    "node_listen": 30.0,
+    "node_tx": 3715.964663,
+    "server_compute_auv": 32.4403
+  },
+  "total_energy_j": 27763.273512359592,
+  "decide_s_mean": 7.200820000150543e-05,
+  "decide_s_max": 0.00020211500000755223,
+  "targets": {
+    "auv": 315
+  }
+}

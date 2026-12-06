@@ -1,0 +1,185 @@
+{
+  "experiment": "S6",
+  "date": "2026-12-06T13:04:39",
+  "levels": {
+    "L0": null,
+    "L1": {
+      "shadowing": true
+    },
+    "L2": {
+      "shadowing": true,
+      "interference": true,
+      "gain_db": 10.0
+    },
+    "L3": {
+      "shadowing": true,
+      "interference": true,
+      "gain_db": 0.0
+    }
+  },
+  "lambdas": [
+    0.4,
+    1.0,
+    1.4
+  ],
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "code_hash": "248e00181356",
+  "params": {
+    "M1": {},
+    "M2": {},
+    "M3": {},
+    "M3all": {},
+    "M4": {
+      "eta": 58000.0
+    },
+    "M5": {
+      "alpha": 0.9,
+      "n_init": 10,
+      "seed": 0
+    },
+    "M6": {
+      "V": 1000.0
+    },
+    "M7": {
+      "omega": 0.3,
+      "state": "a8+cycles",
+      "trained_on": "ideal link (S2 actors)"
+    }
+  },
+  "machine": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "config_hash": {
+    "L0_lam0.4": "f849b8c0defe",
+    "L0_lam1.0": "7187b3d947c0",
+    "L0_lam1.4": "1fffa16e86a5",
+    "L1_lam0.4": "dec4268edccc",
+    "L1_lam1.0": "3b88e3b8dfd3",
+    "L1_lam1.4": "81d2b6a4d626",
+    "L2_lam0.4": "980db399a02e",
+    "L2_lam1.0": "5f91900b5f4a",
+    "L2_lam1.4": "a12c36a7bb44",
+    "L3_lam0.4": "c3256840e83e",
+    "L3_lam1.0": "66fa98d6d309",
+    "L3_lam1.4": "3e5655547116"
+  },
+  "m7_actors": {
+    "L0_lam0.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam0.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s2/actor.npz"
+      ],
+      "hash": "7e7575927aaf"
+    },
+    "L0_lam1.0": {
+      "paths": [
+        "RESULTS/M7_training/omega_0.3/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s1/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s2/actor.npz"
+      ],
+      "hash": "8fbd30e81200"
+    },
+    "L0_lam1.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam1.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s2/actor.npz"
+      ],
+      "hash": "e0d32e5ab6af"
+    },
+    "L1_lam0.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam0.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s2/actor.npz"
+      ],
+      "hash": "7e7575927aaf"
+    },
+    "L1_lam1.0": {
+      "paths": [
+        "RESULTS/M7_training/omega_0.3/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s1/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s2/actor.npz"
+      ],
+      "hash": "8fbd30e81200"
+    },
+    "L1_lam1.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam1.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s2/actor.npz"
+      ],
+      "hash": "e0d32e5ab6af"
+    },
+    "L2_lam0.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam0.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s2/actor.npz"
+      ],
+      "hash": "7e7575927aaf"
+    },
+    "L2_lam1.0": {
+      "paths": [
+        "RESULTS/M7_training/omega_0.3/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s1/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s2/actor.npz"
+      ],
+      "hash": "8fbd30e81200"
+    },
+    "L2_lam1.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam1.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s2/actor.npz"
+      ],
+      "hash": "e0d32e5ab6af"
+    },
+    "L3_lam0.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam0.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam0.4_s2/actor.npz"
+      ],
+      "hash": "7e7575927aaf"
+    },
+    "L3_lam1.0": {
+      "paths": [
+        "RESULTS/M7_training/omega_0.3/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s1/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s2/actor.npz"
+      ],
+      "hash": "8fbd30e81200"
+    },
+    "L3_lam1.4": {
+      "paths": [
+        "RESULTS/M7_training/S2_lam1.4_s0/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s1/actor.npz",
+        "RESULTS/M7_training/S2_lam1.4_s2/actor.npz"
+      ],
+      "hash": "e0d32e5ab6af"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+PASS  test_m5_heuristic_vs_brute_force_objective
+PASS  test_m5_mcmf_equals_brute_force_per_draw
+PASS  test_m5_single_task_alpha_regimes
+PASS  test_m6_V1
+PASS  test_m6_V100
+PASS  test_m6_energy_queue_steers_away_from_auv
+PASS  test_m6_virtual_queue_update
+PASS  test_mcmf_solver_beats_greedy
+
+item                                                                                                          hand  code                                         ok
+M5 α=0.5: heuristic objective vs brute-force optimum (gap %)               opt 57.9200 ['local', 'local', 'local']  57.9200 (gap 0.00 %)                         yes
+M5 α=0.9: heuristic objective vs brute-force optimum (gap %)           opt 69.8318 ['local', 'auv', 'buoy-direct']  72.2220 (gap 3.42 %)                         yes
+M5 α=1.0: heuristic objective vs brute-force optimum (gap %)          opt 61.3316 ['buoy-direct', 'buoy-direct', 'auv']  61.3316 (gap 0.00 %)                         yes
+M5 α=0.5: max |MCMF − brute force| over 8 draws (separable cost)                                               0.0  0.0                                          yes
+M5 α=0.9: max |MCMF − brute force| over 8 draws (separable cost)                                               0.0  1.4210854715202004e-14                       yes
+M5 α=1.0: max |MCMF − brute force| over 8 draws (separable cost)                                               0.0  7.105427357601002e-15                        yes
+M5 single task α=0.5: decision                                                                               local  local                                        yes
+M5 single task α=0.5: edge cost                                                                          19.306667  19.306667                                    yes
+M5 single task α=0.5: simulator target                                                                       local  local                                        yes
+M5 single task α=0.9: decision                                                                                 auv  auv                                          yes
+M5 single task α=0.9: edge cost                                                                          19.968527  19.968527                                    yes
+M5 single task α=0.9: simulator target                                                                         auv  auv                                          yes
+M5 single task α=1.0: decision                                                                         buoy-direct  buoy-direct                                  yes
+M5 single task α=1.0: edge cost                                                                          15.443924  15.443925                                    yes
+M5 single task α=1.0: simulator target                                                                 buoy-direct  buoy-direct                                  yes
+M5 single task α=0.0: decision                                                                               local  local                                        yes
+M5 single task α=0.0: edge cost                                                                               5.28  5.28                                         yes
+M5 single task α=0.0: simulator target                                                                       local  local                                        yes
+M6 V=1 decisions                                                                   ['buoy-direct', 'auv', 'local']  ['buoy-direct', 'auv', 'local']              yes
+M6 V=100 decisions                                                           ['buoy-direct', 'auv', 'buoy-direct']  ['buoy-direct', 'auv', 'buoy-direct']        yes
+M6 V=100 node2 cost                                                                                         3164.6  3164.6                                       yes
+M6 V=100 task 0 est. delay = simulated delay                                                             15.443925  15.443925                                    yes
+M6 V=100 task 1 est. delay = simulated delay                                                             16.381856  16.381856                                    yes
+M6 V=100 task 2 est. delay = simulated delay                                                             29.515869  29.515869                                    yes
+M6 V=100, Z0=1e6 decisions                                                 ['buoy-direct', 'buoy-direct', 'local']  ['buoy-direct', 'buoy-direct', 'local']      yes
+M6 Ē [J/slot]                                                                                                200.0  200.0                                        yes
+M6 Z after slot 0 [J]                                                                                    36.960791  36.960791                                    yes
+M6 Z after slot 1 [J]                                                                                    61.960791  61.960791                                    yes
+MCMF toy: flow                                                                                                   2  2                                            yes
+MCMF toy: cost                                                                                                 3.0  3.0                                          yes
+MCMF toy: task0 -> s1, task1 -> s0                                                                            True  True                                         yes
+
+8/8 tests passed

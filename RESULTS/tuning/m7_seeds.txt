@@ -1,0 +1,19 @@
+D6.4 review #1 and #3: M7 at the chosen omega (0.3) with 3 training seeds, for both state layouts.
+  backlog : A8 state + cycles + queue backlog (RESULTS/M7_training/bl_omega_0.3_s{0,1,2}/)
+  a8      : A8 state + cycles, no backlog     (RESULTS/M7_training/omega_0.3/ = seed 0, omega_0.3_s{1,2}/)
+Validation seeds 0-9 of default_M.json (per-task c_b). For each layout: success and energy per training seed, the
+mean over the 3 training seeds, and the spread across training seeds (sd of the 3 per-actor means).
+Rule (written before the runs): the layout with the higher 3-seed mean success is used for M7 in S1-S5; ties
+(<= 0.1 point) go to the backlog layout (information parity with M3, M5, M6).
+Run: python3 CODE/experiments/m7_seeds.py  ->  RESULTS/tuning/m7_seeds.txt
+
+backlog  training seed 0: success  66.44 %, energy  26.22 kJ
+backlog  training seed 1: success  64.72 %, energy  26.22 kJ
+backlog  training seed 2: success  64.65 %, energy  26.58 kJ
+backlog  mean of 3: success  65.27 % (spread across training seeds sd 1.01), energy  26.34 kJ
+a8       training seed 0: success  69.86 %, energy  26.71 kJ
+a8       training seed 1: success  67.70 %, energy  26.22 kJ
+a8       training seed 2: success  70.17 %, energy  26.70 kJ
+a8       mean of 3: success  69.24 % (spread across training seeds sd 1.34), energy  26.54 kJ
+
+Used for M7 in S1-S5: a8 layout

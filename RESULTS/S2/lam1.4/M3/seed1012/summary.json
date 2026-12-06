@@ -1,0 +1,26 @@
+{
+  "method": "M3 greedy min-delay",
+  "seed": 1012,
+  "config_hash": "1fffa16e86a5",
+  "n_tasks": 283,
+  "success_rate": 0.6254416961130742,
+  "mean_delay_success_s": 70.04607351237824,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 950.614769,
+    "buoy_rx": 204.0,
+    "node_compute": 720.401323,
+    "node_listen": 30.0,
+    "node_tx": 5634.475534,
+    "server_compute_auv": 33.662211,
+    "server_compute_buoy": 89.620874
+  },
+  "total_energy_j": 30162.774710207792,
+  "decide_s_mean": 0.0007172475499970688,
+  "decide_s_max": 0.0016578689999988683,
+  "targets": {
+    "buoy": 22,
+    "auv": 97,
+    "local": 164
+  }
+}

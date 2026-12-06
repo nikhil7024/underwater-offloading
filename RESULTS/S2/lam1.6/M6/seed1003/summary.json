@@ -1,0 +1,26 @@
+{
+  "method": "M6 Lyapunov DPP (A12/Q-TOP)",
+  "seed": 1003,
+  "config_hash": "eeebcb77f90c",
+  "n_tasks": 312,
+  "success_rate": 0.6025641025641025,
+  "mean_delay_success_s": 71.19223784704323,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 1020.0,
+    "buoy_rx": 204.0,
+    "node_compute": 761.930685,
+    "node_listen": 30.0,
+    "node_tx": 22367.875848,
+    "server_compute_auv": 33.224884,
+    "server_compute_buoy": 91.668881
+  },
+  "total_energy_j": 47008.70029826522,
+  "decide_s_mean": 0.0016566368999974656,
+  "decide_s_max": 0.0040334409999900345,
+  "targets": {
+    "buoy": 23,
+    "auv": 106,
+    "local": 183
+  }
+}

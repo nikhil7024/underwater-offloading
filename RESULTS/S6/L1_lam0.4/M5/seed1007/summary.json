@@ -1,0 +1,35 @@
+{
+  "method": "M5 MCMF (A2)",
+  "seed": 1007,
+  "config_hash": "dec4268edccc",
+  "n_tasks": 73,
+  "success_rate": 1.0,
+  "mean_delay_success_s": 25.022734459409975,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 437.31098,
+    "buoy_rx": 95.700334,
+    "node_compute": 141.959469,
+    "node_listen": 30.0,
+    "node_tx": 2613.942911,
+    "server_compute_auv": 19.582167,
+    "server_compute_buoy": 56.328951
+  },
+  "total_energy_j": 25894.82481228078,
+  "decide_s_mean": 0.002831343050002033,
+  "decide_s_max": 0.016086385000050996,
+  "targets": {
+    "auv": 37,
+    "buoy": 7,
+    "local": 29
+  },
+  "link": {
+    "n_tx_stages": 44,
+    "sinr_db_median": 35.29967047515771,
+    "sinr_db_p10": 30.16249424925666,
+    "per_mean": 2.8536153046065075e-169,
+    "share_per_above_0_5": 0.0,
+    "share_never_finish": 0.0,
+    "airtime_factor_median": 1.0
+  }
+}

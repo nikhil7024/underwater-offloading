@@ -1,0 +1,35 @@
+{
+  "method": "M6 Lyapunov DPP (A12/Q-TOP)",
+  "seed": 1000,
+  "config_hash": "a12c36a7bb44",
+  "n_tasks": 265,
+  "success_rate": 0.4679245283018868,
+  "mean_delay_success_s": 70.54976631497543,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 1020.0,
+    "buoy_rx": 204.0,
+    "node_compute": 692.952753,
+    "node_listen": 30.0,
+    "node_tx": 34030.038786,
+    "server_compute_auv": 7.956114,
+    "server_compute_buoy": 20.949702
+  },
+  "total_energy_j": 58505.89735439315,
+  "decide_s_mean": 0.0015083117999779461,
+  "decide_s_max": 0.003675891999932901,
+  "targets": {
+    "buoy": 17,
+    "auv": 86,
+    "local": 162
+  },
+  "link": {
+    "n_tx_stages": 63,
+    "sinr_db_median": -8.895408503312112,
+    "sinr_db_p10": -21.073186354810016,
+    "per_mean": 0.5720014960949081,
+    "share_per_above_0_5": 0.5714285714285714,
+    "share_never_finish": 0.5238095238095238,
+    "airtime_factor_median": 1.0
+  }
+}

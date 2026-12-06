@@ -1,0 +1,109 @@
+Day 7 – statistics for S1 (EXPERIMENTS.md §3–§4). Reads RESULTS/S1/<M#>/seed<k>/summary.json only.
+Per method and metric: mean over the 20 evaluation seeds, 95 % CI = mean ± t(0.975, n−1)·s/√n.
+M7 = mean of its 3 training-seed actors on each evaluation seed (one paired value per seed, rule m7_seeds.txt);
+the spread across actors is reported separately.
+Best method per metric: highest mean success; lowest mean energy, delay, decision time.
+Paired two-sided Wilcoxon signed-rank vs. the best method (pairs = seeds), Holm over the comparisons with the best of each metric (at most 7).
+Variant: exact (scipy method="exact") when the paired differences have no zeros and no tied |d|; otherwise
+zero_method="wilcox" (zeros dropped) with the tie-corrected normal approximation (method="approx") – stated per row.
+Median paired difference = median(method − best).
+Note: mean delay is over SUCCESSFUL tasks only (EXPERIMENTS §3), so a method that drops slow tasks can show a low delay.
+Added after the audit of 3 Dec (#7): "time to completion, failures at deadline" = mean over ALL tasks of
+(finish − arrival) for successful tasks and (deadline − arrival) = 120 s for failed ones (dropped at the deadline).
+Ties (#3): every method whose mean equals the best mean (|diff| <= 1e-9) is marked best; the first of them is the
+reference for the tests, and the other tied methods are listed as "tied best" (no test). Ceiling (#4): a note is printed
+when the best method has zero spread (e.g. 100 % on every seed) – the test then has little power.
+Energy label (#13): the component "auv_hover" contains the AUV hotel load while hovering.
+Outputs: RESULTS/S1/table_S1.csv, wilcoxon_S1.csv, energy_breakdown_S1.csv, per_seed_S1.csv, m7_actors_S1.csv, table_S1.txt
+
+n = 20 evaluation seeds, t(0.975,19) = 2.0930
+
+method          Deadline success              Total energy    Mean delay (successful    Time to completion, fa    Decision time per slot
+M1              47.782 ± 2.008            23.263 ± 0.011            71.894 ± 0.980            97.014 ± 1.084             0.006 ± 0.000  
+M2              32.826 ± 1.658            27.707 ± 0.385            74.477 ± 1.921           105.096 ± 0.804             0.007 ± 0.001  
+M3              93.013 ± 2.788            30.764 ± 0.564            60.843 ± 1.668            64.969 ± 2.362             0.514 ± 0.027  
+M3all           98.671 ± 1.011            49.015 ± 1.624            60.673 ± 1.989            61.411 ± 2.352             0.791 ± 0.041  
+M4              38.573 ± 2.474            28.102 ± 0.424            72.601 ± 2.059           101.761 ± 1.294             0.021 ± 0.002  
+M5              96.468 ± 0.922            31.122 ± 0.482            56.928 ± 2.095            59.083 ± 2.532             8.597 ± 0.487  
+M6              98.643 ± 1.019            49.329 ± 1.552            60.536 ± 1.970            61.286 ± 2.372             1.087 ± 0.042  
+M7              67.002 ± 2.941            26.337 ± 0.300            70.542 ± 1.487            86.836 ± 1.947             0.059 ± 0.004  
+
+Best per metric (all tied methods listed): success_pct M3all, energy_kj M1, delay_s M5, time_all_s M5, decide_ms M1
+
+metric      method vs       median d      mean d  #seeds better           p      p_Holm  variant
+success_pct M1     M3all    -50.5135    -50.8896              0    1.91e-06    1.34e-05  exact
+success_pct M2     M3all    -65.6190    -65.8449              0    1.91e-06    1.34e-05  exact
+success_pct M3     M3all     -4.8650     -5.6584              0    1.91e-06    1.34e-05  exact
+success_pct M4     M3all    -59.2717    -60.0986              0    1.91e-06    1.34e-05  exact
+success_pct M5     M3all     -2.2613     -2.2032              1    0.000155    0.000309  approx (zeros 1, tied |d| 2)
+success_pct M6     M3all      0.0000     -0.0281              3       0.917       0.917  approx (zeros 14, tied |d| 0)
+success_pct M7     M3all    -30.1061    -31.6688              0    1.91e-06    1.34e-05  exact
+energy_kj   M2     M1         4.4075      4.4433              0    1.91e-06    1.34e-05  exact
+energy_kj   M3     M1         7.4035      7.5008              0    1.91e-06    1.34e-05  exact
+energy_kj   M3all  M1        25.7385     25.7521              0    1.91e-06    1.34e-05  exact
+energy_kj   M4     M1         4.7365      4.8391              0    1.91e-06    1.34e-05  exact
+energy_kj   M5     M1         7.6437      7.8587              0    1.91e-06    1.34e-05  exact
+energy_kj   M6     M1        26.0333     26.0657              0    1.91e-06    1.34e-05  exact
+energy_kj   M7     M1         2.9362      3.0732              0    1.91e-06    1.34e-05  exact
+delay_s     M1     M5        15.6969     14.9654              0    1.91e-06    1.34e-05  exact
+delay_s     M2     M5        17.6997     17.5489              0    1.91e-06    1.34e-05  exact
+delay_s     M3     M5         4.4886      3.9151              2    0.000851    0.000851  exact
+delay_s     M3all  M5         4.2579      3.7443              1    3.81e-06    1.34e-05  exact
+delay_s     M4     M5        15.8369     15.6729              0    1.91e-06    1.34e-05  exact
+delay_s     M6     M5         4.2022      3.6074              1    3.81e-06    1.34e-05  exact
+delay_s     M7     M5        14.3311     13.6141              0    1.91e-06    1.34e-05  exact
+time_all_s  M1     M5        37.5996     37.9305              0    1.91e-06    1.34e-05  exact
+time_all_s  M2     M5        46.6541     46.0132              0    1.91e-06    1.34e-05  exact
+time_all_s  M3     M5         5.6326      5.8857              0    1.91e-06    1.34e-05  exact
+time_all_s  M3all  M5         2.2656      2.3280              2    2.67e-05    5.34e-05  exact
+time_all_s  M4     M5        41.9930     42.6780              0    1.91e-06    1.34e-05  exact
+time_all_s  M6     M5         2.1617      2.2031              2    4.77e-05    5.34e-05  exact
+time_all_s  M7     M5        28.6948     27.7531              0    1.91e-06    1.34e-05  exact
+decide_ms   M2     M1         0.0014      0.0015              3    0.000851    0.000851  exact
+decide_ms   M3     M1         0.4928      0.5084              0    1.91e-06    1.34e-05  exact
+decide_ms   M3all  M1         0.7649      0.7854              0    1.91e-06    1.34e-05  exact
+decide_ms   M4     M1         0.0143      0.0149              0    1.91e-06    1.34e-05  exact
+decide_ms   M5     M1         8.3508      8.5911              0    1.91e-06    1.34e-05  exact
+decide_ms   M6     M1         1.0637      1.0814              0    1.91e-06    1.34e-05  exact
+decide_ms   M7     M1         0.0492      0.0528              0    1.91e-06    1.34e-05  exact
+
+Energy by component, mean over seeds (J):
+method           auv_hover              auv_rx             buoy_rx        node_compute         node_listen             node_tx  server_compute_auv server_compute_buoy     total  non-hover
+M1                 22500.0                 0.0                 0.0               733.3                30.0                 0.0                 0.0                 0.0   23263.3      763.3
+M2                 22500.0               957.2                 0.0                 0.0                30.0              4188.0                31.5                 0.0   27706.6     5206.6
+M3                 22500.0               865.7               202.3               565.9                30.0              6467.4                37.0                95.8   30764.1     8264.1
+M3all              22500.0               952.2               191.7               559.4                30.0             24637.2                42.0               103.0   49015.4    26515.4
+M4                 22500.0               935.0               148.7                 0.0                30.0              4390.3                31.7                66.6   28102.4     5602.4
+M5                 22500.0               832.9               172.5               610.5                30.0              6844.2                37.8                94.2   31122.0     8622.0
+M6                 22500.0               954.1               190.9               556.9                30.0             24953.5                42.1               101.5   49329.0    26829.0
+M7                 22500.0               591.4                 0.0               615.5                30.0              2575.5                24.2                 0.0   26336.5     3836.5
+
+Task targets, mean tasks per seed:
+M1    local 199.8
+M2    auv 199.8
+M3    auv 72.9, buoy 17.0, local 109.9
+M3all auv 75.7, buoy 15.2, local 108.8
+M4    auv 180.2, buoy 19.7
+M5    auv 70.0, buoy 14.3, local 115.4
+M6    auv 76.0, buoy 15.3, local 108.5
+M7    auv 199.8
+
+M7 per actor, mean success over seeds: actor_s0 68.16 %, actor_s1 66.20 %, actor_s2 66.65 %; sd across actors 1.03
+
+Reference (M1, M2, M3, M3all) vs published (M5, M6, M7), Holm over 12 per metric; rows where the reference is better:
+  success_pct M3 93.013 vs M7 67.002  (median d +26.159, p_Holm 2.29e-05, exact)
+  success_pct M3all 98.671 vs M5 96.468  (median d +2.261, p_Holm 0.000464, approx)
+  success_pct M3all 98.671 vs M6 98.643  (median d +0.000, p_Holm 0.917, approx)
+  success_pct M3all 98.671 vs M7 67.002  (median d +30.106, p_Holm 2.29e-05, exact)
+  energy_kj   M1 23.263 vs M5 31.122  (median d -7.644, p_Holm 2.29e-05, exact)
+  energy_kj   M1 23.263 vs M6 49.329  (median d -26.033, p_Holm 2.29e-05, exact)
+  energy_kj   M1 23.263 vs M7 26.337  (median d -2.936, p_Holm 2.29e-05, exact)
+  energy_kj   M2 27.707 vs M5 31.122  (median d -3.356, p_Holm 2.29e-05, exact)
+  energy_kj   M2 27.707 vs M6 49.329  (median d -21.898, p_Holm 2.29e-05, exact)
+  energy_kj   M3 30.764 vs M5 31.122  (median d -0.212, p_Holm 0.591, exact)
+  energy_kj   M3 30.764 vs M6 49.329  (median d -18.275, p_Holm 2.29e-05, exact)
+  energy_kj   M3all 49.015 vs M6 49.329  (median d -0.316, p_Holm 0.591, approx)
+  delay_s     M3 60.843 vs M7 70.542  (median d -9.243, p_Holm 2.29e-05, exact)
+  delay_s     M3all 60.673 vs M7 70.542  (median d -9.538, p_Holm 2.29e-05, exact)
+  time_all_s  M3 64.969 vs M7 86.836  (median d -22.078, p_Holm 2.29e-05, exact)
+  time_all_s  M3all 61.411 vs M7 86.836  (median d -25.788, p_Holm 2.29e-05, exact)

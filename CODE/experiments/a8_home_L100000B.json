@@ -1,0 +1,30 @@
+{
+ "_comment": "Home check for M7 vs A8 Fig. 7 (p.60640): a8_home.json with every task L = 1e+05 bytes = 8e+05 bit (A8 Fig. 7 x-axis). Slot 20000 s so that every slot's tasks finish before the next slot (A8's delay model has no queue across slots); within a slot the 4 nodes still share the AUV modem FCFS (A8: OFDMA).",
+ "nodes": 4,
+ "auvs": 1,
+ "r_cell_m": 56.42,
+ "z_node_m": 95.0,
+ "z_auv_m": 60.0,
+ "slot_s": 20000.0,
+ "n_slots": 60,
+ "arrival_slots": 60,
+ "lambda_per_node_per_slot": 1.0,
+ "deadline_slots": 1000,
+ "drop_at_deadline": false,
+ "energy_window_s": 1200000.0,
+ "cycles_per_bit": 1200.0,
+ "f_node_hz": 60000000.0,
+ "f_auv_hz": 1500000000.0,
+ "task_sizes": {
+  "source": "fixed",
+  "bits": 800000.0
+ },
+ "link": {
+  "f_khz": 20.0,
+  "bandwidth_hz": 2000.0,
+  "k_spread": 1.0,
+  "efficiency": null,
+  "fixed_p_tx_w": 0.001,
+  "depth_m": 100.0
+ }
+}

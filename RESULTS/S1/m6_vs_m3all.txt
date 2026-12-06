@@ -1,0 +1,17 @@
+review_1 #1 and #11 (4 Dec 2026): how close is M6 (Lyapunov DPP, V = 1000) to M3-all (greedy over any AUV)?
+(a) validation seeds 0-9 (default_M.json): success and energy without the AUV hover term of M3, M3-all and M6
+    (the reviewer's table), and the largest energy virtual queue Z_j(t) of M6;
+(b) evaluation seeds 1000-1019 (RESULTS/S1, read from tasks.csv): share of tasks with the same route
+    (target, via, AUV) and the same outcome in M6 and M3-all, and M6's largest Z_j(t) (M6 re-run, not saved).
+(c) share of AUV uploads to a non-nearest AUV (S1). Output: RESULTS/S1/m6_vs_m3all.txt.   Run: python3 CODE/experiments/check_m6_vs_m3all.py
+
+(a) validation seeds 0-9
+  M3     success  95.44 %   energy excl. AUV hover   9.45 kJ
+  M3all  success  98.12 %   energy excl. AUV hover  25.16 kJ
+  M6     success  98.12 %   energy excl. AUV hover  25.26 kJ
+  M3all and M6 have the same success on 10 of 10 seeds; M6 max Z_j(t) = 0.000 J
+(b) evaluation seeds 1000-1019 (RESULTS/S1)
+  same route: 3403 of 3996 tasks (85.2 %); same outcome: 3981 of 3996 (99.6 %); M6 max Z_j(t) = 0.000 J (per-slot budget 375 J > hover 225 J + AUV task energy in every slot)
+(c) M3     AUV uploads to a non-nearest AUV: 0 of 1458 (0.0 %)
+(c) M3all  AUV uploads to a non-nearest AUV: 1114 of 1515 (73.5 %)
+(c) M6     AUV uploads to a non-nearest AUV: 1123 of 1520 (73.9 %)

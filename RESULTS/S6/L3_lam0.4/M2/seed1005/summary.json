@@ -1,0 +1,30 @@
+{
+  "method": "M2 nearest-AUV",
+  "seed": 1005,
+  "config_hash": "c3256840e83e",
+  "n_tasks": 70,
+  "success_rate": 0.4,
+  "mean_delay_success_s": 51.42127575851856,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 905.929012,
+    "node_listen": 30.0,
+    "node_tx": 4552.916651,
+    "server_compute_auv": 12.50823
+  },
+  "total_energy_j": 28001.353892461586,
+  "decide_s_mean": 3.8489000019126255e-06,
+  "decide_s_max": 1.161699992735521e-05,
+  "targets": {
+    "auv": 70
+  },
+  "link": {
+    "n_tx_stages": 49,
+    "sinr_db_median": 8.622016283613036,
+    "sinr_db_p10": 1.766928900318468,
+    "per_mean": 0.3631408647182383,
+    "share_per_above_0_5": 0.3469387755102041,
+    "share_never_finish": 0.12244897959183673,
+    "airtime_factor_median": 1.0
+  }
+}

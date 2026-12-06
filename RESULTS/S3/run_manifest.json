@@ -1,0 +1,116 @@
+{
+  "experiment": "S3",
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "scales": {
+    "S": "default_M_scaleS.json",
+    "M": "default_M.json",
+    "L": "default_M_scaleL.json"
+  },
+  "code_hash": "184f348795f5",
+  "params": {
+    "M1": {},
+    "M2": {},
+    "M3": {},
+    "M4": {
+      "eta": 58000.0
+    },
+    "M5": {
+      "alpha": 0.9,
+      "n_init": 10,
+      "seed": 0
+    },
+    "M6": {
+      "V": 1000.0
+    },
+    "M7": {
+      "omega": 0.3,
+      "state": "a8+cycles"
+    },
+    "M3all": {}
+  },
+  "runs": [
+    {
+      "date": "2026-12-03T18:27:28",
+      "part": "M1-M6 + available M7",
+      "machine": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    },
+    {
+      "date": "2026-12-04T02:49:33",
+      "part": "M3all only (review_1 #1, run_M3all.py)",
+      "settings": [
+        {
+          "setting": "scaleS",
+          "config_hash": "231a27d34b0e"
+        },
+        {
+          "setting": "scaleM",
+          "config_hash": "7187b3d947c0"
+        },
+        {
+          "setting": "scaleL",
+          "config_hash": "fa7472bd9155"
+        }
+      ],
+      "code_hash": "bb71e7f2c3bd",
+      "machine": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "numpy": "2.5.3"
+    }
+  ],
+  "config_hash": {
+    "S": "231a27d34b0e",
+    "M": "7187b3d947c0",
+    "L": "fa7472bd9155"
+  },
+  "m7_actors": {
+    "S": {
+      "paths": [
+        "RESULTS/M7_training/S3_scaleS_s0/actor.npz",
+        "RESULTS/M7_training/S3_scaleS_s1/actor.npz",
+        "RESULTS/M7_training/S3_scaleS_s2/actor.npz"
+      ],
+      "hash": "e0011cfa3df3"
+    },
+    "M": {
+      "paths": [
+        "RESULTS/M7_training/omega_0.3/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s1/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s2/actor.npz"
+      ],
+      "hash": "8fbd30e81200"
+    },
+    "L": {
+      "paths": [
+        "RESULTS/M7_training/S3_scaleL_s0/actor.npz",
+        "RESULTS/M7_training/S3_scaleL_s1/actor.npz",
+        "RESULTS/M7_training/S3_scaleL_s2/actor.npz"
+      ],
+      "hash": "79e6d1d5528a"
+    }
+  },
+  "m7_missing": []
+}

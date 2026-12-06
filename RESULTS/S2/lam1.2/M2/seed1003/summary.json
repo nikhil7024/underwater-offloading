@@ -1,0 +1,21 @@
+{
+  "method": "M2 nearest-AUV",
+  "seed": 1003,
+  "config_hash": "735e58df8516",
+  "n_tasks": 246,
+  "success_rate": 0.3048780487804878,
+  "mean_delay_success_s": 77.80300473775242,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 992.971716,
+    "node_listen": 30.0,
+    "node_tx": 4688.501123,
+    "server_compute_auv": 34.488831
+  },
+  "total_energy_j": 28245.961670542492,
+  "decide_s_mean": 8.493299998946214e-06,
+  "decide_s_max": 2.2453999989124895e-05,
+  "targets": {
+    "auv": 246
+  }
+}

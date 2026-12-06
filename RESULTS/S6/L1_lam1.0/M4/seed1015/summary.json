@@ -1,0 +1,30 @@
+{
+  "method": "M4 A14 tier rule",
+  "seed": 1015,
+  "config_hash": "3b88e3b8dfd3",
+  "n_tasks": 218,
+  "success_rate": 0.3348623853211009,
+  "mean_delay_success_s": 73.45922818467832,
+  "energy_j": {
+    "auv_hover": 22500.0,
+    "auv_rx": 989.19164,
+    "node_listen": 30.0,
+    "node_tx": 3589.713446,
+    "server_compute_auv": 36.602748
+  },
+  "total_energy_j": 27145.50783356046,
+  "decide_s_mean": 2.5170850003064514e-05,
+  "decide_s_max": 7.547300003807322e-05,
+  "targets": {
+    "auv": 218
+  },
+  "link": {
+    "n_tx_stages": 99,
+    "sinr_db_median": 37.806032151239904,
+    "sinr_db_p10": 34.26821310697562,
+    "per_mean": 0.0,
+    "share_per_above_0_5": 0.0,
+    "share_never_finish": 0.0,
+    "airtime_factor_median": 1.0
+  }
+}

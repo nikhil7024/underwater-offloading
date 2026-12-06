@@ -1,0 +1,6 @@
+Why M7 converges to local in A8's home setting (a8_home_L100000B.json, one 1e5-byte task, no contention).
+node-AUV distances [m]: [44.1 75.3 62.5 43.2]
+d   43.2 m: SNR  43.35 dB, rate  28802.1 bit/s
+d   75.3 m: SNR  40.80 dB, rate  27110.3 bit/s
+local compute time 16.0 s; offloading beats local on delay only if rate > f_node/c_b = 50000 bit/s,
+i.e. Shannon SNR at B = 2 kHz above 75.3 dB

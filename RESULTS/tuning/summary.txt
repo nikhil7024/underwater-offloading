@@ -1,0 +1,100 @@
+D6.2 equal-budget tuning on VALIDATION seeds 0-9 (STUDY_PLAN §3–§4; EXPERIMENTS.md §Tuning).
+
+Rule [ASSUMPTION, written 3 Dec]: a parameter the source paper reports keeps the paper's value; a parameter the
+source does not report is tuned. Every tuned method gets the same budget: K = 5 configurations, each run on the 10
+validation seeds of the default scenario (CODE/experiments/default_M.json). Selection: highest mean deadline
+success; ties (within 0.1 percentage point) -> lower mean total energy. Evaluation seeds (1000+) are never used here.
+
+  M1, M2, M3 : no parameters (reference rows only)
+  M4 eta     : A14 does not report eta          -> {8056, 9521, 10986, 12451} cycles/bit (10/30/50/70 % points of
+               the per-task c_b range U[7324, 14648]) + 5.8e4 (buoy-vs-cloud break-even, FIDELITY_M4)
+  M5 alpha   : A2 sets alpha per user, no value -> {0.3, 0.5, 0.7, 0.9, 1.0}  (n_init fixed at 10)
+  M6 V       : A12 / Q-TOP give no value        -> {0.1, 1, 10, 100, 1000} s
+  M7 omega   : A8 reports omega 0.7, but omega is the same delay/energy weight as M5's alpha (alpha = 1 - omega),
+               which is tuned -> tuned the same way (review 3 Dec #1): {0.1, 0.3, 0.5, 0.7, 0.9}, one actor each,
+               trained 2000 episodes on training seeds 100000+. Since the D6.4 review (#1) the actors see the queue
+               backlog (RESULTS/M7_training/bl_omega_<w>_s0/actor.npz; params carry "state": "backlog"). The earlier
+               rows without backlog (RESULTS/M7_training/omega_<w>/) stay in grid_results.csv as an ablation and are
+               listed in summary.txt, but only configurations in GRID can be chosen.
+
+Scenario: default_M.json with c_b drawn per task (review 3 Dec #4). The first tuning (single c_b = 1e4) is kept in
+RESULTS/tuning_v1_single_cb/ and is superseded.
+Run: python3 CODE/experiments/tune.py   ->  RESULTS/tuning/grid_results.csv, chosen.json, summary.txt
+
+method params             seeds  success %     sd   energy J  delay s
+M1     {}                    10      48.76   5.55      23262     73.0
+M2     {}                    10      34.22   4.66      27934     77.0
+M3     {}                    10      95.44   4.77      31948     60.9
+M4     {"eta": 10986.0}      10      39.94   5.54      31932     74.6
+M4     {"eta": 12451.0}      10      39.99   5.55      30806     74.6
+M4     {"eta": 58000.0}      10      39.99   5.55      28512     74.5
+M4     {"eta": 8056.0}       10      39.89   5.62      33983     74.6
+M4     {"eta": 9521.0}       10      39.89   5.62      33100     74.5
+M5     {"alpha": 0.3}        10      69.67   4.35      25212     61.4
+M5     {"alpha": 0.5}        10      84.53   4.69      26870     60.6
+M5     {"alpha": 0.7}        10      92.24   3.46      28475     59.4
+M5     {"alpha": 0.9}        10      96.65   2.06      31101     58.1
+M5     {"alpha": 1.0}        10      92.36   4.42      48482     58.2
+M6     {"V": 0.1}            10      95.18   4.97      55589     57.9
+M6     {"V": 1.0}            10      95.47   4.95      55554     57.9
+M6     {"V": 10.0}           10      96.76   4.04      53476     58.2
+M6     {"V": 100.0}          10      97.80   3.80      49614     59.7
+M6     {"V": 1000.0}         10      98.12   3.47      47758     60.5
+M7     {"omega": 0.1, "state": "backlog"}    10      65.66  10.21      26597     70.1
+M7     {"omega": 0.1}        10      68.14   6.06      26751     69.8   (not in GRID: ablation / superseded)
+M7     {"omega": 0.3, "state": "backlog"}    10      66.44   6.24      26223     68.5
+M7     {"omega": 0.3}        10      69.86   5.73      26709     70.0   (not in GRID: ablation / superseded)
+M7     {"omega": 0.5, "state": "backlog"}    10      66.35   7.02      26584     69.0
+M7     {"omega": 0.5}        10      67.92   6.60      26550     71.0   (not in GRID: ablation / superseded)
+M7     {"omega": 0.7, "state": "backlog"}    10      59.30   5.13      24856     69.2
+M7     {"omega": 0.7}        10      64.88   4.92      25620     67.5   (not in GRID: ablation / superseded)
+M7     {"omega": 0.9, "state": "backlog"}    10      50.26   4.78      23441     72.6
+M7     {"omega": 0.9}        10      55.40   4.84      24128     70.7   (not in GRID: ablation / superseded)
+
+Chosen (validation seeds 0-9):
+{
+  "M1": {
+    "params": {},
+    "success_pct": 48.76,
+    "energy_j": 23262.5
+  },
+  "M2": {
+    "params": {},
+    "success_pct": 34.22,
+    "energy_j": 27933.7
+  },
+  "M3": {
+    "params": {},
+    "success_pct": 95.44,
+    "energy_j": 31948.0
+  },
+  "M4": {
+    "params": {
+      "eta": 58000.0
+    },
+    "success_pct": 39.99,
+    "energy_j": 28511.9
+  },
+  "M5": {
+    "params": {
+      "alpha": 0.9
+    },
+    "success_pct": 96.65,
+    "energy_j": 31101.0
+  },
+  "M6": {
+    "params": {
+      "V": 1000.0
+    },
+    "success_pct": 98.12,
+    "energy_j": 47758.4
+  },
+  "M7": {
+    "params": {
+      "omega": 0.3,
+      "state": "backlog"
+    },
+    "success_pct": 66.44,
+    "energy_j": 26222.8
+  }
+}

@@ -1,0 +1,82 @@
+PASS  test_b1_fig3_band_edges
+PASS  test_b1_fig3_peak_snr_factor
+PASS  test_b1_source_level_1w_1m_info
+PASS  test_cap_scales_with_bandwidth
+PASS  test_default_link_day1_values
+PASS  test_distance_below_reference_rejected
+PASS  test_fixed_10w_day1_value
+PASS  test_hou_table2_link_day1_values
+PASS  test_modem_cap_published
+PASS  test_noise_day1_values
+PASS  test_outage_info
+PASS  test_power_tiers_and_range
+PASS  test_propagation_delay
+PASS  test_shadowing_can_break_link_at_threshold
+PASS  test_slant_distance
+PASS  test_snr_falls_with_distance_inside_a_tier
+PASS  test_snr_where_shannon_meets_cap
+PASS  test_source_level_day1_values
+PASS  test_switch_off_is_thorp_only_and_rejects_shadow
+PASS  test_switch_on_needs_rng_and_is_reproducible
+PASS  test_thorp_10khz_published
+PASS  test_thorp_day1_values
+
+seed = 20261203
+check                                                          computed   expected     tol  kind
+B1 Fig.3 band low edge, 100 km [kHz]                             0.3835       0.45     0.3  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 band high edge, 100 km [kHz]                            2.1255        2.1     0.3  PUBLISHED B1 Fig.3 (read)
+100 km band width at -130 dB [kHz] (B1 Fig.3 arrows 1.65; text 'about 1')        1.742          -       -  INFO
+B1 Fig.3 band low edge, 10 km [kHz]                               2.148        2.1     0.3  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 band high edge, 10 km [kHz]                             10.631       10.5     0.3  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak 1/AN, 5 km [dB]                                  -90.5966      -90.3       1  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak frequency, 5 km [kHz]                               8.625        8.7    0.75  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak 1/AN, 10 km [dB]                                 -98.3906      -98.1       1  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak frequency, 10 km [kHz]                              5.922        6.3    0.75  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak 1/AN, 50 km [dB]                                 -118.345     -118.3       1  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak frequency, 50 km [kHz]                              2.076        2.2     0.3  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak 1/AN, 100 km [dB]                                -127.115     -127.3       1  PUBLISHED B1 Fig.3 (read)
+B1 Fig.3 peak frequency, 100 km [kHz]                            0.8155        0.9     0.3  PUBLISHED B1 Fig.3 (read)
+SL 1 W, 1 m, spherical, our I_ref [dB re uPa] (B1: 172)         170.747          -       -  INFO vs PUBLISHED B1 p.88
+Cap B 2 kHz [bit/s]                                              1737.5       1740       5  CALC-DAY1 §12
+Cap B 10 kHz [bit/s]                                             8687.5       8690       5  CALC-DAY1 §12
+SNR 1000 m, EVO tier [dB]                                       32.6012       32.6   0.005  CALC-DAY1 §12
+Shannon 1000 m [bit/s]                                           173291     173300      50  CALC-DAY1 §12
+Rate (capped) 1000 m [bit/s]                                      13900      13900   1e-06  PROPERTY cap binds
+SNR 2000 m, EVO tier [dB]                                       26.1185      26.12   0.005  CALC-DAY1 §12
+Shannon 2000 m [bit/s]                                           138878     138900      50  CALC-DAY1 §12
+Rate (capped) 2000 m [bit/s]                                      13900      13900   1e-06  PROPERTY cap binds
+SNR 3500 m, EVO tier [dB]                                       19.0929      19.09   0.005  CALC-DAY1 §12
+Shannon 3500 m [bit/s]                                           101763     101800      50  CALC-DAY1 §12
+Rate (capped) 3500 m [bit/s]                                      13900      13900   1e-06  PROPERTY cap binds
+Shannon 10 W, 1 km [bit/s]                                       202666     202700      50  CALC-DAY1 (PARAMETERS C-3)
+HOU-params SNR 250 m [dB]                                       29.6781      29.68   0.005  CALC-DAY1 §3
+HOU-params rate 250 m [bit/s]                                   98604.1      98600       5  CALC-DAY1 §3
+HOU-params SNR 1000 m [dB]                                      14.4369      14.44   0.005  CALC-DAY1 §3
+HOU-params rate 1000 m [bit/s]                                  48468.7      48470       5  CALC-DAY1 §3
+HOU-params SNR 3000 m [dB]                                     -9.28063      -9.28   0.005  CALC-DAY1 §3
+HOU-params rate 3000 m [bit/s]                                  1609.39       1610       5  CALC-DAY1 §3
+Cap at 16 kHz = EVO input echoed [bit/s]                          13900      13900   1e-06  IMPLEMENTATION
+Noise 10 kHz s0.5 w0 [dB re uPa^2/Hz]                           29.3547      29.35   0.005  CALC-DAY1 §2
+Noise 20 kHz s0.5 w0 [dB re uPa^2/Hz]                           23.8737      23.87   0.005  CALC-DAY1 §2
+Noise 26 kHz s0.5 w0 [dB re uPa^2/Hz]                           22.0601      22.06   0.005  CALC-DAY1 §2
+Noise 30 kHz s0.5 w0 [dB re uPa^2/Hz]                           21.2689      21.27   0.005  CALC-DAY1 §2
+Outage 3500 m, sigma 3 dB (MC vs analytic)                      0.00123 0.00121887  0.0003  PROPERTY F7
+Outage 3500 m, sigma 3 dB, analytic [fraction]               0.00121887          -       -  INFO
+Delay 1500 m [s]                                                      1          1   1e-12  PROPERTY F6
+Upload+prop 3e5 bit, 3500 m [s]                                 23.9161       23.9    0.05  CALC-DAY1 §12
+Slant (0,0,-180)->(1000,0,-190) [m]                             1000.05    1000.05   1e-09  PROPERTY
+Shannon at SNR* = cap [bit/s]                                     13900      13900   1e-06  PROPERTY
+SNR* above which the cap binds [dB]                           -0.829779          -       -  INFO
+SL 2.8 W, eta 0.2, H 200 m [dB re uPa]                          148.229      148.2    0.05  CALC-DAY1 §12
+SL 8.0 W, eta 0.2, H 200 m [dB re uPa]                          152.788      152.8    0.05  CALC-DAY1 §12
+SL 35.0 W, eta 0.2, H 200 m [dB re uPa]                         159.198      159.2    0.05  CALC-DAY1 §12
+Shadowing std of SNR, sigma 2 dB, n 1e5 [dB]                     2.0097          2    0.02  PROPERTY F7
+Shadowing mean SNR shift [dB]                                0.00242444          0    0.02  PROPERTY F7
+Thorp 10 kHz [dB/km]                                            1.18703       1.19    0.01  PUBLISHED RESEARCH_RULES §4
+Thorp 1 kHz [dB/km]                                           0.0690041      0.069  0.0005  CALC-DAY1 §1
+Thorp 20 kHz [dB/km]                                            4.13384      4.134  0.0005  CALC-DAY1 §1
+Thorp 26 kHz [dB/km]                                            6.52654      6.527  0.0005  CALC-DAY1 §1
+Thorp 30 kHz [dB/km]                                            8.28038       8.28  0.0005  CALC-DAY1 §1
+Thorp 204 kHz [dB/km]                                           51.6113     51.611  0.0005  CALC-DAY1 §1
+
+22/22 tests passed

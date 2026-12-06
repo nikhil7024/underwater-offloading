@@ -1,0 +1,116 @@
+{
+  "experiment": "S4",
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "bandwidths_khz": {
+    "2": "default_M_bw2.json",
+    "10": "default_M_bw10.json",
+    "16": "default_M.json"
+  },
+  "code_hash": "184f348795f5",
+  "params": {
+    "M1": {},
+    "M2": {},
+    "M3": {},
+    "M4": {
+      "eta": 58000.0
+    },
+    "M5": {
+      "alpha": 0.9,
+      "n_init": 10,
+      "seed": 0
+    },
+    "M6": {
+      "V": 1000.0
+    },
+    "M7": {
+      "omega": 0.3,
+      "state": "a8+cycles"
+    },
+    "M3all": {}
+  },
+  "runs": [
+    {
+      "date": "2026-12-03T18:28:25",
+      "part": "M1-M6 + available M7",
+      "machine": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    },
+    {
+      "date": "2026-12-04T02:49:33",
+      "part": "M3all only (review_1 #1, run_M3all.py)",
+      "settings": [
+        {
+          "setting": "B2kHz",
+          "config_hash": "d93956e66d69"
+        },
+        {
+          "setting": "B10kHz",
+          "config_hash": "5ea9f7a0bd49"
+        },
+        {
+          "setting": "B16kHz",
+          "config_hash": "7187b3d947c0"
+        }
+      ],
+      "code_hash": "bb71e7f2c3bd",
+      "machine": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "numpy": "2.5.3"
+    }
+  ],
+  "config_hash": {
+    "2": "d93956e66d69",
+    "10": "5ea9f7a0bd49",
+    "16": "7187b3d947c0"
+  },
+  "m7_actors": {
+    "2": {
+      "paths": [
+        "RESULTS/M7_training/S4_bw2_s0/actor.npz",
+        "RESULTS/M7_training/S4_bw2_s1/actor.npz",
+        "RESULTS/M7_training/S4_bw2_s2/actor.npz"
+      ],
+      "hash": "5a33d3150840"
+    },
+    "10": {
+      "paths": [
+        "RESULTS/M7_training/S4_bw10_s0/actor.npz",
+        "RESULTS/M7_training/S4_bw10_s1/actor.npz",
+        "RESULTS/M7_training/S4_bw10_s2/actor.npz"
+      ],
+      "hash": "130edfd1be05"
+    },
+    "16": {
+      "paths": [
+        "RESULTS/M7_training/omega_0.3/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s1/actor.npz",
+        "RESULTS/M7_training/omega_0.3_s2/actor.npz"
+      ],
+      "hash": "8fbd30e81200"
+    }
+  },
+  "m7_missing": []
+}

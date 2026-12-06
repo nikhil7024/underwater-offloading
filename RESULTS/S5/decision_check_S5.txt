@@ -1,0 +1,3 @@
+Decision check (a): 200 runs, S5 vs S1 tasks.csv: 0 differ beyond tolerance
+  max |diff| per numeric column:  (all others 0)
+Decision check (b): M7 re-run ON in this environment vs S5 (OFF): 0 of 60 tasks.csv differ

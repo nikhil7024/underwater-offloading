@@ -1,0 +1,19 @@
+{
+  "method": "M1 local-only",
+  "seed": 1012,
+  "config_hash": "fa7472bd9155",
+  "n_tasks": 399,
+  "success_rate": 0.46616541353383456,
+  "mean_delay_success_s": 73.66973354374531,
+  "energy_j": {
+    "auv_hover": 45000.0,
+    "node_compute": 1475.367479,
+    "node_listen": 60.0
+  },
+  "total_energy_j": 46535.36747909323,
+  "decide_s_mean": 1.0532799997520215e-05,
+  "decide_s_max": 2.729999999928623e-05,
+  "targets": {
+    "local": 399
+  }
+}

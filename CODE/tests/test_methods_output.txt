@@ -1,0 +1,30 @@
+PASS  test_m1_local_only
+PASS  test_m2_nearest_auv
+PASS  test_m3_greedy
+PASS  test_m4_a14_rule_buoy_and_cloud
+PASS  test_m4_rule_table
+
+method        task                      hand route    sim route     hand finish formula              hand [s]    sim [s]  match
+M1            0                         local         local         T_LOC                           33.333333  33.333333  yes
+M1            1                         local         local         T_LOC                           33.333333  33.333333  yes
+M1            2                         local         local         T_LOC                           33.333333  33.333333  yes
+M2            0                         auv           auv           TX+PNA+T_AUV                    16.381856  16.381856  yes
+M2            1                         auv           auv           2TX+PNA+T_AUV                   30.770345  30.770345  yes
+M2            2                         auv           auv           3TX+PN2+T_AUV                   44.832201  44.832201  yes
+M3            0                         buoy/direct   buoy/direct   TX+PB0+T_BUOY                   15.443925  15.443925  yes
+M3            1                         auv           auv           TX+PNA+T_AUV                    16.381856  16.381856  yes
+M3            2                         buoy/direct   buoy/direct   2TX+PB2+T_BUOY                  29.515869  29.515869  yes
+M4 (eta 2e4)  0                         auv           auv           TX+PNA+T_AUV                    16.381856  16.381856  yes
+M4 (eta 2e4)  1                         buoy/direct   buoy/direct   TX+180/1500+T_BUOY              14.893105  14.893105  yes
+M4 (eta 2e4)  2                         auv           auv           2TX+PN2+T_AUV                   30.443712  30.443712  yes
+M4 (eta 1e4)  0                         auv           auv           TX+PNA+T_AUV                    16.381856  16.381856  yes
+M4 (eta 1e4)  1                         cloud/direct  cloud/direct  TX+0.12+T_SAT+SAT_D+T_CLOUD     16.557622  16.557622  yes
+M4 (eta 1e4)  2                         auv           auv           2TX+PN2+T_AUV                   30.443712  30.443712  yes
+M4 rule       (100, 200, 5, 10)         auv           auv           gamma1, gamma2, a, eta                nan        nan  yes
+M4 rule       (200, 200, 50, 10)        auv           auv           gamma1, gamma2, a, eta                nan        nan  yes
+M4 rule       (300, 200, 5, 10)         buoy          buoy          gamma1, gamma2, a, eta                nan        nan  yes
+M4 rule       (300, 200, 10, 10)        cloud         cloud         gamma1, gamma2, a, eta                nan        nan  yes
+M4 rule       (300, 200, 50, 10)        cloud         cloud         gamma1, gamma2, a, eta                nan        nan  yes
+M4 rule       (300, 200, 9999.999999999998, 10000.0)cloud         cloud         gamma1, gamma2, a, eta                nan        nan  yes
+
+5/5 tests passed
