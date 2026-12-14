@@ -1,7 +1,7 @@
 PASS  test_m1_local_only
 PASS  test_m2_nearest_auv
 PASS  test_m3_greedy
-PASS  test_m4_a14_rule_buoy_and_cloud
+PASS  test_m4_tier_rule_buoy_and_cloud
 PASS  test_m4_rule_table
 
 method        task                      hand route    sim route     hand finish formula              hand [s]    sim [s]  match

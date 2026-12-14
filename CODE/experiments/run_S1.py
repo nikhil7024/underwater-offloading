@@ -1,9 +1,9 @@
-"""Day 7 – Experiment S1 (EXPERIMENTS.md §1, §5; STUDY_PLAN §5): default scenario M (= the λ 1.0 point of S2),
+"""Experiment S1: default scenario M (= the λ 1.0 point of S2),
 methods M1–M7, EVALUATION seeds 1000–1019 (20). Method parameters fixed from tuning, not re-tuned:
   M4 eta = 5.8e4, M5 alpha = 0.9 (n_init 10, seed 0 as in tune.py), M6 V = 1000   (RESULTS/tuning/chosen.json)
   M7 omega = 0.3, A8 state layout + cycles (no backlog), evaluated as the mean of 3 training seeds
      (RESULTS/M7_training/omega_0.3, omega_0.3_s1, omega_0.3_s2) – rule in RESULTS/tuning/m7_seeds.txt
-     (chosen.json still lists the backlog layout; m7_seeds.py's rule, written before its runs, supersedes it – LOG Day 6d).
+     (chosen.json still lists the backlog layout; m7_seeds.py's rule, written before its runs, supersedes it).
 Saved per run: RESULTS/S1/<M#>/seed<k>/ (M7: RESULTS/S1/M7/actor_s<j>/seed<k>/) = config.json, summary.json, tasks.csv,
 plus RESULTS/S1/run_manifest.json (code hash, date, seeds, parameters, machine).
 Run: python3 CODE/experiments/run_S1.py   then   python3 CODE/experiments/stats_S1.py
@@ -21,7 +21,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
 from methods import A14TierRule, A2MCMF, GreedyMinDelay, GreedyMinDelayAll, LocalOnly, LyapunovDPP, NearestAUV  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 
 SEEDS = list(range(1000, 1020))
 OUT = os.path.join(ROOT, "RESULTS", "S1")
@@ -31,7 +31,7 @@ METHODS = {
     "M1": ({}, lambda: LocalOnly()),
     "M2": ({}, lambda: NearestAUV()),
     "M3": ({}, lambda: GreedyMinDelay()),
-    "M3all": ({}, lambda: GreedyMinDelayAll()),   # review_1 #1 (4 Dec): greedy over any AUV = M6's route set
+    "M3all": ({}, lambda: GreedyMinDelayAll()),   # Greedy over any AUV = M6's route set
     "M4": ({"eta": 5.8e4}, lambda: A14TierRule(eta=5.8e4)),
     "M5": ({"alpha": 0.9, "n_init": 10, "seed": 0}, lambda: A2MCMF(alpha=0.9, n_init=10, seed=0)),
     "M6": ({"V": 1000.0}, lambda: LyapunovDPP(V=1000.0)),

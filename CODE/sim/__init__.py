@@ -1,4 +1,4 @@
-"""Study simulator (STUDY_PLAN §4). Physics from CODE/models only.
+"""Study simulator. Physics from CODE/models only.
 
     from sim import load_config, generate, run, Assignment, Method
     cfg = load_config("CODE/experiments/default_M.json")

@@ -1,4 +1,4 @@
-"""Day 7 – statistics for S5 (RQ3; EXPERIMENTS.md §3–§5). Reads RESULTS/S5/ (AUV terms OFF) and RESULTS/S1/ (ON).
+"""Statistics for S5 (RQ3). Reads RESULTS/S5/ (AUV terms OFF) and RESULTS/S1/ (ON).
 1. Decision check: the switches change accounting only, so every task must have the same route and outcome as in S1.
    (a) categorical columns of tasks.csv (target, via, auv, success, fail_reason) must equal S1 exactly, numeric columns
    within 1e-3 (s) – max |diff| reported; (b) M7 only: its actor is a NumPy MLP, and S1 was run with another NumPy
@@ -8,9 +8,9 @@
    paired two-sided Wilcoxon vs. the best, Holm; exact unless zeros/ties – variant per row) -> *_S5_off.* files.
 3. Dilution table (absolute J): per method, total ON (S1), total OFF (S5), AUV term = ON − OFF, and the components.
    Paired differences between methods are the same ON and OFF whenever the AUV term is the same for every method
-   and seed (checked: max spread of the AUV term reported). Percent differences: only against M3 [ASSUMPTION: the
-   reference method whose non-AUV energy (8.3 kJ in S1) is of the same order as M2, M4, M5, M7; EXPERIMENTS §3
-   forbids % against M1's non-hover energy], given ON and OFF, plus the dilution factor OFF-% / ON-%.
+   and seed (checked: max spread of the AUV term reported). Percent differences: only against M3 (assumption: the
+   reference method whose non-AUV energy (8.3 kJ in S1) is of the same order as M2, M4, M5, M7
+   forbids % against M1's non-hover energy), given ON and OFF, plus the dilution factor OFF-% / ON-%.
 Outputs (RESULTS/S5/): decision_check_S5.txt, table_S5_off.csv, wilcoxon_S5_off.csv, energy_breakdown_S5_off.csv,
 per_seed_S5_off.csv, m7_actors_S5_off.csv, baseline_vs_published_S5_off.csv, dilution_S5.csv, table_S5.txt
 """
@@ -78,7 +78,7 @@ def main():
            "  max |diff| per numeric column: " + ", ".join(f"{c} {v:.3g}" for c, v in maxd.items() if v)
            + (" (all others 0)" if maxd else "")]
     import sim
-    from methods.ddpg_a8 import A8DDPG
+    from methods.ddpg import A8DDPG
     from run_S1 import M7_ACTORS
     cfg_on = sim.load_config(os.path.join(HERE, "default_M.json"))
     tmp = os.path.join(D, "_m7_on_check")

@@ -1,4 +1,4 @@
-"""M6 V trade-off on a small run (STUDY_PLAN Day 5; D4.1 note for M6). VALIDATION seeds 0-4 only – not results.
+"""M6 V trade-off on a small run. VALIDATION seeds 0-4 only – not results.
 
 Run: python3 CODE/tests/m6_v_tradeoff.py   Output: CODE/tests/m6_v_tradeoff_output.txt
 Scenario: CODE/experiments/default_M.json (20 nodes, 5 AUVs, λ 1.0, c_b 1e4, D 120 s, drop at deadline).

@@ -1,4 +1,4 @@
-"""Tests for CODE/models/acoustic.py (STUDY_PLAN Day 2, 2026-12-03).
+"""Tests for CODE/models/acoustic.py (2026-12-03).
 
 Run either way (pytest is not required):
     python3 CODE/tests/test_acoustic.py      # prints a table of every checked value
@@ -6,16 +6,16 @@ Run either way (pytest is not required):
 Last output saved in CODE/tests/test_acoustic_output.txt.
 
 Kinds of expected values, kept apart on purpose:
-  PUBLISHED   value printed in a source: Thorp sanity target (RESEARCH_RULES §4), EVO datasheet cap,
-              B1 Fig. 3 read off the figure (NOTES/figure_readings/B1_fig3_readings.md;
-              [INFERENCE: figure reading], uncertainty about ±0.5 dB / ±0.2 kHz).
-  CALC-DAY1   value printed by CODE/tests/day1_parameter_checks.py and quoted in PARAMETERS.md.
+  PUBLISHED value printed in a source: Thorp sanity target, EVO datasheet cap,
+              B1 Fig. 3 read off the figure (the source PDF;
+              (our reading: figure reading), uncertainty about ±0.5 dB / ±0.2 kHz).
+  CALC-PARAM   value printed by CODE/tests/parameter_checks.py and quoted in PARAMETERS.md.
               Same formulas re-implemented, so this is a regression check, NOT validation.
   PROPERTY    behaviour that must hold by construction.
   INFO        printed, not asserted.
 HOU (JSAC 2023) prints no numeric SNR or rate (results are profit plots), so the SNR check uses B1.
-Random parts use numpy default_rng(seed=20261203), recorded here (RESEARCH_RULES §5).
-Revised 2026-12-03 after REVIEWS/REVIEW_2026-12-03 (#10 labels, #13 band width, #16 seed/date).
+Random parts use numpy default_rng(seed=20261203), recorded here.
+
 IMPLEMENTATION = an input echoed back or a source formula on its own inputs; not validation.
 """
 import math
@@ -30,7 +30,7 @@ from models import acoustic as ac  # noqa: E402
 SEED = 20261203
 RESULTS = []  # (name, computed, expected, tol, kind)
 F_GRID = np.linspace(0.05, 30, 59_901)   # kHz, 0.0005 kHz step, for B1 Fig. 3 curves
-B1_FIG3 = dict(k_spread=1.5, shipping=0.5, wind_mps=0.0)  # ASSUMPTION: not stated in B1 for Fig. 3
+B1_FIG3 = dict(k_spread=1.5, shipping=0.5, wind_mps=0.0)  # assumption: not stated in B1 for Fig. 3
 
 
 def check(name, computed, expected, tol, kind):
@@ -44,7 +44,7 @@ def info(name, value, kind="INFO"):
 
 # ================================================================== PUBLISHED
 def test_thorp_10khz_published():
-    check("Thorp 10 kHz [dB/km]", ac.thorp_db_per_km(10), 1.19, 0.01, "PUBLISHED RESEARCH_RULES §4")
+    check("Thorp 10 kHz [dB/km]", ac.thorp_db_per_km(10), 1.19, 0.01, "PUBLISHED (textbook value)")
 
 
 def test_b1_fig3_peak_snr_factor():
@@ -65,10 +65,10 @@ def test_b1_fig3_band_edges():
         check(f"B1 Fig.3 band low edge, {km} km [kHz]", band.min(), lo, 0.3, "PUBLISHED B1 Fig.3 (read)")
         check(f"B1 Fig.3 band high edge, {km} km [kHz]", band.max(), hi, 0.3, "PUBLISHED B1 Fig.3 (read)")
         if km == 100:
-            # Review #13. B1's own Fig. 3 arrows span 0.45-2.1 kHz = 1.65 kHz, so the text's "about 1 kHz"
+            # B1's own Fig. 3 arrows span 0.45-2.1 kHz = 1.65 kHz, so the text's "about 1 kHz"
             # is B1's rounding (or the capacity-based definition of its ref. [2]), not a gap in our model.
             # Residual vs the figure: +0.09 kHz (+5 %), almost all at the low edge (0.38 vs 0.45 kHz), where
-            # the curve is steep and hard to read. k/s/w sensitivity: link_day2_checks.py §6.
+            # the curve is steep and hard to read. k/s/w sensitivity: link_checks.py §6.
             info("100 km band width at -130 dB [kHz] (B1 Fig.3 arrows 1.65; text 'about 1')",
                  band.max() - band.min())
 
@@ -85,51 +85,51 @@ def test_modem_cap_published():
     check("Cap at 16 kHz = EVO input echoed [bit/s]", ac.rate_cap_bps(), 13.9e3, 1e-6, "IMPLEMENTATION")
 
 
-# ================================================================== CALC-DAY1 regression
-def test_thorp_day1_values():
+# ================================================================== CALC-PARAM regression
+def test_thorp_reference_values():
     for f, exp in ((1, 0.069), (20, 4.134), (26, 6.527), (30, 8.280), (204, 51.611)):
-        check(f"Thorp {f} kHz [dB/km]", ac.thorp_db_per_km(f), exp, 5e-4, "CALC-DAY1 §1")
+        check(f"Thorp {f} kHz [dB/km]", ac.thorp_db_per_km(f), exp, 5e-4, "CALC-PARAM §1")
 
 
-def test_noise_day1_values():
+def test_noise_reference_values():
     for f, exp in ((10, 29.35), (20, 23.87), (26, 22.06), (30, 21.27)):
-        check(f"Noise {f} kHz s0.5 w0 [dB re uPa^2/Hz]", ac.noise_psd_db(f), exp, 5e-3, "CALC-DAY1 §2")
+        check(f"Noise {f} kHz s0.5 w0 [dB re uPa^2/Hz]", ac.noise_psd_db(f), exp, 5e-3, "CALC-PARAM §2")
 
 
-def test_source_level_day1_values():
+def test_source_level_reference_values():
     for p, exp in ((2.8, 148.2), (8.0, 152.8), (35.0, 159.2)):
         check(f"SL {p} W, eta 0.2, H 200 m [dB re uPa]", ac.source_level_db(p, 0.2, 200), exp, 0.05,
-              "CALC-DAY1 §12")
+              "CALC-PARAM §12")
 
 
-def test_default_link_day1_values():
+def test_default_link_reference_values():
     for d, snr_exp, sh_exp in ((1000, 32.60, 173.3e3), (2000, 26.12, 138.9e3), (3500, 19.09, 101.8e3)):
         st = ac.link(d)
-        check(f"SNR {d} m, EVO tier [dB]", st.snr_db[0], snr_exp, 5e-3, "CALC-DAY1 §12")
-        check(f"Shannon {d} m [bit/s]", st.shannon_bps[0], sh_exp, 50, "CALC-DAY1 §12")
+        check(f"SNR {d} m, EVO tier [dB]", st.snr_db[0], snr_exp, 5e-3, "CALC-PARAM §12")
+        check(f"Shannon {d} m [bit/s]", st.shannon_bps[0], sh_exp, 50, "CALC-PARAM §12")
         check(f"Rate (capped) {d} m [bit/s]", st.rate_bps[0], 13.9e3, 1e-6, "PROPERTY cap binds")
         assert st.feasible[0]
 
 
-def test_hou_table2_link_day1_values():
+def test_hou_table2_link_reference_values():
     """HOU Table II link: f 30 kHz, B 10 kHz, P 30 mW, eta 0.2, H 180 m, no cap, no threshold."""
     cfg = ac.LinkConfig(f_khz=30, bandwidth_hz=10e3, depth_m=180, efficiency=None,
                         fixed_p_tx_w=30e-3, snr_min_db=-math.inf)
     for d, snr_exp, r_exp in ((250, 29.68, 98.60e3), (1000, 14.44, 48.47e3), (3000, -9.28, 1.61e3)):
         st = ac.link(d, cfg)
-        check(f"HOU-params SNR {d} m [dB]", st.snr_db[0], snr_exp, 5e-3, "CALC-DAY1 §3")
-        check(f"HOU-params rate {d} m [bit/s]", st.rate_bps[0], r_exp, 5, "CALC-DAY1 §3")
+        check(f"HOU-params SNR {d} m [dB]", st.snr_db[0], snr_exp, 5e-3, "CALC-PARAM §3")
+        check(f"HOU-params rate {d} m [bit/s]", st.rate_bps[0], r_exp, 5, "CALC-PARAM §3")
 
 
-def test_fixed_10w_day1_value():
+def test_fixed_10w_reference_value():
     st = ac.link(1000, ac.LinkConfig(fixed_p_tx_w=10.0))
-    check("Shannon 10 W, 1 km [bit/s]", st.shannon_bps[0], 202.7e3, 50, "CALC-DAY1 (PARAMETERS C-3)")
+    check("Shannon 10 W, 1 km [bit/s]", st.shannon_bps[0], 202.7e3, 50, "CALC-PARAM (PARAMETERS C-3)")
 
 
 def test_cap_scales_with_bandwidth():
     for b, exp in ((2e3, 1.74e3), (10e3, 8.69e3)):
         check(f"Cap B {b/1e3:.0f} kHz [bit/s]", ac.rate_cap_bps(ac.LinkConfig(bandwidth_hz=b)), exp, 5,
-              "CALC-DAY1 §12")
+              "CALC-PARAM §12")
 
 
 # ================================================================== PROPERTY
@@ -155,7 +155,7 @@ def test_snr_falls_with_distance_inside_a_tier():
 
 def test_propagation_delay():
     check("Delay 1500 m [s]", ac.propagation_delay_s(1500)[()], 1.0, 1e-12, "PROPERTY F6")
-    check("Upload+prop 3e5 bit, 3500 m [s]", ac.transfer_time_s(3e5, 3500)[0], 23.9, 0.05, "CALC-DAY1 §12")
+    check("Upload+prop 3e5 bit, 3500 m [s]", ac.transfer_time_s(3e5, 3500)[0], 23.9, 0.05, "CALC-PARAM §12")
 
 
 def test_distance_below_reference_rejected():

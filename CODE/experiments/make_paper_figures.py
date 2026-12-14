@@ -1,4 +1,4 @@
-"""Day 8 – paper figures from RESULTS/S2 and RESULTS/S4 (STUDY_PLAN §6 Day 8; EXPERIMENTS §5–§6).
+"""Paper figures from RESULTS/S2 and RESULTS/S4.
 Reads only summary.json files; M7 = mean of its 3 training-seed actors per evaluation seed.
 Writes PAPER/figures/S2_success_energy_vs_load.pdf and PAPER/figures/S4_success_vs_bandwidth.pdf
 (one IEEE column, 3.5 in). Error bars = 95 % t-interval of the mean over the 20 evaluation seeds.
@@ -18,8 +18,8 @@ from scipy import stats  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RES, OUT = ROOT / "RESULTS", ROOT / "PAPER" / "figures"
-METH = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec (review_1 #1)
-SHORT = {"M1": "M1 local", "M2": "M2 nearest", "M3": "M3 greedy", "M3all": "M3-all greedy", "M4": "M4 A14 rule", "M5": "M5 MCMF",
+METH = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec 
+SHORT = {"M1": "M1 local", "M2": "M2 nearest", "M3": "M3 greedy", "M3all": "M3-all greedy", "M4": "M4 tier rule", "M5": "M5 MCMF",
          "M6": "M6 Lyapunov", "M7": "M7 DDPG"}
 # Okabe-Ito colours (colour-vision safe) + marker + dash pattern, so a greyscale print stays readable
 STY = {"M1": ("#999999", "o", (0, (1, 1))), "M2": ("#555555", "s", (0, (3, 1))), "M3": ("#000000", "^", "-"),

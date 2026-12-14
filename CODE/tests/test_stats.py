@@ -1,4 +1,4 @@
-"""Review 3 Dec #10: the paired Wilcoxon signed-rank test (EXPERIMENTS.md §4) is checked against brute force.
+"""The paired Wilcoxon signed-rank test is checked against brute force.
 Exact two-sided p = share of the 2^n sign patterns whose W (sum of positive ranks) is at least as extreme as the
 observed one. Also checks Holm's step-down correction on a hand example."""
 import itertools

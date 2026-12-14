@@ -1,4 +1,4 @@
-"""Day 7 – Experiment S5 (RQ3; EXPERIMENTS.md §5; STUDY_PLAN §2): AUV propulsion/hover/hotel energy OFF vs ON.
+"""Experiment S5 (RQ3): AUV propulsion/hover/hotel energy OFF vs ON.
 "ON" = the S1 runs (RESULTS/S1/, default_M.json, seeds 1000–1019) – reused, not re-run.
 "OFF" = the same scenario, seeds and method parameters with energy switches propulsion = hover = hotel = False
 (models.energy.EnergySwitches.no_auv_motion(); config override energy.switches). The switches change accounting only,
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 import sim  # noqa: E402
 from run_S1 import METHODS, M7_ACTORS, SEEDS, code_hash  # noqa: E402  (same methods, parameters, actors, seeds as S1)
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 
 OUT = os.path.join(ROOT, "RESULTS", "S5")
 OFF = {"energy": {"switches": {"propulsion": False, "hover": False, "hotel": False}}}

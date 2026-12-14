@@ -1,6 +1,6 @@
-"""Day 7 – retrain M7 for S3 (EXPERIMENTS.md §5): scales S and L (input/output sizes change), omega 0.3, A8 state + cycles (no backlog),
-A8 DDPG settings of train_ddpg_a8.py (2000 episodes, 2 h budget), training seeds j = 0, 1, 2 (same as the lambda-1.0
-actors omega_0.3 / _s1 / _s2). Episode scenarios use training seeds 100000+ (train_ddpg_a8.py), never 0-9 or 1000+.
+"""Retrain M7 for S3: scales S and L (input/output sizes change), omega 0.3, A8 state + cycles (no backlog),
+A8 DDPG settings of train_ddpg.py (2000 episodes, 2 h budget), training seeds j = 0, 1, 2 (same as the lambda-1.0
+actors omega_0.3 / _s1 / _s2). Episode scenarios use training seeds 100000+ (train_ddpg.py), never 0-9 or 1000+.
 Config: CODE/experiments/default_M_scale<S|L>.json = default_M.json with only nodes/auvs changed.
 Output: RESULTS/M7_training/S3_scale<S|L>_s<j>/ (actor.npz, meta.json, training_curve.csv, checkpoint.pt, train.log).
 Resumable: each job runs in 9-minute chunks until meta.json says it stopped; WORKERS jobs at a time.
@@ -31,7 +31,7 @@ def job(lam, j):
     os.makedirs(out, exist_ok=True)
     while not done(out):
         with open(os.path.join(out, "train.log"), "a") as log:
-            subprocess.run([sys.executable, os.path.join(ROOT, "CODE", "methods", "train_ddpg_a8.py"),
+            subprocess.run([sys.executable, os.path.join(ROOT, "CODE", "methods", "train_ddpg.py"),
                             "--config", os.path.join(HERE, f"default_M_scale{lam}.json"), "--out", out,
                             "--omega", "0.3", "--seed", str(j), "--minutes", "9"],
                            stdout=log, stderr=subprocess.STDOUT, check=True)

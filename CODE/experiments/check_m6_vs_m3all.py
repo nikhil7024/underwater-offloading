@@ -1,4 +1,4 @@
-"""review_1 #1 and #11 (4 Dec 2026): how close is M6 (Lyapunov DPP, V = 1000) to M3-all (greedy over any AUV)?
+"""How close is M6 (Lyapunov DPP, V = 1000) to M3-all (greedy over any AUV)?
 (a) validation seeds 0-9 (default_M.json): success and energy without the AUV hover term of M3, M3-all and M6
     (the reviewer's table), and the largest energy virtual queue Z_j(t) of M6;
 (b) evaluation seeds 1000-1019 (RESULTS/S1, read from tasks.csv): share of tasks with the same route

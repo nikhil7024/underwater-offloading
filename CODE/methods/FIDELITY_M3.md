@@ -7,7 +7,7 @@ Each slot, tasks are handled in arrival order. For each task, six candidate rout
 For each feasible route the finish time is estimated FCFS from the current backlog of every resource plus the routes already chosen in this slot. The earliest finish wins; ties go to the earlier candidate in the list (local first, fewer hops first). The chosen route's resource use is booked before the next task.
 
 ## Source
-None: our heuristic (STUDY_PLAN §3, "Greedy minimum-delay tier choice"). It generalises the local-vs-nearest-AUV greedy in `CODE/tests/scenario_checks.py` to all tiers.
+None: our heuristic ("Greedy minimum-delay tier choice"). It generalises the local-vs-nearest-AUV greedy in `CODE/tests/scenario_checks.py` to all tiers.
 
 ## Decision variables
 Target tier and route (direct or relayed). It does **not** choose transmit power (always the EVO range tier – a higher level only costs energy while the rate is capped), the offloaded fraction (always full) or a non-nearest AUV. These are design choices of the heuristic, not deviations from a paper.
@@ -15,10 +15,10 @@ Target tier and route (direct or relayed). It does **not** choose transmit power
 ## Known limitations (stated, not fixed)
 - **Downstream backlog is partial:** a resource only shows tasks already queued at it, not tasks still in flight towards it (e.g. a task uploading to an AUV is not yet in that AUV's CPU queue). So estimates can be optimistic under load.
 - **Ignores the drop rule and energy:** it minimises estimated finish time even if every option misses the deadline, and it never trades delay for energy.
-- **Same tuning budget:** M3 has no parameters, so it needs no tuning (STUDY_PLAN §3 fairness rule).
+**Same tuning budget:** M3 has no parameters, so it needs no tuning.
 
 ## Parameters it depends on
-The same as the simulator (PARAMETERS B.1–B.6). Routes via the buoy and cloud use f_buoy = 5.2·10⁹ cycles/s `[ASSUMPTION]` (B.5), f_cloud = 50·10⁹ `[VERIFIED: ZHAO]`, R_sat = 0.1 Mbit/s `[VERIFIED: ROSTE]`.
+The same as the simulator (PARAMETERS B.1–B.6). Routes via the buoy and cloud use f_buoy = 5.2·10⁹ cycles/s (assumption) (B.5), f_cloud = 50·10⁹ (ZHAO), R_sat = 0.1 Mbit/s (ROSTE).
 
 ## Hand check (3-node scenario A, all tasks in slot 0)
 | Task | Options (estimated finish, s) | Choice | Hand finish | Simulator |
@@ -33,7 +33,7 @@ Task 0's direct link is 1006 m → 8 W tier; node transmit energy (8 + 2.8 + 2.8
 `CODE/tests/methods_sanity_validation_output.txt`: success 96.8 % vs 54.3 % (M1) and 34.5 % (M2) at λ 1.0, c_b 10⁴. M3 sends 57 % of tasks local. These seeds were used for choosing defaults and must not be reported.
 
 
-## M3-all: the same rule over any AUV (added 4 Dec 2026, review_1 #1)
+## M3-all: the same rule over any AUV (added 4 Dec 2026)
 **Code:** `CODE/methods/greedy.py` → `GreedyMinDelayAll` (key `M3all` in `methods.ALL`).
 **Why:** at its tuned V = 1000, M6 (Lyapunov) gave exactly M3's success plus the gain of using any AUV; the reviewer showed that M6 behaves like a greedy rule over all AUVs. M3's route set (nearest AUV only) was not stated in the paper. M3-all separates the route-set effect from M6's queue and energy terms.
 **Candidates:** exactly M6's list (`LyapunovDPP.candidates`): local · every AUV j · buoy direct · buoy via nearest AUV · cloud direct · cloud via nearest AUV. Same FCFS estimate and tie rule as M3. No parameters, so no tuning.

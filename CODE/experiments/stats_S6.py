@@ -1,4 +1,4 @@
-"""Statistics for S6 (link realism; EXPERIMENTS.md §3–§4 procedure, as stats_S2.py). Reads RESULTS/S6/.
+"""Statistics for S6 (link realism, as stats_S2.py). Reads RESULTS/S6/.
 Per link level (L0–L3) and lambda (0.4, 1.0, 1.4):
   1. mean ± 95 % t-interval over the 20 evaluation seeds of success, energy without the AUV hover term (kJ) and
      T_all (time to completion, failures at the deadline); M7 = mean of its 3 actors per seed;
@@ -10,7 +10,7 @@ Per link level (L0–L3) and lambda (0.4, 1.0, 1.4):
      the 2 comparisons per setting);
   5. link statistics from summary.json["link"] (median SINR, 10th-percentile SINR, mean packet error rate, median
      airtime factor, share of transmissions that can never finish), mean over seeds (M7: over actors too).
-     NOTE (review 2 N9, 6 Dec): these are per-run statistics averaged over seeds, which one run can dominate
+     NOTE: these are per-run statistics averaged over seeds, which one run can dominate
      (e.g. the airtime-factor median). Quote link statistics only from RESULTS/S6/link_stats_pooled_S6.csv
      (pooled over all transmissions; pooled_link_stats_S6.py).
 Minimum effect for a "win" (as S1–S5): >= 1 point of success; for M7 also above its training-seed spread.

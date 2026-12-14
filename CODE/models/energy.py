@@ -1,4 +1,4 @@
-"""Energy model for the study simulator (STUDY_PLAN §4, Day 2, written 2026-12-03).
+"""Energy model for the study simulator (written 2026-12-03).
 
 Implements PARAMETERS.md §A F8-F12 and the B.3 rows. Every component has an on/off switch (S5 / RQ3).
 
@@ -6,17 +6,17 @@ Units: cycles, cycles/s (CPU), bit, bit/s, W, J, s, m/s, kg/m (drag constant K),
 
 Components and sources (full keys in PARAMETERS.md):
   compute, seabed node      E = P_run(f) · C/f             F9b [STM32F7 datasheet DS11532 Rev 9, Table 25:
-                                                                  typ. run current, 25 °C; V = 3.3 V ASSUMPTION]
-                            (changed 3 Dec, review #6: kappa f^2 C with kappa = 1e-28 underestimates an MCU
+                                                                  typ. run current, 25 °C; V = 3.3 V assumption]
+                            (changed 3 Dec: kappa f^2 C with kappa = 1e-28 underestimates an MCU
                              by ~10^3; kappa kept only as the 'kappa' sensitivity / MSMU reproduction)
   compute, servers          E = kappa f^2 C                 F9  [A1 Eq. (2); HOU Eq. (51) with sigma = 3,
                                                                   E = mu f^sigma T and T = C/f, Eq. (24)]
                             Server static/idle CPU power is NOT modelled: no source in PARAMETERS
-                            (UNKNOWN – needs source; review #14). Same for all methods while servers stay on.
+                            (no source found). Same for all methods while servers stay on.
   modem listen (nodes)      E = P_listen · t               [EVO: listen 5–285 mW; switch 'listen']
-  transmit / receive        E = P (Z/R + t_overhead)       F10 [ASSUMPTION: power x airtime; same form as
+  transmit / receive        E = P (Z/R + t_overhead)       F10 (assumption: power x airtime; same form as
                                                                   D8 Eq. (10) and MSMU-UAV-CO E_swarm;
-                                                                  HOU Eq. (52) instead inverts Shannon]
+                                                                  HOU Eq. (52) instead inverts Shannon)
   propulsion (moving)       P = (K/eta) |v - v_c|^3        F11 [HOU Eqs. (48), (58)-(59), K = rho Ca Cd / 2;
                                                                   CRUZ Eq. (3); BEL Eq. (1)]
   hover (drag vs current)   P = (K/eta) |v_c|^3            F11 [HOU Eqs. (55)-(56)]
@@ -27,7 +27,7 @@ Deviation from HOU (stated in the fidelity sense): HOU's current field is a Lamb
 the relative speed on a leg is averaged over 3 points (Eq. 57). We take a uniform current v_c given by the
 caller (PARAMETERS B.3 Ocean current: default 0). HOU has no hotel load; CRUZ and BEL do, and it dominates
 at survey speeds (PARAMETERS C-4), so it is a separate switch.
-Out of scope (STUDY_PLAN D4): battery state, forced departures.
+Out of scope: battery state, forced departures.
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ class EnergySwitches:
     propulsion: bool = True   # drag power while moving
     hover: bool = True        # drag power against the current while hovering
     hotel: bool = True        # on-board load, during both moving and hovering
-    listen: bool = True       # node modem listen power over the horizon (review #14)
+    listen: bool = True       # Node modem listen power over the horizon 
 
     @classmethod
     def no_auv_motion(cls):
@@ -72,9 +72,9 @@ class AUVModel:
         return self.K_kg_per_m / self.eta
 
 
-# PARAMETERS B.3 default (Changed 3 Dec, Q6): MARES [VERIFIED: CRUZ, Table I, §IV]
+# PARAMETERS B.3 default (Changed 3 Dec, Q6): MARES (CRUZ, Table I, §IV)
 MARES = AUVModel("MARES (CRUZ)", K_kg_per_m=4.0, eta=0.15, p_hotel_w=15.0)
-# PARAMETERS B.3 HOU low case: K = 0.5 * 1020 * 0.0314 * 0.117, zeta = 0.8 [VERIFIED: HOU, Table II];
+# PARAMETERS B.3 HOU low case: K = 0.5 * 1020 * 0.0314 * 0.117, zeta = 0.8 (HOU, Table II);
 # HOU has no hotel load; PARAMETERS Q6 pairs it with the 15 W hotel load ("HOU + 15 W").
 HOU_LOW = AUVModel("HOU low case", K_kg_per_m=0.5 * 1020 * 0.0314 * 0.117, eta=0.8, p_hotel_w=15.0)
 # D8 Table 3 (cross-check only, not used in the study): 42 W navigation, 15 W hovering.
@@ -85,12 +85,12 @@ D8_CONST = AUVModel("D8 constant", kind="constant", p_hotel_w=0.0, p_move_const_
 # regulator ON), typical IDD at 25 °C, in A: {f_HCLK: (all peripherals enabled, all peripherals disabled)}.
 # Same values on alldatasheet.net copy of DocID029041 Rev 4 p.124. Other run-mode tables (24, 26-32) give
 # 47-61 mA (enabled) at 60 MHz. Only these two clocks are tabulated for our sweep; 600 MHz (AQN DSP) has
-# no power source -> raises (UNKNOWN – needs source).
+# no power source -> raises (no source found).
 MCU_RUN_CURRENT_A = {60e6: (0.048, 0.023), 216e6: (0.190, 0.092)}
 
 
 def mcu_run_power_w(f_cpu_hz, peripherals="enabled", v_supply=3.3):
-    """Run-mode electrical power P = I_DD(f) · V_DD. V_DD = 3.3 V is an ASSUMPTION (datasheet typ. values
+    """Run-mode electrical power P = I_DD(f) · V_DD. V_DD = 3.3 V is an assumption (datasheet typ. values
     hold for 1.7-3.6 V)."""
     if f_cpu_hz not in MCU_RUN_CURRENT_A:
         raise ValueError(f"no datasheet run current for f = {f_cpu_hz:g} Hz (UNKNOWN – needs source)")
@@ -103,8 +103,8 @@ class EnergyConfig:
     """Defaults = PARAMETERS.md B.1 / B.3 bold values."""
     node_cpu_model: str = "mcu"    # "mcu" (default, F9b) or "kappa" (old F9 for nodes; sensitivity only)
     node_peripherals: str = "enabled"  # MCU current column; "disabled" = low case
-    v_supply: float = 3.3          # ASSUMPTION (DS11532 typ. values: 1.7-3.6 V)
-    kappa_node: float = 1e-28      # used only if node_cpu_model == "kappa" [DATASET: MSMU kappa]
+    v_supply: float = 3.3          # assumption (DS11532 typ. values: 1.7-3.6 V)
+    kappa_node: float = 1e-28      # used only if node_cpu_model == "kappa" (dataset: MSMU kappa)
     kappa_server: float = 1e-28    # AUV / buoy / cloud servers (B.3) – GHz CPUs, dynamic power only
     p_rx_w: float = 0.8            # B.1 Receive power [EVO]
     p_listen_w: float = 0.005      # B.1 Listen power, EVO lower bound; sensitivity 0.285 W

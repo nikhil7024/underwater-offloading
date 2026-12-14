@@ -1,4 +1,4 @@
-M6 V trade-off on a small run (STUDY_PLAN Day 5; D4.1 note for M6). VALIDATION seeds 0-4 only – not results.
+M6 V trade-off on a small run. VALIDATION seeds 0-4 only – not results.
 
 Run: python3 CODE/tests/m6_v_tradeoff.py   Output: CODE/tests/m6_v_tradeoff_output.txt
 Scenario: CODE/experiments/default_M.json (20 nodes, 5 AUVs, λ 1.0, c_b 1e4, D 120 s, drop at deadline).
@@ -11,19 +11,19 @@ any slot, mean over seeds), share of tasks per target.
 
 Budget default (Ē 375 J/slot)
        V   success   delay_s  AUV task E [J]  node E [J]   max Z [J]  targets (local/auv/buoy/cloud)
-       0     94.5%      55.6            1034       27977         0.0  52/40/5/3 %
-     0.1     94.8%      56.7            1024       26917         0.0  51/41/5/3 %
-       1     95.2%      56.8            1020       26372         0.0  51/40/6/3 %
-      10     96.2%      57.1            1013       25299         0.0  54/38/6/2 %
-     100     97.9%      58.8             998       25020         0.0  57/36/7/0 %
-    1000     99.2%      59.8             981       24369         0.0  57/36/7/0 %
+       0     93.3%      58.9            1054       27758         0.0  50/41/5/3 %
+     0.1     93.6%      59.5            1045       28507         0.0  50/42/5/3 %
+       1     94.0%      59.5            1039       28189         0.0  50/41/5/3 %
+      10     95.6%      60.1            1036       27236         0.0  51/40/6/2 %
+     100     96.3%      61.5            1014       26149         0.0  54/38/7/0 %
+    1000     96.6%      62.4            1009       22984         0.0  56/37/7/0 %
 
 Budget tight (Ē 240 J/slot)
        V   success   delay_s  AUV task E [J]  node E [J]   max Z [J]  targets (local/auv/buoy/cloud)
-       0     97.4%      56.2             991       25593        64.6  54/37/5/3 %
-     0.1     97.3%      57.0             987       26851        55.4  54/37/6/3 %
-       1     97.8%      57.3             987       27673        54.6  54/37/6/3 %
-      10     98.2%      57.5             989       25383        57.3  55/37/6/2 %
-     100     98.7%      59.0             987       23949        57.3  57/36/7/0 %
-    1000     99.0%      59.8             982       24345        55.9  57/36/7/0 %
+       0     95.5%      59.3            1015       27513        71.0  53/38/6/4 %
+     0.1     95.4%      59.7            1004       26787        63.7  52/39/6/4 %
+       1     95.7%      59.7            1004       27329        63.5  52/39/6/4 %
+      10     95.7%      60.0            1010       25293        61.7  53/39/6/2 %
+     100     96.9%      62.0            1011       24965        63.4  55/38/7/0 %
+    1000     96.4%      62.5            1012       23389        62.9  56/37/7/0 %
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Default scenario M (PARAMETERS.md B.1-B.6; STUDY_PLAN §4, decisions of 3 Dec). Keys not listed take sim/config.py DEFAULTS. Evaluation seeds 1000-1019; seeds 0-9 are validation only. Review 3 Dec #4: c_b drawn per task ~ U[7324, 14648] cycles/bit = full-size sonar CNN baselines on an embedded CPU [VALD Table 3; CALC PARAMETERS §13; uniform = ASSUMPTION]; mean 10 986 keeps the regime of the old single c_b = 1e4.",
+  "_comment": "Default scenario M (PARAMETERS.md B.1-B.6, decisions of 3 Dec). Keys not listed take sim/config.py DEFAULTS. Evaluation seeds 1000-1019; seeds 0-9 are validation only. c_b drawn per task ~ U[7324, 14648] cycles/bit = full-size sonar CNN baselines on an embedded CPU [VALD Table 3; CALC PARAMETERS §13; uniform = assumption]; mean 10 986 keeps the regime of the old single c_b = 1e4.",
   "nodes": 20,
   "auvs": 5,
   "r_cell_m": 1000.0,

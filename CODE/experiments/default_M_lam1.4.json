@@ -1,5 +1,5 @@
 {
-  "_comment": "S2 load point lambda 1.4: default_M.json with only lambda_per_node_per_slot changed (EXPERIMENTS \u00a75). Used to retrain M7; must stay in CODE/experiments/ so task_sizes path resolves.",
+  "_comment": "S2 load point lambda 1.4: default_M.json with only lambda_per_node_per_slot changed. Used to retrain M7; must stay in CODE/experiments/ so task_sizes path resolves.",
   "nodes": 20,
   "auvs": 5,
   "r_cell_m": 1000.0,

@@ -1,4 +1,4 @@
-"""Day 7 – statistics for S1 (EXPERIMENTS.md §3–§4). Reads RESULTS/S1/<M#>/seed<k>/summary.json only.
+"""Statistics for S1. Reads RESULTS/S1/<M#>/seed<k>/summary.json only.
 Per method and metric: mean over the 20 evaluation seeds, 95 % CI = mean ± t(0.975, n−1)·s/√n.
 M7 = mean of its 3 training-seed actors on each evaluation seed (one paired value per seed, rule m7_seeds.txt);
 the spread across actors is reported separately.
@@ -7,7 +7,7 @@ Paired two-sided Wilcoxon signed-rank vs. the best method (pairs = seeds), Holm 
 Variant: exact (scipy method="exact") when the paired differences have no zeros and no tied |d|; otherwise
 zero_method="wilcox" (zeros dropped) with the tie-corrected normal approximation (method="approx") – stated per row.
 Median paired difference = median(method − best).
-Note: mean delay is over SUCCESSFUL tasks only (EXPERIMENTS §3), so a method that drops slow tasks can show a low delay.
+Note: mean delay is over SUCCESSFUL tasks only, so a method that drops slow tasks can show a low delay.
 Added after the audit of 3 Dec (#7): "time to completion, failures at deadline" = mean over ALL tasks of
 (finish − arrival) for successful tasks and (deadline − arrival) = 120 s for failed ones (dropped at the deadline).
 Ties (#3): every method whose mean equals the best mean (|diff| <= 1e-9) is marked best; the first of them is the
@@ -28,11 +28,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 D = os.path.join(ROOT, "RESULTS", "S1")
 SEEDS = list(range(1000, 1020))
-# review_1 #2 (4 Dec): M4 runs A14's tier rule without A14's Stackelberg game (whole tasks, one buoy), so it is a
+# M4 runs A14's tier rule without A14's Stackelberg game (whole tasks, one buoy), so it is a
 # reduced variant, not the published method, and is left out of the reference-vs-published comparison.
 REFERENCE = ("M1", "M2", "M3", "M3all")
 PUBLISHED = ("M5", "M6", "M7")
-METHODS = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec (review_1 #1)
+METHODS = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec 
 METRICS = [("success_pct", "Deadline success", "%", max), ("energy_kj", "Total energy", "kJ", min),
            ("delay_s", "Mean delay (successful tasks)", "s", min),
            ("time_all_s", "Time to completion, failures at deadline", "s", min),
@@ -171,7 +171,7 @@ def main():
     L.append("\nM7 per actor, mean success over seeds: " +
              ", ".join(f"actor_s{j} {np.mean(v):.2f} %" for j, v in sorted(a.items())) +
              f"; sd across actors {np.std([np.mean(v) for v in a.values()], ddof=1):.2f}")
-    # every reference method vs every published method (REFERENCE x PUBLISHED above), EXPERIMENTS §4 last bullet
+    # every reference method vs every published method (REFERENCE x PUBLISHED above) last bullet
     bvp = []
     for k, name, unit, pick in METRICS[:4]:
         res = []

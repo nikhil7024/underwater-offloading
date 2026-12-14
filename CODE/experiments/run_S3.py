@@ -1,8 +1,8 @@
-"""Day 7 – Experiment S3 (RQ2 scale; EXPERIMENTS.md §1, §5; STUDY_PLAN §5): scales S 10/3, M 20/5, L 40/10
+"""Experiment S3 (RQ2 scale): scales S 10/3, M 20/5, L 40/10
 nodes/AUVs (PARAMETERS B.6; only nodes/auvs change, the area follows from auvs), lambda 1.0, methods M1–M7,
 EVALUATION seeds 1000–1019 (20). Method parameters fixed from tuning, not re-tuned (same as run_S1.py):
   M4 eta = 5.8e4, M5 alpha = 0.9 (n_init 10, seed 0), M6 V = 1000, M7 omega = 0.3, A8 state + cycles.
-M7 (EXPERIMENTS §5): at scale M the 3 default actors (RESULTS/M7_training/omega_0.3, _s1, _s2); at S and L it is
+M7: at scale M the 3 default actors (RESULTS/M7_training/omega_0.3, _s1, _s2); at S and L it is
 RETRAINED (state/action sizes change) with 3 training seeds -> RESULTS/M7_training/S3_scale<S|L>_s<j>/actor.npz.
 A scale whose 3 actors do not all exist yet is SKIPPED for M7 and listed in run_manifest.json ("m7_missing").
 Saved per run: RESULTS/S3/scale<X>/<M#>/seed<k>/ (M7: .../M7/actor_s<j>/seed<k>/) = config.json, summary.json, tasks.csv;
@@ -22,7 +22,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
 from methods import A14TierRule, A2MCMF, GreedyMinDelay, GreedyMinDelayAll, LocalOnly, LyapunovDPP, NearestAUV  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 
 SCALES = {"S": "default_M_scaleS.json", "M": "default_M.json", "L": "default_M_scaleL.json"}
 SEEDS = list(range(1000, 1020))
@@ -32,7 +32,7 @@ METHODS = {
     "M1": ({}, lambda: LocalOnly()),
     "M2": ({}, lambda: NearestAUV()),
     "M3": ({}, lambda: GreedyMinDelay()),
-    "M3all": ({}, lambda: GreedyMinDelayAll()),   # review_1 #1 (4 Dec): greedy over any AUV = M6's route set
+    "M3all": ({}, lambda: GreedyMinDelayAll()),   # Greedy over any AUV = M6's route set
     "M4": ({"eta": 5.8e4}, lambda: A14TierRule(eta=5.8e4)),
     "M5": ({"alpha": 0.9, "n_init": 10, "seed": 0}, lambda: A2MCMF(alpha=0.9, n_init=10, seed=0)),
     "M6": ({"V": 1000.0}, lambda: LyapunovDPP(V=1000.0)),

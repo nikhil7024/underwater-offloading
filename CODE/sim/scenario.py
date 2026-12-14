@@ -1,6 +1,6 @@
-"""Scenario generator: geometry + task arrivals from a config and a seed (STUDY_PLAN §4).
+"""Scenario generator: geometry + task arrivals from a config and a seed.
 
-Geometry (PARAMETERS B.6, all [ASSUMPTION] there): square area of side sqrt(auvs * pi * r_cell^2) (constant AUV
+Geometry (PARAMETERS B.6, all (assumption) there): square area of side sqrt(auvs * pi * r_cell^2) (constant AUV
 density); AUVs hover at fixed Lloyd (centroidal Voronoi) points that depend only on `auv_layout_seed`; seabed nodes
 uniform in the square; one buoy at the centre, at the surface. Depths: node 180 m, AUV 190 m (HOU Table II).
 
@@ -23,7 +23,7 @@ from .interface import TaskView
 
 
 def zmap(z, zmin=2.0e6, zmax=1.1e7, lo=1e5, hi=3e5):
-    """PARAMETERS B.4 Task data size: Z_uw = lo + (Z - zmin) (hi - lo)/(zmax - zmin)  [ASSUMPTION: linear map]."""
+    """PARAMETERS B.4 Task data size: Z_uw = lo + (Z - zmin) (hi - lo)/(zmax - zmin)  (assumption: linear map)."""
     return lo + (np.asarray(z, float) - zmin) * (hi - lo) / (zmax - zmin)
 
 
@@ -37,7 +37,7 @@ def task_size_pool(cfg):
         z = []
         with open(os.path.join(path, "subtask_table.csv"), newline="") as fh:
             for r in csv.DictReader(fh):
-                if r["subtask_id"] == "0":                       # one row per user task [DATASET]
+                if r["subtask_id"] == "0":                       # one row per user task (dataset)
                     z.append(float(r["task_data_size"]))
         return zmap(np.array(z), ts["msmu_min_bits"], ts["msmu_max_bits"], ts["min_bits"], ts["max_bits"])
     if ts["source"] == "fixed":                                   # hand-checkable tests only

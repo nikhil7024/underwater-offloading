@@ -1,4 +1,4 @@
-"""Hand-checkable 3-node, 1-AUV, 1-buoy scenario for CODE/sim (STUDY_PLAN Day 3, 2026-12-03).
+"""Hand-checkable 3-node, 1-AUV, 1-buoy scenario for CODE/sim (2026-12-03).
 
 Run:  python3 CODE/tests/test_hand_3node.py      Output: CODE/tests/test_hand_3node_output.txt
 Prints every hand value next to the simulator value. Every hand value below is literal arithmetic from the

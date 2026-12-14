@@ -1,4 +1,4 @@
-Day 7 – statistics for S3 (EXPERIMENTS.md §3–§4), one block per scale (S, M, L). Reads RESULTS/S3/scale<X>/<M#>/seed<k>/summary.json.
+Statistics for S3, one block per scale (S, M, L). Reads RESULTS/S3/scale<X>/<M#>/seed<k>/summary.json.
 Same rules as stats_S1.py / stats_S2.py, applied at each scale separately (function and loop names still say "lambda"; they hold the scale tag):
   mean over the 20 evaluation seeds, 95 % CI = mean ± t(0.975, n−1)·s/√n;
   M7 = mean of its 3 training-seed actors on each evaluation seed (one paired value per seed); spread across actors reported;

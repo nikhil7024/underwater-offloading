@@ -1,4 +1,4 @@
-PASS  test_slant_30deg_day1_value
+PASS  test_slant_30deg_reference_value
 PASS  test_zenith_is_orbit_height
 slant 30 deg = 1369.9 km; 2-hop delay = 9.13 ms
 2/2 tests passed

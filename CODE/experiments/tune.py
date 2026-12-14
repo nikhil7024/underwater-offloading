@@ -1,6 +1,6 @@
-"""D6.2 equal-budget tuning on VALIDATION seeds 0-9 (STUDY_PLAN §3–§4; EXPERIMENTS.md §Tuning).
+"""Equal-budget tuning on VALIDATION seeds 0-9.
 
-Rule [ASSUMPTION, written 3 Dec]: a parameter the source paper reports keeps the paper's value; a parameter the
+Rule (assumption, written 3 Dec): a parameter the source paper reports keeps the paper's value; a parameter the
 source does not report is tuned. Every tuned method gets the same budget: K = 5 configurations, each run on the 10
 validation seeds of the default scenario (CODE/experiments/default_M.json). Selection: highest mean deadline
 success; ties (within 0.1 percentage point) -> lower mean total energy. Evaluation seeds (1000+) are never used here.
@@ -12,13 +12,13 @@ success; ties (within 0.1 percentage point) -> lower mean total energy. Evaluati
   M6 V       : A12 / Q-TOP give no value        -> {0.1, 1, 10, 100, 1000} s
   M7 omega   : A8 reports omega 0.7, but omega is the same delay/energy weight as M5's alpha (alpha = 1 - omega),
                which is tuned -> tuned the same way (review 3 Dec #1): {0.1, 0.3, 0.5, 0.7, 0.9}, one actor each,
-               trained 2000 episodes on training seeds 100000+. Since the D6.4 review (#1) the actors see the queue
+               trained 2000 episodes on training seeds 100000+. The actors see the queue
                backlog (RESULTS/M7_training/bl_omega_<w>_s0/actor.npz; params carry "state": "backlog"). The earlier
                rows without backlog (RESULTS/M7_training/omega_<w>/) stay in grid_results.csv as an ablation and are
                listed in summary.txt, but only configurations in GRID can be chosen.
 
 Scenario: default_M.json with c_b drawn per task (review 3 Dec #4). The first tuning (single c_b = 1e4) is kept in
-RESULTS/tuning_v1_single_cb/ and is superseded.
+an earlier tuning run and is superseded (not included).
 Run: python3 CODE/experiments/tune.py   ->  RESULTS/tuning/grid_results.csv, chosen.json, summary.txt
 """
 import csv
@@ -34,7 +34,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
 from methods import A14TierRule, A2MCMF, GreedyMinDelay, LocalOnly, LyapunovDPP, NearestAUV  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 
 SEEDS = list(range(10))
 OUT = os.path.join(ROOT, "RESULTS", "tuning")

@@ -1,4 +1,4 @@
-"""The method interface (STUDY_PLAN §3–§4). A method sees a State once per slot and returns one Assignment per
+"""The method interface. A method sees a State once per slot and returns one Assignment per
 new task:
 
     class MyMethod(Method):
@@ -6,7 +6,7 @@ new task:
         def decide(self, state: State) -> dict[int, Assignment]:
             return {t.id: Assignment("auv", auv=int(state.nearest_auv[t.node])) for t in state.new_tasks}
 
-Native decision variables supported now (review #4): target tier, which AUV (relay/server) or a direct node -> buoy
+Native decision variables supported now: target tier, which AUV (relay/server) or a direct node -> buoy
 link (added 3 Dec for A14), node transmit power
 (an EVO level; None = the range tier), offloaded fraction `split` (partial offloading; the rest runs locally in
 parallel). Not yet supported: CPU-share allocation at servers (all servers are FCFS) – add when M5/M6 need it.

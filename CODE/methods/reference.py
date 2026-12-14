@@ -1,4 +1,4 @@
-"""M1 local-only and M2 nearest-AUV full offload (STUDY_PLAN §3, reference policies; no source paper).
+"""M1 local-only and M2 nearest-AUV full offload (reference policies; no source paper).
 Fidelity notes: CODE/methods/FIDELITY_M1.md, FIDELITY_M2.md."""
 from __future__ import annotations
 

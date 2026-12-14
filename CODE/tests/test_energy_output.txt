@@ -7,7 +7,7 @@ PASS  test_hand_propulsion_power
 PASS  test_hand_radio_energy
 PASS  test_hand_relative_velocity
 PASS  test_hand_server_compute_energy
-PASS  test_hou_low_case_day1_values
+PASS  test_hou_low_case_reference_values
 PASS  test_impl_cruz_endurance
 PASS  test_impl_cruz_optimal_speed
 PASS  test_impl_hover_and_d8
@@ -37,9 +37,9 @@ Relative speed, head current [m/s]                                      1.5     
 Compute energy, kappa 1e-28 [J]                                       0.035      0.035   1e-12  HAND
 Compute energy, kappa 1.25e-26 [J]                                    4.375      4.375   1e-09  HAND
 Compute time [s]                                                       0.35       0.35   1e-12  HAND
-HOU drag power at 3 kn [W]                                          8.60944       8.61   0.005  CALC-DAY1 §4
-HOU hover drag vs 0.5 m/s current [W]                              0.292756      0.293  0.0005  CALC-DAY1 §4
-HOU K/eta [kg/m]                                                    2.34205       2.34   0.005  CALC-DAY1 §11
+HOU drag power at 3 kn [W]                                          8.60944       8.61   0.005  CALC-PARAM §4
+HOU hover drag vs 0.5 m/s current [W]                              0.292756      0.293  0.0005  CALC-PARAM §4
+HOU K/eta [kg/m]                                                    2.34205       2.34   0.005  CALC-PARAM §11
 MARES endurance at 0.66 m/s [h] (CRUZ: >26 h)                       26.4707          -       -  IMPLEMENTATION
 MARES optimal speed [m/s] (CRUZ 0.66)                              0.655185       0.66    0.01  IMPLEMENTATION
 Hover power, still water = p_hotel input [W]                             15         15   1e-12  IMPLEMENTATION

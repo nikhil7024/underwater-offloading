@@ -1,4 +1,4 @@
-"""Link impairments for experiment S6 (link realism; STUDY_PLAN §5, added 6 Dec 2026 at the guide's request).
+"""Link impairments for experiment S6 (link realism).
 
 The ideal link of models/acoustic.py (deterministic, no loss, no interference, rate = min(Shannon, e·B)) stays the
 default. S6 adds, per acoustic transmission, three impairments; each formula points to its PARAMETERS.md row (§F):
@@ -7,17 +7,17 @@ default. S6 adds, per acoustic transmission, three impairments; each formula poi
   shadowing       X ~ N(0, sigma^2), sigma = 2 dB                             [B10 §3.2, Fig. 10b, 20-34 kHz]
   SINR            S / (N·B + sum_i I_i)   (all powers linear)                 structure of [SHU Eq. (6)], with
                   I_i = RL of every acoustic transmission active elsewhere   interferer levels from geometry
-                  when this one starts (co-channel: one shared 18-34 kHz band, no FDMA/CDMA)       [ASSUMPTION]
-  bit error rate  BPSK, Eb/N0 = SINR · B / R · G:  BER = 0.5 erfc(sqrt(Eb/N0))   [ASSUMPTION: uncoded BPSK;
+                  when this one starts (co-channel: one shared 18-34 kHz band, no FDMA/CDMA)       (assumption)
+  bit error rate  BPSK, Eb/N0 = SINR · B / R · G:  BER = 0.5 erfc(sqrt(Eb/N0))   (assumption: uncoded BPSK;
                   the standard BPSK result, cited without a source in the paper (review 2 N8; DHANDA Eq. (10)
-                  uses the same mapping)]; G = processing gain
-                  (0 dB worst case, 10 dB for a spread-spectrum modem)        [ASSUMPTION]
+                  uses the same mapping)); G = processing gain
+                  (0 dB worst case, 10 dB for a spread-spectrum modem)        (assumption)
   packet error    PER = 1 - (1 - BER)^L,  L = 1024-bit data packets            [B10 Table 1; form as C2 Eq. (2)]
-  retransmission  each packet is resent until received (ARQ, instant ACK) [ASSUMPTION]: a transmission of n
+  retransmission  each packet is resent until received (ARQ, instant ACK) (assumption): a transmission of n
                   packets takes n + NegBin(n, 1 - PER) packet airtimes.
-  retry limit     (review 2 N1, 6 Dec) optional: each packet is sent at most 1 + R times, R = max_retries;
+  retry limit     optional: each packet is sent at most 1 + R times, R = max_retries;
                   if a packet fails all 1 + R times the sender gives up, the stage ends after the airtime used so
-                  far, the modem is freed and the task fails. R = 1 and 3, the limits [D1, p. 6] tests per acoustic leg (applied per packet here: ASSUMPTION); None = no limit.
+                  far, the modem is freed and the task fails. R = 1 and 3, the limits [D1, p. 6] tests per acoustic leg (applied per packet here: assumption); None = no limit.
 
 Approximation (stated in the paper): SINR is evaluated once, when a transmission starts, from the transmissions
 active at that moment; a later-starting interferer does not change it.
@@ -40,9 +40,9 @@ class ImpairmentConfig:
     shadowing: bool = False        # X ~ N(0, sigma^2) on every link (signal and interferers)
     sigma_db: float = 2.0          # PARAMETERS §F "Shadowing sigma" [B10]
     interference: bool = False     # co-channel interference from concurrent acoustic transmissions
-    gain_db: float = 0.0           # processing gain G [ASSUMPTION: 0 dB worst case, 10 dB spread spectrum]
+    gain_db: float = 0.0           # processing gain G (assumption: 0 dB worst case, 10 dB spread spectrum)
     packet_bits: int = 1024        # PARAMETERS §F "Packet size" [B10 Table 1]
-    max_retries: int | None = None  # review 2 N1: retries per packet before giving up [D1: 0, 1, 3]; None = no limit
+    max_retries: int | None = None  # Retries per packet before giving up [D1: 0, 1, 3]; None = no limit
     seed_tag: int = 6              # separates S6 random streams from every other stream
     # With an ImpairmentConfig present but both switches off, packet errors from the noise-limited SNR are still
     # drawn (level L1 without shadowing); the ideal link is the absence of an ImpairmentConfig.
@@ -66,7 +66,7 @@ def sinr_db(signal_db, interferer_db, noise_db):
 
 
 def ber_bpsk(sinr_db_value, rate_bps, bandwidth_hz, gain_db=0.0):
-    """BER = 0.5 erfc(sqrt(Eb/N0)), Eb/N0 = SINR · B / R · G (linear). [ASSUMPTION: uncoded BPSK; standard result]"""
+    """BER = 0.5 erfc(sqrt(Eb/N0)), Eb/N0 = SINR · B / R · G (linear). (assumption: uncoded BPSK; standard result)"""
     ebn0 = 10 ** ((sinr_db_value + gain_db) / 10) * bandwidth_hz / rate_bps
     return 0.5 * math.erfc(math.sqrt(max(ebn0, 0.0)))
 

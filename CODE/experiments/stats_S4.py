@@ -1,4 +1,4 @@
-"""Day 7 – statistics for S4 (EXPERIMENTS.md §3–§4), one block per bandwidth (2, 10, 16 kHz). Reads RESULTS/S4/B<b>kHz/<M#>/seed<k>/summary.json.
+"""Statistics for S4, one block per bandwidth (2, 10, 16 kHz). Reads RESULTS/S4/B<b>kHz/<M#>/seed<k>/summary.json.
 Same rules as stats_S1.py / stats_S2.py, applied at each bandwidth separately (function and loop names still say "lambda"; they hold the bandwidth tag):
   mean over the 20 evaluation seeds, 95 % CI = mean ± t(0.975, n−1)·s/√n;
   M7 = mean of its 3 training-seed actors on each evaluation seed (one paired value per seed); spread across actors reported;
@@ -30,8 +30,8 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 D = os.path.join(ROOT, "RESULTS", "S4")
 LAMBDAS = ["2", "10", "16"]
 SEEDS = list(range(1000, 1020))
-ALL = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec (review_1 #1)
-# review_1 #2 (4 Dec): M4 = A14's tier rule without its Stackelberg game (whole tasks, one buoy): a reduced variant,
+ALL = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec 
+# M4 = A14's tier rule without its Stackelberg game (whole tasks, one buoy): a reduced variant,
 # left out of the reference-vs-published comparison.
 REFERENCE = ("M1", "M2", "M3", "M3all")
 PUBLISHED = ("M5", "M6", "M7")

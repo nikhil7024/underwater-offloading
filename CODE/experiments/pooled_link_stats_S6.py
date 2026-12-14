@@ -1,4 +1,4 @@
-"""Review 2 N9 (6 Dec 2026): S6 link statistics pooled over all acoustic transmissions of the 20 evaluation seeds.
+"""S6 link statistics pooled over all acoustic transmissions of the 20 evaluation seeds.
 link_stats_S6.csv (stats_S6.py) averages each run's own median over seeds, which one run can dominate; the
 per-transmission log is not saved, so this script re-runs the S6 settings at lambda 1.0 (L1-L3; deterministic, same
 configs and seeds as run_S6.py, so the runs are identical) and pools sim.SimResult.link_log.
@@ -15,7 +15,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 import sim  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 from run_S2 import METHODS, m7_actors  # noqa: E402
 from run_S6 import LEVELS, SEEDS  # noqa: E402
 

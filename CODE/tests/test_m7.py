@@ -1,4 +1,4 @@
-"""Tests for M7 (DDPG after A8) – CODE/methods/ddpg_a8.py, train_ddpg_a8.py (3 Dec 2026).
+"""Tests for M7 (DDPG after A8) – CODE/methods/ddpg.py, train_ddpg.py.
 
 Run (needs the trained files in RESULTS/M7_training/; PyTorch only for the torch-vs-NumPy check, else SKIP):
     python3 CODE/tests/test_m7.py        Output: CODE/tests/test_m7_output.txt
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
-from methods.ddpg_a8 import A8DDPG, NumpyActor, assignments_from_action, slot_reward, state_vector  # noqa: E402
+from methods.ddpg import A8DDPG, NumpyActor, assignments_from_action, slot_reward, state_vector  # noqa: E402
 
 TRAIN = os.path.join(ROOT, "RESULTS", "M7_training")
 ROWS = []
@@ -94,7 +94,7 @@ def test_numpy_actor_equals_torch():
         import torch
     except ImportError:
         raise Skip("PyTorch not installed here")
-    from methods.train_ddpg_a8 import HP, Actor
+    from methods.train_ddpg import HP, Actor
     ck = os.path.join(TRAIN, "main", "checkpoint.pt")
     _require(ck)
     c = torch.load(ck, weights_only=False)
@@ -108,7 +108,7 @@ def test_numpy_actor_equals_torch():
 
 
 def test_state_backlog_layout():
-    """D6.4 review #1: with_backlog appends node-CPU, AUV-modem and AUV-CPU queue work [s] / 120 s, read from
+    """with_backlog appends node-CPU, AUV-modem and AUV-CPU queue work [s] / 120 s, read from
     State.backlog; layout length 3N + 5A; AUV coordinates stay last."""
     cfg = sim.load_config(os.path.join(HERE, "..", "experiments", "default_M.json"))
     sc = sim.generate(cfg, 0)

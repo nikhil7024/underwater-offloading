@@ -1,4 +1,4 @@
-"""Hand-checked decisions of M1–M4 on 3-node, 1-AUV, 1-buoy scenarios (STUDY_PLAN Day 4, 2026-12-03).
+"""Hand-checked decisions of M1–M4 on 3-node, 1-AUV, 1-buoy scenarios (2026-12-03).
 
 Run:  python3 CODE/tests/test_methods.py      Output: CODE/tests/test_methods_output.txt
 Prints hand decision/finish next to the simulator's. Hand values: literal arithmetic below (no model code).
@@ -89,7 +89,7 @@ def test_m3_greedy():
     assert abs(res.energy_j["node_tx"] - (8.0 + 2.8 + 2.8) * TX) < 1e-6
 
 
-def test_m4_a14_rule_buoy_and_cloud():
+def test_m4_tier_rule_buoy_and_cloud():
     """Scenario B. Rule: node0 gamma1 990.05 <= gamma2 1988.16 -> AUV; node1 990.05 > 180 -> buoy if a = 1e4 < eta,
     else cloud; node2 500.10 <= 1123.59 -> AUV.
     eta = 2e4 (> a): finish 0: TX+PNA+T_AUV = 16.382; 1: TX + 180/1500 + T_BUOY = 14.893; 2: 2TX+PN2+T_AUV = 30.444
@@ -125,7 +125,7 @@ def test_m4_rule_table():
 
 
 if __name__ == "__main__":
-    tests = [test_m1_local_only, test_m2_nearest_auv, test_m3_greedy, test_m4_a14_rule_buoy_and_cloud,
+    tests = [test_m1_local_only, test_m2_nearest_auv, test_m3_greedy, test_m4_tier_rule_buoy_and_cloud,
              test_m4_rule_table]
     failed = 0
     for t in tests:

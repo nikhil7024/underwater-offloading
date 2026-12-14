@@ -1,4 +1,4 @@
-"""Tests for CODE/models/satellite.py (2026-12-03). Run: python3 CODE/tests/test_satellite.py"""
+"""Tests for CODE/models/satellite.py. Run: python3 CODE/tests/test_satellite.py"""
 import os
 import sys
 
@@ -6,8 +6,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from models import satellite as sat  # noqa: E402
 
 
-def test_slant_30deg_day1_value():
-    """CALC-DAY1 §10 / PARAMETERS B.5: 1369.9 km, 4.57 ms one-way, 9.13 ms round trip at 30 deg."""
+def test_slant_30deg_reference_value():
+    """CALC-PARAM §10 / PARAMETERS B.5: 1369.9 km, 4.57 ms one-way, 9.13 ms round trip at 30 deg."""
     d = sat.slant_range_m()
     assert abs(d / 1e3 - 1369.9) < 0.05, d
     assert abs(d / sat.C_LIGHT_MPS * 1e3 - 4.57) < 0.005
@@ -22,7 +22,7 @@ def test_zenith_is_orbit_height():
 
 
 if __name__ == "__main__":
-    for t in (test_slant_30deg_day1_value, test_zenith_is_orbit_height):
+    for t in (test_slant_30deg_reference_value, test_zenith_is_orbit_height):
         t()
         print("PASS ", t.__name__)
     print(f"slant 30 deg = {sat.slant_range_m()/1e3:.1f} km; 2-hop delay = {sat.delay_s()*1e3:.2f} ms")

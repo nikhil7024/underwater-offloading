@@ -1,4 +1,4 @@
-Day 7 – statistics for S4 (EXPERIMENTS.md §3–§4), one block per bandwidth (2, 10, 16 kHz). Reads RESULTS/S4/B<b>kHz/<M#>/seed<k>/summary.json.
+Statistics for S4, one block per bandwidth (2, 10, 16 kHz). Reads RESULTS/S4/B<b>kHz/<M#>/seed<k>/summary.json.
 Same rules as stats_S1.py / stats_S2.py, applied at each bandwidth separately (function and loop names still say "lambda"; they hold the bandwidth tag):
   mean over the 20 evaluation seeds, 95 % CI = mean ± t(0.975, n−1)·s/√n;
   M7 = mean of its 3 training-seed actors on each evaluation seed (one paired value per seed); spread across actors reported;

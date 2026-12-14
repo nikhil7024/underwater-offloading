@@ -1,4 +1,4 @@
-"""Experiment S6 – link realism (added 6 Dec 2026 at the guide's request; STUDY_PLAN §5; PARAMETERS §F).
+"""Experiment S6 – link realism (PARAMETERS §F).
 Link levels (models/impairment.py), the only change from S2:
   L0 ideal link (no impairment; = S2 at the same lambda)
   L1 shadowing (sigma 2 dB) + noise-limited packet errors with retransmission
@@ -24,7 +24,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 import sim  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 from run_S2 import METHODS, code_hash, file_hash, m7_actors  # noqa: E402  (same methods and parameters as S2)
 
 LEVELS = {"L0": None,

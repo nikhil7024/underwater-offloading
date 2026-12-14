@@ -1,4 +1,4 @@
-"""review_1 #1 (4 Dec 2026): add M3-all (greedy minimum-delay over ANY AUV, methods.greedy.GreedyMinDelayAll) to
+"""Add M3-all (greedy minimum-delay over ANY AUV, methods.greedy.GreedyMinDelayAll) to
 S2, S3, S4 and S5 without re-running the other methods (they are deterministic and unchanged; their files stay).
 S1 is re-run in full with run_S1.py (which now includes M3-all), so that all S1 decision times come from one session.
 Same configs, seeds (1000-1019) and folder layout as run_S2/S3/S4/S5: RESULTS/<S#>/<setting>/M3all/seed<k>/.
@@ -47,7 +47,7 @@ def main():
         man = json.load(open(mp))
         man.setdefault("params", {})["M3all"] = {}
         man.setdefault("runs", []).append(dict(date=datetime.datetime.now().isoformat(timespec="seconds"),
-                                               part="M3all only (review_1 #1, run_M3all.py)", settings=rows,
+                                               part="M3all only (run_M3all.py)", settings=rows,
                                                code_hash=code_hash(), machine=platform.platform(),
                                                python=platform.python_version(), numpy=numpy.__version__))
         with open(mp, "w") as f:

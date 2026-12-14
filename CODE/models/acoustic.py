@@ -1,10 +1,10 @@
-"""Acoustic link model for the study simulator (STUDY_PLAN §4, Day 2, written 2026-12-03).
+"""Acoustic link model for the study simulator (written 2026-12-03).
 
 Implements PARAMETERS.md §A formulas F1-F7 and the B.1 / B.2 rows. Every formula and default value
 points to its PARAMETERS.md row, which holds the source.
 
 Units:
-  distance d ............ m       (spreading uses m, absorption uses km = d/1000; PARAMETERS F2 ASSUMPTION)
+  distance d ............ m       (spreading uses m, absorption uses km = d/1000; PARAMETERS F2 assumption)
   carrier frequency ..... kHz     (Thorp and noise formulas are written for kHz)
   bandwidth B ........... Hz
   power ................. W (electrical)
@@ -12,7 +12,7 @@ Units:
   rate .................. bit/s
   delay ................. s
 
-Scope (STUDY_PLAN §7/§8): LOS only (F5 ASSUMPTION), no multipath/NLOS, no MAC, no trace-calibrated
+Scope: LOS only (F5 assumption), no multipath/NLOS, no MAC, no trace-calibrated
 (ASUNA) channel. Shadowing is the plain log-normal term of F7, OFF unless cfg.shadowing is True.
 
 Pipeline for one link of length d:
@@ -136,8 +136,8 @@ def propagation_delay_s(d_m, c_sound_mps=1500.0):
 
 # ---------------------------------------------------------------- F7 shadowing draw
 def draw_shadowing_db(rng: np.random.Generator, sigma_db, size=None):
-    """F7: X ~ N(0, sigma^2) dB [B10 §3, Eq. (1)]; one draw per link per slot (B.2 Draw ASSUMPTION).
-    The caller owns the seeded generator (RESEARCH_RULES §5)."""
+    """F7: X ~ N(0, sigma^2) dB [B10 §3, Eq. (1)]; one draw per link per slot (B.2 Draw assumption).
+    The caller owns the seeded generator."""
     if sigma_db == 0:
         return np.zeros(size) if size is not None else 0.0
     return rng.normal(0.0, sigma_db, size)

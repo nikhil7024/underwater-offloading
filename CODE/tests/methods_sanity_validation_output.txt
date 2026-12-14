@@ -1,9 +1,9 @@
 default M, lambda 1.0, c_b 1e4, drop at deadline; validation seeds 0-9 (mean over seeds)
 method                success  delay ok [s]  energy [kJ]  w/o AUV hover [kJ]  targets (share)
-M1                      54.3%          71.0        23.25                0.75  local 100%
-M2                      34.5%          77.1        27.93                5.43  auv 100%
-M3                      96.8%          58.3        31.34                8.84  local 57%, auv 35%, buoy/direct 8%
-M4 eta 2e4 (buoy)       40.2%          74.6        28.50                6.00  auv 88%, buoy/direct 12%
-M4 eta 1e4 (cloud)      40.0%          74.7        33.80               11.30  auv 88%, cloud/direct 12%
+M1                      48.8%          73.0        23.26                0.76  local 100%
+M2                      34.2%          77.0        27.93                5.43  auv 100%
+M3                      95.4%          60.9        31.95                9.45  local 55%, auv 37%, buoy/direct 8%
+M4 eta 2e4 (buoy)       40.0%          74.5        28.51                6.01  auv 88%, buoy/direct 12%
+M4 eta 1e4 (cloud)      39.9%          74.5        32.79               10.29  auv 88%, cloud/direct 7%, buoy/direct 5%
 
 seed 0 geometry: nodes with gamma1 > gamma2 (A14 would skip the AUV): 2 of 20

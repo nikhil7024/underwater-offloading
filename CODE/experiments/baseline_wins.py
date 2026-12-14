@@ -2,7 +2,7 @@
 A difference counts as a WIN only if (i) p_Holm < 0.05 in RESULTS/S#/baseline_vs_published_S#.csv and
 (ii) |mean difference| >= 1 point of success, 1 s of delay or T_all, 0.1 kJ of energy, and (iii) when the published
 method is M7, |mean difference| is also larger than the spread (sd) of M7's 3 training-seed actors at that setting.
-Rule written after the results were seen (review #2) – stated as such in the paper.
+Rule written after the results were seen – stated as such in the paper.
 Output: RESULTS/baseline_wins_thresholded.csv with verdict win / significant but below threshold / not significant.
 Run: python3 CODE/experiments/baseline_wins.py
 """

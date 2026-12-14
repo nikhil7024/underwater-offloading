@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "PAPER" / "figures"
 # same method order, names, colours, markers and dashes as make_paper_figures.py
 METH = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]
-SHORT = {"M1": "M1 local", "M2": "M2 nearest", "M3": "M3 greedy", "M3all": "M3-all greedy", "M4": "M4 A14 rule",
+SHORT = {"M1": "M1 local", "M2": "M2 nearest", "M3": "M3 greedy", "M3all": "M3-all greedy", "M4": "M4 tier rule",
          "M5": "M5 MCMF", "M6": "M6 Lyapunov", "M7": "M7 DDPG"}
 STY = {"M1": ("#999999", "o", (0, (1, 1))), "M2": ("#555555", "s", (0, (3, 1))), "M3": ("#000000", "^", "-"),
        "M3all": ("#D55E00", "*", (0, (2, 1))), "M4": ("#E69F00", "v", (0, (5, 2))), "M5": ("#0072B2", "D", "-"),

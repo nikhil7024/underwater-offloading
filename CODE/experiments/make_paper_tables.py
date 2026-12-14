@@ -1,4 +1,4 @@
-"""Day 8 – LaTeX tables for the study paper from RESULTS/S1, S3, S5 (outputs of stats_S1/S3/S5.py).
+"""LaTeX tables for the study paper from RESULTS/S1, S3, S5 (outputs of stats_S1/S3/S5.py).
 Writes PAPER/tables/table_S1.tex, table_S3.tex, table_S5.tex. Numbers come only from the stats CSVs and,
 for energy without the AUV hover+hotel term, from summary.json (M7 = mean of 3 actors per seed).
 Run: python3 CODE/experiments/make_paper_tables.py
@@ -13,7 +13,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 R, OUT = ROOT / "RESULTS", ROOT / "PAPER" / "tables"
-METH = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec (review_1 #1)
+METH = ["M1", "M2", "M3", "M3all", "M4", "M5", "M6", "M7"]   # M3all added 4 Dec 
 NAME = {"M1": "M1 Local only", "M2": "M2 Nearest AUV", "M3": "M3 Greedy, nearest AUV", "M3all": "M3-all Greedy, any AUV",
         "M4": "M4 A14 rule, no game \\cite{A14}",
         "M5": "M5 MCMF \\cite{A2}", "M6": "M6 Lyapunov DPP \\cite{A12,QTOP}", "M7": "M7 DDPG \\cite{A8}"}
@@ -54,7 +54,7 @@ def table_s1():
     L = [HDR.format("S1", "stats_S1.py"),
          "\\begin{table}[t]\\centering\\caption{Default scenario (S1: 20 nodes, 5 AUVs, $\\lambda=1.0$): mean\\,$\\pm$\\,95\\,\\% CI over 20 evaluation seeds. $^{\\ast}$\\,best; every other entry differs from the best with $p_{\\mathrm{Holm}}<0.05$ (paired Wilcoxon) unless marked $^{\\mathrm{ns}}$. Energy excludes the AUV hover and hotel term (22.5\\,kJ, equal for all methods). $T_{\\mathrm{all}}$: time to completion with failed tasks counted at the 120\\,s deadline.}",
          "\\label{tab:s1}\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-         "\\resizebox{\\columnwidth}{!}{%  Day 9: fit one column (was 35 pt too wide)",
+         "\\resizebox{\\columnwidth}{!}{%  fit one column",
          "\\begin{tabular}{@{}lcccc@{}}\\toprule",
          "Method & Success (\\%) & Energy (kJ) & $T_{\\mathrm{all}}$ (s) & Decision (ms) \\\\ \\midrule"]
     for _, r in t.iterrows():
@@ -89,7 +89,7 @@ def table_s3():
                         mk = "$^{\\ast}$"     # tied best: stats_S3 tests only against the first tied method
                     elif m not in b:
                         p = float(rr.p_holm.iloc[0])
-                        mk = "" if p < 0.05 else "$^{\\mathrm{ns}}$"   # review_1: M3all can tie with M6
+                        mk = "" if p < 0.05 else "$^{\\mathrm{ns}}$"   # M3all can tie with M6
                     row.append(fmt(r[k + "_mean"], r[k + "_ci95"]) + mk)
                 else:
                     row.append(f"{r[k + '_mean']:.2f}")

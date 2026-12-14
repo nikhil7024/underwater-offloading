@@ -1,4 +1,4 @@
-"""Tests for M5 (A2 MCMF) and M6 (Lyapunov DPP) on the hand 3-node scenario (STUDY_PLAN Days 4–5, 3 Dec 2026).
+"""Tests for M5 (A2 MCMF) and M6 (Lyapunov DPP) on the hand 3-node scenario (3 Dec 2026).
 
 Run:  python3 CODE/tests/test_methods_m5_m6.py      Output: CODE/tests/test_methods_m5_m6_output.txt
 
@@ -29,7 +29,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
-from methods.a2_mcmf import A2MCMF  # noqa: E402
+from methods.mcmf_variant import A2MCMF  # noqa: E402
 from methods.lyapunov import LyapunovDPP  # noqa: E402
 from methods.mcmf import MinCostFlow  # noqa: E402
 

@@ -13,7 +13,7 @@ Deadline 120 s; noise 22.06 dB re uPa^2/Hz; cap 13.90 kbit/s
     1000     2.8    32.60        13.90    0.67      7.2    14.4    21.6            2.00
     1500     8.0    31.26        13.90    1.00      7.2    14.4    21.6            2.00
     2000     8.0    26.12        13.90    1.33      7.2    14.4    21.6            2.00
-   at the goodput-factor rate 5.74 kbit/s [INFERENCE]: upload 1e5/2e5/3e5 bit = 17/35/52 s vs deadline 120 s
+   at the goodput-factor rate 5.74 kbit/s (our reading): upload 1e5/2e5/3e5 bit = 17/35/52 s vs deadline 120 s
    local compute at 60 MHz, c_b 1e4: 1e5/2e5/3e5 bit = 16.7/33.3/50.0 s
 
 3) Share of tasks meeting the 120 s deadline, 10 seeds (mean), default M, lambda 0.1
@@ -39,7 +39,7 @@ Deadline 120 s; noise 22.06 dB re uPa^2/Hz; cap 13.90 kbit/s
    M:  21.0 tasks/run, local 100.0 %, offload 100.0 %, greedy 100.0 %, SNR ok 100 %
    L:  38.6 tasks/run, local 100.0 %, offload 100.0 %, greedy 100.0 %, SNR ok 100 %
 
-6) Goodput-factor case (cap 5.74 kbit/s = 1340/3246 x 13.9 kbit/s, [INFERENCE]), default M, c_b 1e4, 60 MHz
+6) Goodput-factor case (cap 5.74 kbit/s = 1340/3246 x 13.9 kbit/s, our reading), default M, c_b 1e4, 60 MHz
    local 100.0 %, offload  79.9 %, mean upload 35 s
 
 7) Choosing the default load: utilisation and deadline success, default M, 60 MHz, 10 seeds
@@ -65,7 +65,7 @@ Deadline 120 s; noise 22.06 dB re uPa^2/Hz; cap 13.90 kbit/s
    L: 393.6 tasks/run, local  52.5 %, offload  26.8 %, greedy  89.9 %
    M, c_b 1000: local 100.0 %, offload  26.9 %, greedy 100.0 %
    M, c_b 3000: local 100.0 %, offload  26.8 %, greedy 100.0 %
-   M, goodput-factor cap 5.74 kbit/s [INFERENCE]: local  50.2 %, offload   8.1 %, greedy  67.1 %
+   M, goodput-factor cap 5.74 kbit/s (our reading): local  50.2 %, offload   8.1 %, greedy  67.1 %
 
 9) Separating the policies: higher load and the deadline sweep (M, c_b 1e4, 60 MHz)
    D  60 s, lambda 0.4: local  63.0 %, offload  41.5 %, greedy  96.2 %

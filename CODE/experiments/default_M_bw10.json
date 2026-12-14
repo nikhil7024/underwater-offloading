@@ -1,5 +1,5 @@
 {
-  "_comment": "S4 bandwidth 10 kHz: default_M.json with only link.bandwidth_hz changed (rate cap = 0.869*B follows in models.acoustic; PARAMETERS B.1 'Modem rate cap', review #12 assumption for B < 16 kHz). Must stay in CODE/experiments/ so task_sizes path resolves.",
+  "_comment": "S4 bandwidth 10 kHz: default_M.json with only link.bandwidth_hz changed (rate cap = 0.869*B follows in models.acoustic; PARAMETERS B.1 'Modem rate cap' assumption for B < 16 kHz). Must stay in CODE/experiments/ so task_sizes path resolves.",
   "nodes": 20,
   "auvs": 5,
   "r_cell_m": 1000.0,

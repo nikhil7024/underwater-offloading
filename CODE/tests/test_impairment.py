@@ -18,7 +18,7 @@ CFG = os.path.join(HERE, "..", "experiments", "default_M.json")
 
 
 def test_bpsk_textbook_value():
-    # sanity value (RESEARCH_RULES §4): uncoded BPSK reaches BER ~1e-5 at Eb/N0 = 9.6 dB
+    # sanity value: uncoded BPSK reaches BER ~1e-5 at Eb/N0 = 9.6 dB
     sinr_db = 9.6 - 10 * math.log10(16e3 / 13.9e3)     # Eb/N0 = SINR * B / R
     ber = imp.ber_bpsk(sinr_db, 13.9e3, 16e3)
     assert 0.9e-5 < ber < 1.1e-5, ber
@@ -78,7 +78,7 @@ def test_local_only_untouched_by_impairment():
     assert s0["success_rate"] == s3["success_rate"] and abs(s0["total_energy_j"] - s3["total_energy_j"]) < 1e-9
 
 
-# ---- review 2 N1 (6 Dec): ARQ retry limit -------------------------------------------------------------------------
+# ---- ARQ retry limit -------------------------------------------------------------------------
 def test_limited_edge_cases():
     rng = imp.stream(1, 2)
     assert imp.transmissions_limited(0, 0.5, 3, rng) == (0, False)

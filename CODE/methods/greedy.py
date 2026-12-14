@@ -1,6 +1,6 @@
-"""M3 greedy minimum-delay tier choice (STUDY_PLAN §3; heuristic, no source paper).
+"""M3 greedy minimum-delay tier choice (heuristic, no source paper).
 Fidelity note: CODE/methods/FIDELITY_M3.md.
-Two route sets (review_1 #1, 4 Dec): GreedyMinDelay (M3) may use only the NEAREST AUV; GreedyMinDelayAll (M3-all)
+Two route sets: GreedyMinDelay (M3) may use only the NEAREST AUV; GreedyMinDelayAll (M3-all)
 may use ANY AUV, with exactly the candidate list of M6 (methods/lyapunov.py), so the two differ only in the cost.
 
 Each slot, tasks are taken in arrival order (task id). For each task every candidate route is previewed with
@@ -52,7 +52,7 @@ class GreedyMinDelay(Method):
 
 class GreedyMinDelayAll(GreedyMinDelay):
     """M3-all: same rule as M3, but every AUV is a candidate (the route set of M6, LyapunovDPP.candidates).
-    Added after review_1 #1: at V = 1000 M6 behaves like this rule, so M3-all separates the effect of the
+    At V = 1000 M6 behaves like this rule, so M3-all separates the effect of the
     route set (nearest vs any AUV) from the effect of M6's queue and energy terms."""
     name = "M3-all greedy min-delay (any AUV)"
 

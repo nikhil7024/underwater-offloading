@@ -1,14 +1,14 @@
-"""Default scenario and S/M/L scales for STUDY_PLAN §5 – physical sanity checks (2026-12-03).
-Revised 2026-12-03 after REVIEWS/REVIEW_2026-12-03: #15 constants imported from CODE/models; #3 goodput case
-corrected; #5 seeds 0-9 below are VALIDATION seeds – every default chosen from this script (lambda, c_b) was
+"""Default scenario and S/M/L scales for sanity checks.
+Constants are imported from CODE/models. The goodput case is
+corrected. Seeds 0-9 below are VALIDATION seeds – every default chosen from this script (lambda, c_b) was
 chosen on them, so evaluation runs (S1-S7) must use fresh seeds (proposed: 1000-1019).
 Run: python3 scenario_checks.py <path to MSMU-UAV-CO/data>
-Every constant cites PARAMETERS.md (row name) or is marked ASSUMPTION. Seeds 0..9 (numpy default_rng).
+Every constant cites PARAMETERS.md (row name) or is marked assumption. Seeds 0..9 (numpy default_rng).
 """
 import sys, csv, math
 import numpy as np
 
-# ---------------- constants: imported from CODE/models (review #15: no retyped copies) ----------------
+# ---------------- constants: imported from CODE/models (no retyped copies) ----------------
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..'))
 from models import acoustic as ac  # noqa: E402
 _L = ac.LinkConfig()
@@ -16,11 +16,11 @@ F_KHZ, B_HZ = _L.f_khz, _L.bandwidth_hz             # B.1 Carrier frequency, Ban
 C_SOUND = _L.c_sound_mps                            # B.1 Speed of sound
 Z_NODE, Z_AUV = 180.0, 190.0                        # B.1 Node depth / AUV depth (HOU)
 CAP = ac.rate_cap_bps(_L)                           # B.1 Modem rate cap (Q1): 13 900 bit/s
-# Review #3 (corrected 2026-12-03): Francescon et al. 2021 (arXiv 2103.01711, §III-A) measured 1340 bit/s
+# Francescon et al. 2021 (arXiv 2103.01711, §III-A) measured 1340 bit/s
 # burst goodput with the S2C 18/34 set to 3246 bit/s, modems a few cm apart -> goodput factor 1340/3246.
-# Applying that factor to the 13.9 kbit/s datasheet rate at km range is [INFERENCE] (not measured).
+# Applying that factor to the 13.9 kbit/s datasheet rate at km range is (our reading) (not measured).
 GOODPUT_FACTOR = 1340.0 / 3246.0
-CAP_GOODPUT = GOODPUT_FACTOR * CAP                  # [INFERENCE] ~5.74 kbit/s
+CAP_GOODPUT = GOODPUT_FACTOR * CAP                  # (our reading) ~5.74 kbit/s
 SNR_MIN = _L.snr_min_db                             # B.1 Link feasibility (M8)
 D_MAX = _L.d_max_m                                  # B.1 Link feasibility
 p_tx = lambda d: float(ac.p_tx_tier_w(d))           # B.1 Transmit power tiers (EVO)
@@ -39,17 +39,17 @@ def rate(d, cap=CAP):
     return min(float(st.shannon_bps[0]), cap), float(st.snr_db[0])
 
 # ---------------- scenario scales (proposal) ----------------
-R_CELL = 1000.0   # ASSUMPTION: cell radius = EVO lowest power tier range (2.8 W at 1 km)
-SCALES = {        # nodes and AUVs: MSMU (U,S) pairs for S and M [DATASET]; L = 2 x M [ASSUMPTION]
+R_CELL = 1000.0   # assumption: cell radius = EVO lowest power tier range (2.8 W at 1 km)
+SCALES = {        # nodes and AUVs: MSMU (U,S) pairs for S and M (dataset); L = 2 x M (assumption)
     'S': dict(nodes=10, auvs=3),
     'M': dict(nodes=20, auvs=5),   # default
     'L': dict(nodes=40, auvs=10),
 }
-for k, v in SCALES.items():       # area per AUV = pi R^2 [ASSUMPTION: constant AUV density across scales]
+for k, v in SCALES.items():       # area per AUV = pi R^2 (assumption: constant AUV density across scales)
     v['side'] = math.sqrt(v['auvs'] * math.pi * R_CELL**2)
 
 def place_auvs(n, side, iters=60):
-    """Centroidal Voronoi (Lloyd) positions on a 200x200 grid; deterministic init. ASSUMPTION: fixed hover points."""
+    """Centroidal Voronoi (Lloyd) positions on a 200x200 grid; deterministic init. assumption: fixed hover points."""
     g = np.linspace(0, side, 200); X, Y = np.meshgrid(g, g); P = np.c_[X.ravel(), Y.ravel()]
     rng = np.random.default_rng(12345); C = P[rng.choice(len(P), n, replace=False)]
     for _ in range(iters):
@@ -58,7 +58,7 @@ def place_auvs(n, side, iters=60):
     return C
 
 def buoys_needed(auv, side):
-    """Fewest buoys (surface, on a centred grid) so every AUV is within D_MAX slant range. ASSUMPTION: buoy at 0 m."""
+    """Fewest buoys (surface, on a centred grid) so every AUV is within D_MAX slant range. assumption: buoy at 0 m."""
     for nb in (1, 2, 4):
         bxy = place_auvs(nb, side) if nb > 1 else np.array([[side/2, side/2]])
         dh = np.min(np.linalg.norm(auv[:, None] - bxy[None], axis=2), 1)
@@ -77,22 +77,22 @@ def load_msmu(path):
 
 # ---------------- one run: local-only and nearest-AUV offload (FCFS) ----------------
 def run(scale, seed, Zpool, lam=0.1, cb=CB_DEFAULT, f_node=F_NODE, cap=CAP, deadline=None):
-    """lam: tasks per node per slot in arrival slots 0..9 (Poisson). MSMU default 0.1 = 1 task/node [DATASET]."""
+    """lam: tasks per node per slot in arrival slots 0..9 (Poisson). MSMU default 0.1 = 1 task/node (dataset)."""
     DEADLINE = deadline if deadline else D_SLOTS * DT
     rng = np.random.default_rng(seed); sc = SCALES[scale]; side = sc['side']
     auv = AUVS[scale]
-    nodes = rng.uniform(0, side, (sc['nodes'], 2))          # ASSUMPTION: uniform node placement
+    nodes = rng.uniform(0, side, (sc['nodes'], 2))          # assumption: uniform node placement
     dh = np.linalg.norm(nodes[:, None] - auv[None], axis=2)
     a_idx = dh.argmin(1); d3 = np.sqrt(dh.min(1)**2 + (Z_AUV - Z_NODE)**2)
     tasks = []
     for n in range(sc['nodes']):
         for s in range(ARR_SLOTS):
             for _ in range(rng.poisson(lam)):
-                tasks.append((s*DT, n, rng.choice(Zpool)))   # ASSUMPTION: arrival at slot start
+                tasks.append((s*DT, n, rng.choice(Zpool)))   # assumption: arrival at slot start
     tasks.sort()
     # local only: per-node FCFS CPU
     free = np.zeros(sc['nodes']); ok_loc = 0
-    # offload to nearest AUV: per-AUV single half-duplex acoustic channel, FCFS [ASSUMPTION], then AUV CPU
+    # offload to nearest AUV: per-AUV single half-duplex acoustic channel, FCFS (assumption), then AUV CPU
     ch_free = np.zeros(sc['auvs']); cpu_free = np.zeros(sc['auvs']); ok_off = 0; up_t = []; feas = 0
     gfree = np.zeros(sc['nodes']); gch = np.zeros(sc['auvs']); gcpu = np.zeros(sc['auvs']); ok_gr = 0
     for t0, n, Z in tasks:
@@ -138,7 +138,7 @@ if __name__ == '__main__':
         R, s = rate(d)
         print(f"   {d:5d}  {p_tx(d):6.1f}  {s:7.2f}  {R/1e3:11.2f}  {d/C_SOUND:6.2f}  "
               f"{1e5/R:7.1f} {2e5/R:7.1f} {3e5/R:7.1f}            {3e5*CB_DEFAULT/F_AUV:.2f}")
-    print(f"   at the goodput-factor rate {CAP_GOODPUT/1e3:.2f} kbit/s [INFERENCE]: upload 1e5/2e5/3e5 bit = "
+    print(f"   at the goodput-factor rate {CAP_GOODPUT/1e3:.2f} kbit/s (our reading): upload 1e5/2e5/3e5 bit = "
           f"{1e5/CAP_GOODPUT:.0f}/{2e5/CAP_GOODPUT:.0f}/{3e5/CAP_GOODPUT:.0f} s vs deadline {DEADLINE:.0f} s")
     print(f"   local compute at 60 MHz, c_b 1e4: 1e5/2e5/3e5 bit = "
           f"{1e5*1e4/F_NODE:.1f}/{2e5*1e4/F_NODE:.1f}/{3e5*1e4/F_NODE:.1f} s")
@@ -167,7 +167,7 @@ if __name__ == '__main__':
         n, lo, of, sn, up = agg(scale=k)
         print(f"   {k}: {n:5.1f} tasks/run, local {lo*100:5.1f} %, offload {of*100:5.1f} %, greedy {agg.greedy*100:5.1f} %, SNR ok {sn*100:.0f} %")
 
-    print(f"\n6) Goodput-factor case (cap {CAP_GOODPUT/1e3:.2f} kbit/s = 1340/3246 x 13.9 kbit/s, [INFERENCE]), default M, c_b 1e4, 60 MHz")
+    print(f"\n6) Goodput-factor case (cap {CAP_GOODPUT/1e3:.2f} kbit/s = 1340/3246 x 13.9 kbit/s, our reading), default M, c_b 1e4, 60 MHz")
     n, lo, of, sn, up = agg(scale='M', cap=CAP_GOODPUT)
     print(f"   local {lo*100:5.1f} %, offload {of*100:5.1f} %, mean upload {up:.0f} s")
 
@@ -188,7 +188,7 @@ if __name__ == '__main__':
         n, lo, of, sn, up = agg(scale="M", lam=1.0, cb=cb)
         print(f"   M, c_b {cb}: local {lo*100:5.1f} %, offload {of*100:5.1f} %, greedy {agg.greedy*100:5.1f} %")
     n, lo, of, sn, up = agg(scale="M", lam=1.0, cap=CAP_GOODPUT)
-    print(f"   M, goodput-factor cap {CAP_GOODPUT/1e3:.2f} kbit/s [INFERENCE]: local {lo*100:5.1f} %, offload {of*100:5.1f} %, greedy {agg.greedy*100:5.1f} %")
+    print(f"   M, goodput-factor cap {CAP_GOODPUT/1e3:.2f} kbit/s (our reading): local {lo*100:5.1f} %, offload {of*100:5.1f} %, greedy {agg.greedy*100:5.1f} %")
 
     print("\n9) Separating the policies: higher load and the deadline sweep (M, c_b 1e4, 60 MHz)")
     for D in (60.0, 120.0, 180.0):

@@ -1,16 +1,16 @@
-"""Event-driven simulator (STUDY_PLAN §4; decisions of 3 Dec in STUDY_PLAN §11).
+"""Event-driven simulator.
 
 Physics comes only from CODE/models (acoustic, energy, satellite); this file contains no formula of its own except
 time bookkeeping (end = start + service) and the pro-rata share of a stage cut at the deadline.
 
-Resources (each a FCFS queue with one server) [ASSUMPTIONS, PARAMETERS B.6]:
+Resources (each a FCFS queue with one server) (assumptions, PARAMETERS.md B.6):
   ("cpu_node", n)   node n's MCU
   ("chan", j)       AUV j's half-duplex acoustic modem: node->AUV uploads AND AUV->buoy relays share it
   ("cpu_auv", j)    AUV j's edge CPU
   ("cpu_buoy",)     buoy CPU          ("sat",) buoy->LEO link          ("cpu_cloud",) cloud CPU
   ("chan_buoy",)    buoy's acoustic modem, used by DIRECT node->buoy uploads only (added 3 Dec for A14). AUV->buoy
                    relays hold only the AUV modem, so a relay and a direct upload may overlap at the buoy
-                   [ASSUMPTION: optimistic for mixed use; a stage holds one resource]
+                   (assumption: optimistic for mixed use; a stage holds one resource)
 A link stage holds its resource for the airtime Z/R; propagation d/c follows without holding it.
 
 Routes (a branch is a sequence of stages; a task has 1 branch, or 2 if split in (0, 1)):
@@ -22,15 +22,15 @@ Routes (a branch is a sequence of stages; a task has 1 branch, or 2 if split in 
   split x: offloaded branch carries x·bits and x·cycles; local branch (1-x)·cycles; task ends when both end.
 Result download is ignored (PARAMETERS B.4).
 
-Accounting (STUDY_PLAN §4, review #8), drop_at_deadline = True:
+Accounting, drop_at_deadline = True:
   a stage that would start at or after the deadline is not run; a stage running at the deadline is cut there and its
   energy counted pro rata; propagation that would arrive after the deadline ends the task at the deadline. A task
   that is not complete by its deadline fails. All branches of a failed task stop. drop_at_deadline = False serves
   every task to completion (success = finish <= deadline).
 Energy components: node_compute, server_compute_{auv,buoy,cloud}, node_tx, auv_tx, auv_rx, buoy_rx (per task, from
 models.energy) and node_listen, auv_hover (constant terms over energy_window_s). Satellite transmit energy is NOT
-counted: no buoy satellite-modem power in PARAMETERS (UNKNOWN – needs source). buoy_rx uses the S2C receive
-power 0.8 W [ASSUMPTION: the buoy carries the same S2C modem]; AUV->buoy uses the EVO tier for that distance.
+counted: no buoy satellite-modem power in PARAMETERS (no source found). buoy_rx uses the S2C receive
+power 0.8 W (assumption: the buoy carries the same S2C modem); AUV->buoy uses the EVO tier for that distance.
 """
 from __future__ import annotations
 
@@ -102,7 +102,7 @@ class Simulator:
         self.cfg, self.sc = cfg, scenario
         lk = dict(cfg["link"])
         if lk.get("shadowing"):
-            raise NotImplementedError("shadowing is not an experiment in this study (STUDY_PLAN §2, review #2)")
+            raise NotImplementedError("shadowing is not an experiment in this study")
         self.link_cfg = ac.LinkConfig(**lk)
         e = cfg["energy"]
         ecfg = en.EnergyConfig(auv=getattr(en, e["auv_model"]),
@@ -276,7 +276,7 @@ class Simulator:
 
     def _impaired_scale(self, tr, br, stg, t):
         """S6: (airtime factor = packet transmissions / packets, gave_up) of an acoustic stage starting at t.
-        gave_up is True only with a retry limit (review 2 N1), when a packet failed all its tries."""
+        gave_up is True only with a retry limit, when a packet failed all its tries."""
         c, lk = self.imp, stg.link
         tx_id, rx_id, tx_xyz, rx_xyz, p_tx, rate = lk
         slot = int(t // self.cfg["slot_s"])
@@ -320,7 +320,7 @@ class Simulator:
             br.compute_s += served
         if frac < 1.0:
             self._fail(tr, t, f"deadline reached in service at {r.key[0]}")
-        elif gave_up:                                 # review 2 N1: retry limit reached, modem freed, task fails
+        elif gave_up:                                 # Retry limit reached, modem freed, task fails
             self._fail(tr, t, f"ARQ retry limit reached at {r.key[0]}")
         elif not tr.failed:
             nxt = t + stg.prop_after_s
@@ -470,7 +470,7 @@ class SimResult:
 
 
     def save(self, out_dir):
-        """Write config.json, summary.json and tasks.csv (RESEARCH_RULES §7: config next to results)."""
+        """Write config.json, summary.json and tasks.csv (config stored next to the results)."""
         import csv as _csv
         import json as _json
         import os as _os

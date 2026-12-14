@@ -1,16 +1,16 @@
-"""Tests for CODE/models/energy.py (STUDY_PLAN Day 2, 2026-12-03; revised after REVIEWS/REVIEW_2026-12-03).
+"""Tests for CODE/models/energy.py (2026-12-03).
 
 Run:  python3 CODE/tests/test_energy.py     (or python3 -m pytest CODE/tests/test_energy.py)
 Last output saved in CODE/tests/test_energy_output.txt. No randomness.
 
-Kinds (review #10 – kept strictly apart):
+Kinds (kept strictly apart):
   VALIDATION      model output compared with an independent number the model was NOT built from.
                   Reported as VALIDATION ERROR where it does not match (not asserted).
   DATASET         reproduces a value stored in MSMU-UAV-CO (independent of our inputs except the formula).
   IMPLEMENTATION  a source's own formula applied to the same source's own inputs (or an input echoed back).
                   Shows the code is typed correctly; it is NOT validation.
   HAND            hand calculation written out with literal numbers and units.
-  CALC-DAY1       regression against day1_parameter_checks.py (same formulas; not validation).
+  CALC-PARAM       regression against parameter_checks.py (same formulas; not validation).
   INFO            printed, not asserted.
 Missing data -> SKIP (never PASS).
 """
@@ -53,9 +53,9 @@ def info(name, value, kind="INFO"):
 
 # ================================================================== VALIDATION (out-of-sample)
 def test_validation_other_vehicles():
-    """MARES model vs vehicles it was not fitted to. Reported, not asserted (review #10).
-    REMUS 100 datasheet: 1.5 kWh over ~10 h, 67 km in 10 h = 1.86 m/s -> ~150 W average [VERIFIED: REMUS].
-    Tethys: ~12 W propulsion at 0.96 m/s [VERIFIED: BEL §III.C]."""
+    """MARES model vs vehicles it was not fitted to. Reported, not asserted.
+    REMUS 100 datasheet: 1.5 kWh over ~10 h, 67 km in 10 h = 1.86 m/s -> ~150 W average (REMUS).
+    Tethys: ~12 W propulsion at 0.96 m/s (BEL §III.C)."""
     p_remus = en.move_power_w(1.86, 0.0, en.MARES)
     info("REMUS 100: MARES model at 1.86 m/s [W] (datasheet ~150 W)", p_remus, "VALIDATION")
     info("REMUS 100: relative error [%]", (p_remus / 150.0 - 1) * 100, "VALIDATION ERROR")
@@ -127,7 +127,7 @@ def test_hand_node_mcu_energy():
     Default task: 2e5 bit * 1e4 cycle/bit = 2e9 cycle.
     60 MHz:  t = 2e9/60e6 = 33.333 s; E = 0.1584 W * 33.333 s = 5.280 J   [W·s = J]
     216 MHz: t = 2e9/216e6 = 9.2593 s; E = 0.627 W * 9.2593 s = 5.8056 J
-    old kappa form: 1e-28 * (60e6)^2 * 2e9 = 7.2e-4 J -> ratio 5.280/7.2e-4 = 7333 (review #6)"""
+    old kappa form: 1e-28 * (60e6)^2 * 2e9 = 7.2e-4 J -> ratio 5.280/7.2e-4 = 7333 """
     m = en.EnergyModel()
     check("MCU run power 60 MHz [W]", en.mcu_run_power_w(60e6), 0.1584, 1e-12, "HAND")
     check("Node compute 2e9 cycles, 60 MHz [J]", m.local_compute(2e9, 60e6), 5.280, 1e-9, "HAND")
@@ -195,13 +195,13 @@ def test_hand_relative_velocity():
     check("Relative speed, head current [m/s]", en.relative_speed_mps(1.0, -0.5), 1.5, 1e-12, "HAND")
 
 
-# ================================================================== CALC-DAY1 regression (HOU constants)
-def test_hou_low_case_day1_values():
+# ================================================================== CALC-PARAM regression (HOU constants)
+def test_hou_low_case_reference_values():
     no_hotel = en.EnergySwitches(hotel=False)
     knot = 1852 / 3600
-    check("HOU drag power at 3 kn [W]", en.move_power_w(3 * knot, 0.0, en.HOU_LOW, no_hotel), 8.61, 5e-3, "CALC-DAY1 §4")
-    check("HOU hover drag vs 0.5 m/s current [W]", en.hover_power_w(0.5, en.HOU_LOW, no_hotel), 0.293, 5e-4, "CALC-DAY1 §4")
-    check("HOU K/eta [kg/m]", en.HOU_LOW.k_over_eta, 2.34, 5e-3, "CALC-DAY1 §11")
+    check("HOU drag power at 3 kn [W]", en.move_power_w(3 * knot, 0.0, en.HOU_LOW, no_hotel), 8.61, 5e-3, "CALC-PARAM §4")
+    check("HOU hover drag vs 0.5 m/s current [W]", en.hover_power_w(0.5, en.HOU_LOW, no_hotel), 0.293, 5e-4, "CALC-PARAM §4")
+    check("HOU K/eta [kg/m]", en.HOU_LOW.k_over_eta, 2.34, 5e-3, "CALC-PARAM §11")
 
 
 # ================================================================== switches (S5)

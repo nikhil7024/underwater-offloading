@@ -47,7 +47,7 @@ class LyapunovDPP(Method):
 
     def __init__(self, V=1.0, e_bat_j=2.16e6, mission_s=24 * 3600.0, z0=0.0):
         """V [s]: penalty weight. e_bat_j: AUV battery energy (MARES E_t, PARAMETERS B.3 [CRUZ]).
-        mission_s: mission length over which the battery is budgeted [ASSUMPTION: 24 h; Q-TOP's T].
+        mission_s: mission length over which the battery is budgeted (assumption: 24 h; Q-TOP's T).
         z0: initial virtual queue (0 in A12/Q-TOP; other values only for tests)."""
         self.V, self.e_bat, self.mission_s, self.z0 = float(V), float(e_bat_j), float(mission_s), float(z0)
 

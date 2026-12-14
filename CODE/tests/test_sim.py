@@ -1,4 +1,4 @@
-"""Tests for CODE/sim (STUDY_PLAN Day 3, written 2026-12-03).
+"""Tests for CODE/sim (written 2026-12-03).
 
 Run:  python3 CODE/tests/test_sim.py      (or python3 -m pytest CODE/tests/test_sim.py)
 Output saved in CODE/tests/test_sim_output.txt.
@@ -361,7 +361,7 @@ def test_crosscheck_scenario_checks():
 
 
 def test_per_task_cycles_per_bit():
-    """Review 3 Dec #4: c_b ~ U[lo, hi] per task from its own RNG stream. Same seed -> same draws; positions,
+    """c_b ~ U[lo, hi] per task from its own RNG stream. Same seed -> same draws; positions,
     arrivals and sizes identical to the single-c_b scenario; every c_b inside [lo, hi]."""
     base = {"nodes": 6, "auvs": 2, "task_sizes": {"source": "fixed", "bits": 2e5}}
     c0 = sim.load_config(None, base)

@@ -1,4 +1,4 @@
-"""D6.4 review #1 and #3: M7 at the chosen omega (0.3) with 3 training seeds, for both state layouts.
+"""M7 at the chosen omega (0.3) with 3 training seeds, for both state layouts.
   backlog : A8 state + cycles + queue backlog (RESULTS/M7_training/bl_omega_0.3_s{0,1,2}/)
   a8      : A8 state + cycles, no backlog     (RESULTS/M7_training/omega_0.3/ = seed 0, omega_0.3_s{1,2}/)
 Validation seeds 0-9 of default_M.json (per-task c_b). For each layout: success and energy per training seed, the
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 
 TR = os.path.join(ROOT, "RESULTS", "M7_training")
 ACTORS = {"backlog": [os.path.join(TR, f"bl_omega_0.3_s{k}", "actor.npz") for k in range(3)],

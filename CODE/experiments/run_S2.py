@@ -1,8 +1,8 @@
-"""Day 7 – Experiment S2 (primary; EXPERIMENTS.md §1, §5; STUDY_PLAN §5): load sweep on default scenario M,
+"""Experiment S2 (primary): load sweep on default scenario M,
 lambda in {0.1, 0.4, 0.8, 1.0, 1.2, 1.4, 1.6} tasks/node/slot (only this key changes), methods M1–M7,
 EVALUATION seeds 1000–1019 (20). Method parameters fixed from tuning, not re-tuned (same as run_S1.py):
   M4 eta = 5.8e4, M5 alpha = 0.9 (n_init 10, seed 0), M6 V = 1000, M7 omega = 0.3, A8 state + cycles.
-M7 (EXPERIMENTS §5): at lambda 1.0 the 3 default actors (RESULTS/M7_training/omega_0.3, _s1, _s2); at every other
+M7: at lambda 1.0 the 3 default actors (RESULTS/M7_training/omega_0.3, _s1, _s2); at every other
 lambda it must be RETRAINED with 3 training seeds -> actors expected at RESULTS/M7_training/S2_lam<l>_s<j>/actor.npz.
 A lambda whose 3 actors do not all exist yet is SKIPPED for M7 and listed in run_manifest.json ("m7_missing");
 M7 is never evaluated at a lambda with an actor trained at another lambda.
@@ -23,7 +23,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import sim  # noqa: E402
 from methods import A14TierRule, A2MCMF, GreedyMinDelay, GreedyMinDelayAll, LocalOnly, LyapunovDPP, NearestAUV  # noqa: E402
-from methods.ddpg_a8 import A8DDPG  # noqa: E402
+from methods.ddpg import A8DDPG  # noqa: E402
 
 LAMBDAS = [0.1, 0.4, 0.8, 1.0, 1.2, 1.4, 1.6]
 SEEDS = list(range(1000, 1020))
@@ -33,7 +33,7 @@ METHODS = {
     "M1": ({}, lambda: LocalOnly()),
     "M2": ({}, lambda: NearestAUV()),
     "M3": ({}, lambda: GreedyMinDelay()),
-    "M3all": ({}, lambda: GreedyMinDelayAll()),   # review_1 #1 (4 Dec): greedy over any AUV = M6's route set
+    "M3all": ({}, lambda: GreedyMinDelayAll()),   # Greedy over any AUV = M6's route set
     "M4": ({"eta": 5.8e4}, lambda: A14TierRule(eta=5.8e4)),
     "M5": ({"alpha": 0.9, "n_init": 10, "seed": 0}, lambda: A2MCMF(alpha=0.9, n_init=10, seed=0)),
     "M6": ({"V": 1000.0}, lambda: LyapunovDPP(V=1000.0)),
